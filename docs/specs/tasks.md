@@ -2756,14 +2756,14 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 ### 8.5 Player search
 
-- [ ] Done
+- [x] Done
 
 **Goal:** find a player by name.
 
 **Mock-up:** `docs/mockups/players.html` (all states)
 
 **Build:**
-- Route `GET /players` named `social.web.players.index` (`?search=`) with `PlayersIndexPageProps`: matching players (name, join date, Pokédex %), 20 per page, sorted by name.
+- Route `GET /players` named `social.web.players.index` (`?search=`) with `PlayersIndexPageProps`: matching players (name, join date, Pokédex %), 20 per page, sorted by name when searching and newest first without a search (as the mock-up shows).
 - Sidebar "Players" link, after "Trading".
 
 **Mock-up (sidebar):** `docs/mockups/layout.html`
@@ -2778,6 +2778,8 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 **Tests:** feature tests: search by part of a name, ignoring case; pagination.
 
 **Done when:** a player can find others by name.
+
+- As built: `PlayerController@index` → `Social::Players/Index` with `PlayersIndexPageProps` {`players` (paginated rows: `id`, `name`, `joinedOn`, `isJoinedToday`, `pokedexPercentage`), `search`}. `SearchPlayersQuery::handle(?string $search): Builder` adds a `pokedex_count` subquery; a search matches any part of the name with `lower(name) like`, treats `%` and `_` as plain characters, and sorts by name; no search lists the newest first. Config `game.social.players_page_size` (20). Vue: `PlayerSearchInput` (debounced through `useSearchForm`) in the `AppPageHeader`, whose description reads "N players found" while searching, and `PlayerList` (rows linking to the profile, `AppEmptyState` "No players named "…"", `AppPagination`). Sidebar "Players" link after "Trading"; the profile's "Players" breadcrumb now links here.
 
 ### 8.6 Dashboard
 

@@ -89,6 +89,7 @@ import {
   IconSwords,
   IconTargetArrow,
   IconTrees,
+  IconUserSearch,
   IconUsers,
 } from '@tabler/icons-vue';
 import { computed } from 'vue';
@@ -200,6 +201,11 @@ const items = computed(() => [
     title: 'Trading',
     url: route('trading.web.index'),
     icon: IconArrowsExchange,
+  },
+  {
+    title: 'Players',
+    url: route('social.web.players.index'),
+    icon: IconUserSearch,
   },
   {
     title: 'Pokédex',

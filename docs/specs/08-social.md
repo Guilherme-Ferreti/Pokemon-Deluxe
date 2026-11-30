@@ -70,5 +70,5 @@ Gaps found while splitting this spec into tasks, agreed on 13 Nov 2026.
 - **Pokédex count:** the species the player owns right now, out of every species row in the Pokédex (1,330 today). Megas, G-Max and other forms count as separate species. It matches the Pokédex page's own catch statistics. A traded or released Pokémon stops counting.
 - **Shiny count:** shiny Pokémon the player owns right now.
 - **Latest captures:** recorded at the moment of the catch or hatch (level as caught), so later level-ups, trades or releases don't change the feed. 20 most recent.
-- **Player search:** by name, results as a list with join date and Pokédex %, 20 per page.
+- **Player search:** by any part of the name, ignoring case, results as a list with join date and Pokédex %, 20 per page. Results are sorted by name; with no search the newest players are listed first.
 - **"Waiting for you"** on the Dashboard: eggs ready to hatch or catch, rewards to claim, new offers on the player's listings, an ongoing battle, an active Battle Tower run.

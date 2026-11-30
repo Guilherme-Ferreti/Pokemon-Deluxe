@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import { Head, setLayoutProps, usePage } from '@inertiajs/vue3';
+import { route } from '@/shared/types/helpers/route';
 import type { PlayerShowPageProps } from '../../../types/page-props/PlayerShowPageProps';
 import PlayerBadgesCard from './PlayerBadgesCard.vue';
 import PlayerHeaderCard from './PlayerHeaderCard.vue';
@@ -20,6 +21,7 @@ setLayoutProps({
   breadcrumbs: [
     {
       name: 'Players',
+      href: route('social.web.players.index'),
     },
     {
       name: page.props.player.name,

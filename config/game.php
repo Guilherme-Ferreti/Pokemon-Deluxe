@@ -184,8 +184,9 @@ return [
     ],
 
     'social' => [
-        'notable_level'   => 60, // Lowest catch level that makes a capture notable for the feed.
-        'latest_captures' => 20, // Captures listed in the latest captures feed.
+        'notable_level'     => 60, // Lowest catch level that makes a capture notable for the feed.
+        'latest_captures'   => 20, // Captures listed in the latest captures feed.
+        'players_page_size' => 20, // Players listed per page in the player search.
     ],
 
     'notifications' => [
