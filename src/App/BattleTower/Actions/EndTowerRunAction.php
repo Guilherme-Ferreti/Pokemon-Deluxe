@@ -11,6 +11,7 @@ use Shared\Enums\TowerRunStatus;
 use Shared\Models\Pokemon;
 use Shared\Models\TowerRun;
 use Shared\Models\User;
+use Shared\ValueObjects\TowerTeamMember;
 
 final class EndTowerRunAction
 {
@@ -39,13 +40,21 @@ final class EndTowerRunAction
     {
         $livePokemon = Pokemon::query()->whereBelongsTo($this->run->user)->whereKey($this->run->team->pokemonIds())->get()->keyBy('id');
 
-        foreach ($this->run->team->members as $member) {
+        $this->run->team = $this->run->team->mapMembers(function (TowerTeamMember $member) use ($livePokemon): TowerTeamMember {
             $pokemon = $livePokemon->get($member->pokemonId);
 
-            if ($pokemon instanceof Pokemon && $member->savedExperience > 0) {
-                new AwardExperienceAction()->handle($pokemon, $member->savedExperience);
+            if (! $pokemon instanceof Pokemon) {
+                return $member;
             }
-        }
+
+            $fromLevel = $pokemon->level;
+
+            if ($member->savedExperience > 0) {
+                $pokemon = new AwardExperienceAction()->handle($pokemon, $member->savedExperience);
+            }
+
+            return $member->withExperiencePaid($fromLevel, $pokemon->level);
+        });
     }
 
     private function creditPlayer(): void

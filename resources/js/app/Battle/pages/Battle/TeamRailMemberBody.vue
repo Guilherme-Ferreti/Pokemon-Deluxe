@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import HpProgress from '@/shared/components/game/HpProgress.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import type {
@@ -58,7 +59,6 @@ import type {
   BattleTeamMember,
 } from '../../types/page-props/BattleShowPageProps';
 import AilmentBadge from './AilmentBadge.vue';
-import HpProgress from './HpProgress.vue';
 
 withDefaults(
   defineProps<{

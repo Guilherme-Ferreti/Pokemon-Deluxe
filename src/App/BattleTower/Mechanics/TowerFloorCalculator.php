@@ -16,6 +16,13 @@ final class TowerFloorCalculator
         return $this->checkpointFloor($this->firstCheckpointNumberFrom($floor));
     }
 
+    public function previousCheckpoint(int $floor): int
+    {
+        $checkpointNumber = $this->firstCheckpointNumberFrom($floor);
+
+        return $checkpointNumber > 1 ? $this->checkpointFloor($checkpointNumber - 1) : 0;
+    }
+
     public function opponentLevel(int $floor): int
     {
         return min($floor, $this->maxLevel());

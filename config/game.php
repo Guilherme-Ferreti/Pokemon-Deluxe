@@ -167,5 +167,7 @@ return [
         'points_per_floor'             => 1,    // Battle Points for each floor won.
         'points_per_checkpoint_number' => 5,    // Extra Battle Points at a checkpoint, times its number (5 x 2 = 10 at the 2nd checkpoint).
         'legendaries_after_floor'      => 50,   // Opponent teams include legendaries and mythicals only after this floor.
+        'run_summary_minutes'          => 60,   // Minutes after a run ends that the Battle Tower page still shows its summary.
+        'box_picker_size'              => 30,   // Most Box Pokémon the team picker lists at once; search to find others.
     ],
 ];

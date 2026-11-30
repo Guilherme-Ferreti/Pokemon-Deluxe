@@ -10,6 +10,11 @@ type RouteParameters = {
   'battle.web.switch': never;
   'battle.web.throw-ball': never;
   'battle.web.forfeit': never;
+  'battle-tower.web.index': never;
+  'battle-tower.web.runs.store': never;
+  'battle-tower.web.runs.climb': never;
+  'battle-tower.web.runs.reorder': never;
+  'battle-tower.web.runs.destroy': never;
   'dashboard.web.home': never;
   'dex.web.pokedex.index': never;
   'dex.web.pokedex.show': {
@@ -143,6 +148,11 @@ const routes = {
   'battle.web.switch': 'battle/switch',
   'battle.web.throw-ball': 'battle/throw-ball',
   'battle.web.forfeit': 'battle/forfeit',
+  'battle-tower.web.index': 'battle-tower',
+  'battle-tower.web.runs.store': 'battle-tower/runs',
+  'battle-tower.web.runs.climb': 'battle-tower/runs/climb',
+  'battle-tower.web.runs.reorder': 'battle-tower/runs/order',
+  'battle-tower.web.runs.destroy': 'battle-tower/runs',
   'dashboard.web.home': 'dashboard',
   'dex.web.pokedex.index': 'pokedex',
   'dex.web.pokedex.show': 'pokedex/{species}',

@@ -45,13 +45,13 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import HpProgress from '@/shared/components/game/HpProgress.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
 import type {
   BattleCombatant,
   BattleShowPageProps,
 } from '../../types/page-props/BattleShowPageProps';
 import AilmentBadge from './AilmentBadge.vue';
-import HpProgress from './HpProgress.vue';
 
 const props = defineProps<{
   side: 'player' | 'opponent';

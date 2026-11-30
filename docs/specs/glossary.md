@@ -171,6 +171,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Tower team (frozen copy) | `TowerTeam`, `TowerTeamMember` (`savedExperience`), `AsTowerTeam`, `game.battle_tower.player_team_size` | The 6 Pokémon as they were when the run started, with HP and saved-up XP. |
 | Tower hold | `PokemonInTowerRunException`, `pokemon.isInTowerRun` | A Pokémon in an active run can't be released, evolved or traded. |
 | Tower trainer | `TowerOpponentRoller::rollTrainerName()` | "Tower Trainer {name}". |
+| Battle Tower page | `battle-tower.web.index`, `BattleTowerController`, `BattleTowerIndexPageProps` (`activeRun`, `endedRun`, `boxPokemon`), `TowerLobbyCard`, `TowerTeamPickerDialog`, `TowerRunCard`, `TowerRunSummaryCard`, `TowerQuitButton`, `useTowerTeamReorder` | Lobby, run screen and run-over summary. |
+| Run-over summary | `endedRun`, `TowerTeamMember::$paidFromLevel` / `$paidToLevel`, `game.battle_tower.run_summary_minutes` | XP and level-ups paid when the run ended. |
 | Checkpoint | `TowerFloorCalculator::isCheckpoint()`, `nextCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |
 | Tower floor rules | `TowerFloorCalculator` (`opponentLevel()`, `opponentBoost()`, `teamSize()`, `battlePoints()`, `allowsLegendaries()`), `game.battle_tower.*` | Opponent strength, team size and Battle Points for a floor. |
 | Battle Points | `battle_points` | Earned in the Tower. |

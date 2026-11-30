@@ -28,6 +28,21 @@ it('ends the run between floors, paying the saved XP and keeping points and best
         ->and($user->fresh()?->best_tower_floor)->toBe(11);
 });
 
+it('records each member\'s level before and after the payout', function () {
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->withActiveMoves()->count(6)->create(['level' => 40]);
+    $run     = TowerRun::factory()->for($user)->withTeam($pokemon)->create();
+    $run->update(['team' => $run->team->mapMembers(fn (TowerTeamMember $member) => $member->pokemonId === $pokemon[0]->id ? $member->withExperienceSaved(2_500) : $member)]);
+
+    new QuitTowerRunAction()->handle($run);
+
+    $members = $run->fresh()?->team->members ?? [];
+
+    expect($pokemon[0]->fresh()?->level)->toBe(42)
+        ->and([$members[0]->paidFromLevel, $members[0]->paidToLevel])->toBe([40, 42])
+        ->and([$members[1]->paidFromLevel, $members[1]->paidToLevel])->toBe([40, 40]);
+});
+
 it('refuses while the run\'s battle is ongoing', function () {
     $user   = User::factory()->create();
     $battle = Battle::factory()->for($user)->create(['type' => BattleType::BATTLE_TOWER, 'status' => BattleStatus::ONGOING]);

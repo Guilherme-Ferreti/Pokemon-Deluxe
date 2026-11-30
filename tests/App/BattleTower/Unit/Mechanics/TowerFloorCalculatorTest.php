@@ -20,6 +20,16 @@ it('finds the next checkpoint from a floor, counting the floor itself', function
     'floor 71' => [71, 100],
 ]);
 
+it('finds the checkpoint before a floor, or 0 before the first', function (int $floor, int $expectedCheckpoint) {
+    expect(new TowerFloorCalculator()->previousCheckpoint($floor))->toBe($expectedCheckpoint);
+})->with([
+    'floor 1'  => [1, 0],
+    'floor 10' => [10, 0],
+    'floor 11' => [11, 10],
+    'floor 45' => [45, 25],
+    'floor 46' => [46, 45],
+]);
+
 it('raises the opponent level up to 100, then the boost', function (int $floor, int $expectedLevel, int $expectedBoost) {
     $calculator = new TowerFloorCalculator;
 

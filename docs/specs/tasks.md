@@ -2359,7 +2359,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.13 Battle Tower page
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the lobby and the run screen.
 
@@ -2367,8 +2367,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 **Build:**
 - Route `GET /battle-tower` named `battle-tower.web.index` → `BattleTowerController@index` with `BattleTowerIndexPageProps`: best floor, Battle Points, the active run (floor, next checkpoint, team with HP) or the player's Pokémon for picking.
-- Routes `POST /battle-tower/runs` (`battle-tower.web.runs.store`, `pokemon_ids` in sending-out order), `POST /battle-tower/runs/climb` (`battle-tower.web.runs.climb`, redirects to the battle), `POST /battle-tower/runs/order` (`battle-tower.web.runs.reorder`, `pokemon_ids`), `DELETE /battle-tower/runs` (`battle-tower.web.runs.destroy`).
-- The team can be reordered in the lobby before starting (client-side, sent with `pokemon_ids`) and between floors (saved right away with the reorder route).
+- Routes `POST /battle-tower/runs` (`battle-tower.web.runs.store`, `pokemonIds` in sending-out order), `POST /battle-tower/runs/climb` (`battle-tower.web.runs.climb`, redirects to the battle), `POST /battle-tower/runs/order` (`battle-tower.web.runs.reorder`, `pokemonIds`), `DELETE /battle-tower/runs` (`battle-tower.web.runs.destroy`).
+- The team can be reordered in the lobby before starting (client-side, sent with `pokemonIds`) and between floors (saved right away with the reorder route).
 - After a Tower battle, the battle page's end screen links back to the Tower ("Back to the Tower").
 - "Battle Tower" sub-item in the sidebar's "Battle" group, after "Gyms".
 
@@ -2384,6 +2384,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 **Tests:** feature tests for the props and routes; browser tests: reorder the team in the lobby and start a run; reorder between floors and climb one floor.
 
 **Done when:** a player can play the Tower from the page.
+
+- As built: the page is `BattleTower::Tower/Index` (`resources/js/app/BattleTower/pages/Tower/Index/`), with the new `battle-tower.web.` route prefix in `bootstrap/app.php`; the request field is `pokemonIds` (camelCase, like the other requests). Controllers: `BattleTowerController@index`, `StartTowerRunController`, `ClimbTowerFloorController`, `ReorderTowerTeamController`, `QuitTowerRunController`, with `StartTowerRunRequest` and `ReorderTowerTeamRequest` (exactly 6 distinct IDs). `BattleTowerIndexPageProps` gives `bestFloor`, `battlePoints`, `topFloor`, `teamSize`, `activeRun` (floor, floors climbed, points so far, previous and next checkpoint, `isCheckpointReached` when the floor just won was a checkpoint, the next floor's opponent level, boost and team size, `isBattleOngoing`, and the frozen team with HP), `endedRun` and the party. The picker's Box tab reads the optional prop `boxPokemon` (partial reload with `boxSearch`): Pokémon outside the party, highest level first, at most `game.battle_tower.box_picker_size` (30), searched by species name. The run-over screen (`endedRun`) shows the last run for `game.battle_tower.run_summary_minutes` (60) after it ends; "Start a new run" swaps it for the lobby. It shows each member's XP and its level before and after the payout: `TowerTeamMember` gains `paidFromLevel` / `paidToLevel`, which `EndTowerRunAction` fills. "New best floor!" shows when no earlier run climbed as high. Winning floor 1,000 shows "You reached the top of the Tower!", and the progress line reads "Top floor: 1,000" once the next checkpoint is past it (`TowerFloorCalculator::previousCheckpoint()` feeds the progress bar). The mock-up's "Your Pokémon have been healed" is left out, because Pokémon outside a battle have no HP to heal. While the run's battle is ongoing, "Next battle" becomes "Back to the battle" and reordering and quitting are off. `HpProgress` moved to `shared/components/game/`. The battle end screen of a `BATTLE_TOWER` battle has "Back to Dashboard" and "Back to the Tower".
 
 ### 6.14 Battle page: trainer battles
 

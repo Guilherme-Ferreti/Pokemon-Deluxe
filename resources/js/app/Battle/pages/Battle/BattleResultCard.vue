@@ -139,6 +139,22 @@
           Next: {{ eliteFourRun.nextOpponentName }}
         </Button>
       </template>
+      <template v-else-if="page.props.battle.type === BattleType.BATTLE_TOWER">
+        <Button
+          as-child
+          variant="outline"
+        >
+          <Link :href="route('dashboard.web.home')">Back to Dashboard</Link>
+        </Button>
+        <Button as-child>
+          <Link
+            data-test="battle-result-card__back-to-tower-link"
+            :href="route('battle-tower.web.index')"
+          >
+            Back to the Tower
+          </Link>
+        </Button>
+      </template>
       <template v-else-if="isChampionCrowned">
         <Button
           as-child
@@ -205,7 +221,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@/shared/components/ui/card';
-import { BattleStatus, EliteFourRunStatus } from '@/shared/types/enums';
+import {
+  BattleStatus,
+  BattleType,
+  EliteFourRunStatus,
+} from '@/shared/types/enums';
 import type { Area } from '@/shared/types/enums';
 import { route } from '@/shared/types/helpers/route';
 import type { BattleShowPageProps } from '../../types/page-props/BattleShowPageProps';

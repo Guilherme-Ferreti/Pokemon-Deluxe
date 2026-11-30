@@ -12,7 +12,7 @@ use Shared\Models\Move;
 use Shared\Models\Pokemon;
 
 /**
- * @phpstan-type TowerTeamMemberArray array{pokemon_id: string, species_id: string, level: int, boost: int, is_shiny: bool, gender: string, types: list<string>, move_ids: list<string>, max_hp: int, current_hp: int, saved_experience: int}
+ * @phpstan-type TowerTeamMemberArray array{pokemon_id: string, species_id: string, level: int, boost: int, is_shiny: bool, gender: string, types: list<string>, move_ids: list<string>, max_hp: int, current_hp: int, saved_experience: int, paid_from_level: int|null, paid_to_level: int|null}
  */
 final readonly class TowerTeamMember implements ValueObject
 {
@@ -32,6 +32,8 @@ final readonly class TowerTeamMember implements ValueObject
         public int $maxHp,
         public int $currentHp,
         public int $savedExperience,
+        public ?int $paidFromLevel = null,
+        public ?int $paidToLevel = null,
     ) {
         throw_if($maxHp < 1, InvalidArgumentException::class, "The max HP must be at least 1, [{$maxHp}] given.");
         throw_if($currentHp < 0 || $currentHp > $maxHp, InvalidArgumentException::class, "The current HP must be between 0 and {$maxHp}, [{$currentHp}] given.");
@@ -74,6 +76,8 @@ final readonly class TowerTeamMember implements ValueObject
             maxHp: $data['max_hp'],
             currentHp: $data['current_hp'],
             savedExperience: $data['saved_experience'],
+            paidFromLevel: $data['paid_from_level'],
+            paidToLevel: $data['paid_to_level'],
         );
     }
 
@@ -94,6 +98,8 @@ final readonly class TowerTeamMember implements ValueObject
             'max_hp'           => $this->maxHp,
             'current_hp'       => $this->currentHp,
             'saved_experience' => $this->savedExperience,
+            'paid_from_level'  => $this->paidFromLevel,
+            'paid_to_level'    => $this->paidToLevel,
         ];
     }
 
@@ -110,6 +116,11 @@ final readonly class TowerTeamMember implements ValueObject
     public function withExperienceSaved(int $experience): self
     {
         return self::fromArray([...$this->toArray(), 'saved_experience' => $this->savedExperience + $experience]);
+    }
+
+    public function withExperiencePaid(int $fromLevel, int $toLevel): self
+    {
+        return self::fromArray([...$this->toArray(), 'paid_from_level' => $fromLevel, 'paid_to_level' => $toLevel]);
     }
 
     public function healed(): self
