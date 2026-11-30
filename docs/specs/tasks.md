@@ -2554,7 +2554,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.8 Pokémon details dialog
 
-- [ ] Done
+- [x] Done
 
 **Goal:** see everything about a Pokémon in a trade.
 
@@ -2569,6 +2569,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** feature test: listing props include the details for the listed and offered Pokémon.
 
 **Done when:** the dialog opens from listings and offers.
+
+- As built: the presenter is `Shared\Helpers\PokemonDetailsHelper::toProp(Pokemon): array` (PHPStan type `PokemonDetailsProp`; `PokemonDetailsHelper::RELATIONS` lists what to eager-load for lists): `id`, `name` (display name), `frontSprite`, `gender`, `types`, `isShiny`, `level`, `boost`, `stats` (`hp`, `attack`, `damageTaken`, as on the Pokémon page), `activeMoves` (slot order) and `knownMoves` (the full pool, by name; each `id`, `name`, `type`, `power`, `isZMove`, `isDynamaxMove`), `pokeball` (`name`, `sprite`) and `originalTrainerName` (null when that player is gone). TS type `PokemonDetails` in `shared/types/response`. `PokemonDetailsDialog` takes `pokemon` and the trigger in its default slot (the caller's own "Details" button and test ID); its content is `pokemon-details-dialog`. It shows the sprite, the name (gold for shiny), level, boost, shiny and type badges, "Caught in a [sprite] Ultra Ball · Original trainer: Ash", the stats (HP, Attack, Damage taken) and the moves as `PokemonDetailsMoveChip`s (type badge, name, power). The stat formatters moved to `shared/lib/stats.ts` (`formatMultiplier`, `formatPercentageChange`), which the Pokémon page's stats dialog now uses too. The listing and offer pages don't exist yet, so the listing-props test and the "opens from listings and offers" check moved to 7.9 and 7.11; this task is tested through the presenter.
 
 ### 7.9 Trade market page
 
@@ -2590,7 +2592,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 - A grid of listing cards (auto-fill, about 13rem): portrait, display name (gold for shiny), level and boost badges, types, "3 offers", "6 days left", the seller, and two buttons: "Details" (ghost, opens `PokemonDetailsDialog`) and "View" (outline, the listing page). The card itself is not a link, so the buttons don't sit inside one.
 - Below, "Recent trades": rows "Misty traded Shiny Gible Lv 48 +30 to Brock for Onix +50", time ago, each name linking to the profile (Spec 8).
 
-**Tests:** feature tests for filters and props.
+**Tests:** feature tests for filters and props (each listing card includes the listed Pokémon's `PokemonDetailsHelper` details); browser test: "Details" on a card opens `PokemonDetailsDialog`.
 
 **Done when:** a player can browse and filter listings.
 
@@ -2632,7 +2634,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 - Accept asks for confirmation: "Trade your Shiny Gible for Shiny Dratini and 5 boost stones? The other 2 offers will be declined."
 - Seller's own listing: "Cancel listing" (destructive outline) with a confirmation that the fee isn't refunded.
 
-**Tests:** feature tests for each route and error; browser tests: make an offer; accept an offer.
+**Tests:** feature tests for each route and error, including that the listing props hold the details for the listed and offered Pokémon (from 7.8); browser tests: make an offer; accept an offer; "Details" on an offered Pokémon opens `PokemonDetailsDialog`.
 
 **Done when:** a full trade can be done from the pages.
 

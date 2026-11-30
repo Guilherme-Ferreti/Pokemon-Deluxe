@@ -40,6 +40,7 @@ use Shared\ValueObjects\PokemonStats;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read User $user
+ * @property-read User|null $originalUser
  * @property-read Species $species
  * @property-read Pokeball $pokeball
  * @property-read EloquentCollection<int, Move> $knownMoves

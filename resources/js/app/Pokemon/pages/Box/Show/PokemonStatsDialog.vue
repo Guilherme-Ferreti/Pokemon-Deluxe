@@ -60,21 +60,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
+import { formatMultiplier, formatPercentageChange } from '@/shared/lib/stats';
 import type {
   BoxShowPageProps,
   PokemonStat,
 } from '../../../types/page-props/BoxShowPageProps';
 
 const page = usePage<BoxShowPageProps>();
-
-const formatMultiplier = (multiplier: number) =>
-  `x${multiplier.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
-
-const formatPercentageChange = (multiplier: number) => {
-  const percentage = Math.round((multiplier - 1) * 1000) / 10;
-
-  return percentage < 0 ? `−${Math.abs(percentage)}%` : `+${percentage}%`;
-};
 
 const describeParts = (stat: PokemonStat, base: string) =>
   [
