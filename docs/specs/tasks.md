@@ -2650,7 +2650,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.12 My trades
 
-- [ ] Done
+- [x] Done
 
 **Goal:** a player's listings, offers and history.
 
@@ -2669,6 +2669,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** feature test for each tab's props.
 
 **Done when:** a player can follow their trades.
+
+- As built: `MyTradesController@index` → `Trading::Mine/Index` with `MyTradesIndexPageProps` (named like the other page props). The tab lives only in the URL (`useTabInUrl`, `?tab=listings|offers|history`), so there is no `tab` prop. Props: `listings` (open, newest first: `pokemon` summary, `offerCount` of pending offers, `timeLeft` or null once past due), `offers` (pending, newest first: `listingId`, the listed `pokemon` summary, `sellerName`, `offered` such as "Gengar + 3 Boost Stones") and `history` (finished listings and offers merged, newest first by `traded_at` or `updated_at`, at most `game.trading.history_size` = 50: `status` (a `ListingStatus` or `OfferStatus` value), `segments` (`{text, isStrong}`, Pokémon names in bold) and `date` "12 Nov 2026"). Sentences come from `App\Trading\Support\TradeHistoryDescriber`; a declined offer says why it came back ("Brock declined your offer…", "Brock traded Onix for another offer…", "Brock cancelled the Onix listing…", "The Onix listing expired…"), and a withdrawn one reads "You withdrew your offer for Onix". `App\Trading\Support\TradeOfferDescriber` (`describeItem`, `describeContents`, `contentsSegments`) is shared with the market's recent trades. Vue: `MyListingList`, `MyOfferList`, `TradeHistoryList` and `TradeStatusBadge` (Open, Expired, Cancelled and Withdrawn grey; Pending yellow; Traded and Accepted green; Declined red). Empty listings and offers link to the market (the "New listing" dialog lives there). The notifications that link to `trading.web.mine?tab=history` now open.
 
 ---
 

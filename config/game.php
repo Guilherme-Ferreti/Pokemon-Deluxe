@@ -180,6 +180,7 @@ return [
         'market_page_size'       => 24,  // Listings per page on the Trade market.
         'recent_trades_size'     => 10,  // Recent trades listed under the Trade market.
         'candidate_picker_size'  => 30,  // Pokémon shown at once in the listing and offer pickers.
+        'history_size'           => 50,  // Finished listings and offers shown under My trades → History.
     ],
 
     'notifications' => [

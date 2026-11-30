@@ -8,17 +8,16 @@ use App\Trading\Filters\SearchTradeListingsFilters;
 use App\Trading\Queries\RecentTradesQuery;
 use App\Trading\Queries\SearchTradeListingsQuery;
 use App\Trading\Support\TradeCandidateDescriber;
+use App\Trading\Support\TradeOfferDescriber;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
 use Shared\Helpers\AppHelper;
-use Shared\Helpers\ItemHelper;
 use Shared\Helpers\PokemonDetailsHelper;
 use Shared\Models\Pokemon;
 use Shared\Models\TradeListing;
-use Shared\Models\TradeOfferItem;
 
 /**
  * @phpstan-type TradedPokemonProp array{name: string, level: int, boost: int, isShiny: bool}
@@ -101,16 +100,9 @@ final readonly class TradeMarketIndexPageProps implements ProvidesInertiaPropert
             'buyerName'      => $acceptedOffer?->user->name,
             'listedPokemon'  => $this->toTradedPokemonProp($listing->pokemon),
             'offeredPokemon' => $acceptedOffer === null ? [] : array_values($acceptedOffer->pokemon->map($this->toTradedPokemonProp(...))->all()),
-            'offeredItems'   => $acceptedOffer === null ? [] : array_values($acceptedOffer->items->map($this->describeOfferedItem(...))->all()),
+            'offeredItems'   => $acceptedOffer === null ? [] : array_values($acceptedOffer->items->map(new TradeOfferDescriber()->describeItem(...))->all()),
             'tradedAgo'      => $listing->traded_at?->diffForHumans(['options' => CarbonInterface::JUST_NOW | CarbonInterface::ONE_DAY_WORDS]) ?? '',
         ];
-    }
-
-    private function describeOfferedItem(TradeOfferItem $offerItem): string
-    {
-        return $offerItem->quantity > 1
-            ? "{$offerItem->quantity} " . ItemHelper::name($offerItem->item, $offerItem->quantity)
-            : ItemHelper::name($offerItem->item);
     }
 
     /**

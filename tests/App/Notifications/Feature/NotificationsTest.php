@@ -61,7 +61,7 @@ it('lists the latest notifications first with their message, link and read state
         ->assertJsonPath('0.isRead', true)
         ->assertJsonPath('0.timeAgo', 'just now')
         ->assertJsonPath('1.message', "Your {$listing->pokemon->getDisplayName()} listing expired. ₽ 500 refunded.")
-        ->assertJsonPath('1.url', null)
+        ->assertJsonPath('1.url', route('trading.web.mine', ['tab' => 'history']))
         ->assertJsonPath('1.isRead', false)
         ->assertJsonPath('1.timeAgo', '1 hour ago');
 });
