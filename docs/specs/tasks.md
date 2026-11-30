@@ -2500,7 +2500,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.5 Make, withdraw and decline offers
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the offer side.
 
@@ -2513,6 +2513,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** offer made, holds and items set aside; each refusal, including a Pokémon in an active Battle Tower run; withdraw and decline give everything back; notifications sent.
 
 **Done when:** tests pass.
+
+- As built: `$items` is a `list<App\Trading\ValueObjects\OfferedItem>` (the item model and a quantity of at least 1). `MakeOfferAction` locks the listing row, then the offerer's row, and reuses `TradeabilityChecker` (7.4) for every offered Pokémon; offered party Pokémon leave the party and the rest of the party is renumbered from 1; "items not owned" is `RemoveInventoryItemAction`'s `InsufficientInventoryException`. New exceptions (key `offer`, or `listing`): `OwnListingOfferException` ("You can't make an offer on your own listing."), `ListingNotOpenException` ("This listing is no longer open."), `OfferAlreadyMadeException` ("You already have an offer on this listing. Withdraw it to make a new one."), `EmptyOfferException`, `OfferTooLargeException` ("An offer can hold at most 6 Pokémon and 10 different items."), `OfferNotPendingException`. Another player's Pokémon and the same Pokémon or item twice are `InvalidArgumentException` (the request validates them in 7.11). Giving everything back lives in `ReleaseOfferAction::handle(TradeOffer, OfferStatus $closingStatus)` (holds off, items back through `AddInventoryItemAction`, status `DECLINED` or `WITHDRAWN`), so accepting (7.6) and expiry (7.7) reuse it. `WithdrawOfferAction` and `DeclineOfferAction` take only the offer, as planned: "offerer only" and "seller only" are enforced by the controllers in 7.11, which look the offer up through the current player (like `ClaimMissionController`). Notifications are sent after the transaction commits. If the offerer's stack of a returned item is full (9,999), `AddInventoryItemAction` refuses and the decline or withdraw is refused with it.
 
 ### 7.6 Accept an offer
 
