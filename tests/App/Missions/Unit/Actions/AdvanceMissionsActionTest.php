@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 use App\Missions\Actions\AdvanceMissionsAction;
 use Shared\Enums\MissionGoal;
+use Shared\Enums\MissionKind;
 use Shared\Enums\PokemonType;
 use Shared\Models\Achievement;
 use Shared\Models\User;
 use Shared\Models\UserMission;
+use Shared\ValueObjects\MissionReward;
 
 use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\travel;
@@ -77,3 +79,73 @@ it('keeps the highest value seen for reach goals', function (MissionGoal $goal) 
 
     expect($mission->fresh()?->progress)->toBe(45);
 })->with([MissionGoal::REACH_LEVEL, MissionGoal::REACH_BOOST]);
+
+it('grows the streak when the third daily is finished the day after the last streak day', function (?int $daysAgo, int $expectedStreak) {
+    $user = User::factory()->create([
+        'mission_streak'           => 3,
+        'streak_last_completed_on' => $daysAgo === null ? null : today()->subDays($daysAgo),
+    ]);
+
+    UserMission::factory()->for($user)->completed()->count(2)->create();
+    UserMission::factory()->for($user)->create(['goal' => MissionGoal::HATCH_EGGS, 'target' => 1]);
+
+    new AdvanceMissionsAction()->handle($user, MissionGoal::HATCH_EGGS);
+
+    $user->refresh();
+
+    expect($user->mission_streak)->toBe($expectedStreak)
+        ->and($user->streak_last_completed_on?->isToday())->toBeTrue();
+})->with([
+    'consecutive day' => [1, 4],
+    'after a gap'     => [2, 1],
+    'first time'      => [null, 1],
+]);
+
+it('keeps the streak while a daily is still open', function () {
+    $user = User::factory()->create(['mission_streak' => 3, 'streak_last_completed_on' => today()->subDay()]);
+
+    UserMission::factory()->for($user)->completed()->create();
+    UserMission::factory()->for($user)->create(['goal' => MissionGoal::HATCH_EGGS, 'target' => 1]);
+    UserMission::factory()->for($user)->create(['goal' => MissionGoal::SPEND_MONEY, 'target' => 1_000]);
+
+    new AdvanceMissionsAction()->handle($user, MissionGoal::HATCH_EGGS);
+
+    $user->refresh();
+
+    expect($user->mission_streak)->toBe(3)
+        ->and($user->streak_last_completed_on?->isYesterday())->toBeTrue();
+});
+
+it('creates a completed streak bonus every seven days', function (int $streakBefore, int $expectedStreak) {
+    $user = User::factory()->create(['mission_streak' => $streakBefore, 'streak_last_completed_on' => today()->subDay()]);
+
+    UserMission::factory()->for($user)->completed()->count(2)->create();
+    UserMission::factory()->for($user)->create(['goal' => MissionGoal::HATCH_EGGS, 'target' => 1]);
+
+    new AdvanceMissionsAction()->handle($user, MissionGoal::HATCH_EGGS);
+
+    assertDatabaseCount(UserMission::class, 4);
+
+    $bonus = UserMission::query()->where('kind', MissionKind::STREAK_BONUS)->sole();
+
+    expect($bonus->user_id)->toBe($user->id)
+        ->and($bonus->description)->toBe("{$expectedStreak}-day streak bonus")
+        ->and($bonus->isClaimable())->toBeTrue()
+        ->and($bonus->reward->equals(MissionReward::fromArray(config('game.missions.streak_bonus_reward'))))->toBeTrue();
+})->with([
+    'day 7'  => [6, 7],
+    'day 14' => [13, 14],
+]);
+
+it('creates no streak bonus between multiples of seven', function () {
+    $user = User::factory()->create(['mission_streak' => 7, 'streak_last_completed_on' => today()->subDay()]);
+
+    UserMission::factory()->for($user)->completed()->count(2)->create();
+    UserMission::factory()->for($user)->create(['goal' => MissionGoal::HATCH_EGGS, 'target' => 1]);
+
+    new AdvanceMissionsAction()->handle($user, MissionGoal::HATCH_EGGS);
+
+    assertDatabaseCount(UserMission::class, 3);
+
+    expect($user->fresh()?->mission_streak)->toBe(8);
+});

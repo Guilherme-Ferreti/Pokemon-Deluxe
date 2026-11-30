@@ -27,6 +27,7 @@ enum MissionGoal: string
     case TEACH_TMS              = 'teach-tms';
     case SPEND_MONEY            = 'spend-money';
     case MAKE_TRADES            = 'make-trades';
+    case KEEP_DAILY_STREAK      = 'keep-daily-streak';
 
     public function label(): string
     {
@@ -52,6 +53,7 @@ enum MissionGoal: string
             self::TEACH_TMS              => 'Teach TMs',
             self::SPEND_MONEY            => 'Spend money',
             self::MAKE_TRADES            => 'Make trades',
+            self::KEEP_DAILY_STREAK      => 'Keep a daily streak',
         };
     }
 }

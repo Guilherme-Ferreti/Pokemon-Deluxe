@@ -133,13 +133,14 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Party size limit | `game.user.max_party_size` | 6. |
 | Daily mission / achievement | `UserMission` with `MissionKind::DAILY` / `ACHIEVEMENT` | One row per player per mission. |
 | Mission goal | `MissionGoal` | What a mission counts (`CATCH_POKEMON_OF_TYPE`). |
+| Streak bonus | `UserMission` with `MissionKind::STREAK_BONUS` and `MissionGoal::KEEP_DAILY_STREAK`, `game.missions.streak_bonus_reward` | Created already completed every 7 streak days; claimed like any mission. |
 | Daily template | `missions.daily_templates`, `DailyMissionRoller`, `NewDailyMission` | A template ("Catch {target} {type} Pokémon") rolled into a concrete daily mission with a `description`. |
 | Progress / target | `progress`, `target` | "3 / 5". |
 | Advance progress | `AdvanceMissionsAction`, `MissionGoalChecker`, `AdvanceMissionsOn{Event}` listeners | An event adds to every open mission whose goal and parameters fit; reach goals keep the highest value. |
 | Catch source | `CatchSource` (`WILD`, `EGG`) on `PokemonCaught` | Wild catches count for "Catch" goals, egg catches for "Hatch eggs". |
 | Claim | `ClaimMissionAction`, `claimed_at`, `MissionNotClaimableException` | Pressing Claim gives the reward. |
 | Reroll | `RerollDailyMissionAction`, `last_reroll_on`, `DailyMissionRoller::rollReplacement()`, `RerollAlreadyUsedException`, `MissionNotRerollableException` | One per day. |
-| Streak | `mission_streak`, `streak_last_completed_on` | Days in a row with all 3 dailies done. |
+| Streak | `mission_streak`, `streak_last_completed_on`, `MissionStreakCalculator`, `game.missions.streak_bonus_every` | Days in a row with all 3 dailies done. |
 | Achievement (definition) | `Achievement`, `AchievementSeeder`, `achievements.json` | The hand-written list; each player's progress is a `UserMission` row pointing at it. |
 | Reward | `MissionReward`, `GrantRewardAction`, `RewardRoller`, `RewardOverflowException` | Money plus items; random items are rolled when the reward is given, and a reward that does not fit the stacks is refused unless the overflow is accepted. |
 | Reward item | `MissionRewardItem` (`itemType` + `slug`, or `randomPool`), `RewardItemPool` | One item of a reward, or a random pick from a pool (`normal-tm`, `mega-stone`, `z-move-tm`, `dynamax-tm`). |

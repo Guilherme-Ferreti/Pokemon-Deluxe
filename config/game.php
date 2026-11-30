@@ -138,4 +138,12 @@ return [
             'confusion_self_hit_power'    => 40,   // Power of the typeless hit a confused Pokémon deals to itself.
         ],
     ],
+
+    'missions' => [
+        'streak_bonus_every'  => 7, // Days of finishing all 3 dailies in a row that earn a streak bonus (at 7, 14, 21…).
+        'streak_bonus_reward' => [  // Reward of each streak bonus, in the stored MissionReward format.
+            'money' => 0,
+            'items' => [['item_type' => 'special-item', 'slug' => 'boost-stone', 'quantity' => 1]],
+        ],
+    ],
 ];

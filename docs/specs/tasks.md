@@ -1977,7 +1977,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.9 Streak and bonus
 
-- [ ] Done
+- [x] Done
 
 **Goal:** finishing all 3 dailies on consecutive days builds a streak; every 7 days gives a bonus boost stone.
 
@@ -1989,6 +1989,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** streak grows on consecutive days; resets after a missed day; bonus created at 7 and 14; shown streak drops to 0 after a gap.
 
 **Done when:** tests pass.
+
+- As built: `App\Missions\Mechanics\MissionStreakCalculator` has `streakAfterFinishingToday(User)`, `shownStreak(User)` (the streak while `streak_last_completed_on` is today or yesterday, otherwise 0) and `earnsBonus(int $streak)`. `AdvanceMissionsAction` extends the streak when a call completes a daily and none of today's dailies is left open, at most once a day. The bonus needed a goal, so `MissionGoal` gained `KEEP_DAILY_STREAK` ("Keep a daily streak"): the bonus row has that goal, `date` today, no difficulty, the streak as both `target` and `progress`, the description "7-day streak bonus" and the reward from `game.missions.streak_bonus_reward` (stored `MissionReward` format). Rebuild local databases (`php artisan migrate:fresh --seed`) for the new enum value.
 
 ### 5.10 XP Share
 
