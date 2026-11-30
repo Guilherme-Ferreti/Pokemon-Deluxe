@@ -8,6 +8,7 @@ use App\Battle\Enums\BattleScene;
 use App\Battle\Mechanics\BallMultiplierCalculator;
 use App\Battle\Support\CatchContextBuilder;
 use App\Pokemon\Mechanics\StatsCalculator;
+use App\Trainers\Queries\EliteFourOpponentQuery;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
@@ -16,9 +17,11 @@ use Shared\Enums\Area;
 use Shared\Enums\BattleLogKind;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\BattleType;
+use Shared\Enums\EliteFourRunStatus;
 use Shared\Enums\PokemonGender;
 use Shared\Enums\PokemonType;
 use Shared\Models\Battle;
+use Shared\Models\EliteFourRun;
 use Shared\Models\InventoryItem;
 use Shared\Models\Move;
 use Shared\Models\Pokeball;
@@ -46,12 +49,13 @@ final class BattleShowPageProps implements ProvidesInertiaProperties
     public function toInertiaProperties(RenderContext $context): array
     {
         return [
-            'battle'    => $this->getBattleProp(...),
-            'player'    => $this->getPlayerProp(...),
-            'opponent'  => $this->getOpponentProp(...),
-            'moves'     => $this->getMovesProp(...),
-            'pokeballs' => $this->getPokeballsProp(...),
-            'result'    => $this->getResultProp(...),
+            'battle'       => $this->getBattleProp(...),
+            'player'       => $this->getPlayerProp(...),
+            'opponent'     => $this->getOpponentProp(...),
+            'moves'        => $this->getMovesProp(...),
+            'pokeballs'    => $this->getPokeballsProp(...),
+            'result'       => $this->getResultProp(...),
+            'eliteFourRun' => $this->getEliteFourRunProp(...),
         ];
     }
 
@@ -415,5 +419,34 @@ final class BattleShowPageProps implements ProvidesInertiaProperties
             )))
             ->get()
             ->keyBy('id');
+    }
+
+    /**
+     * @return array{regionLabel: string, status: EliteFourRunStatus, beatenCount: int, stageCount: int, opponentName: string|null, nextOpponentName: string|null, firstMemberName: string|null, championPrize: int}|null
+     */
+    private function getEliteFourRunProp(): ?array
+    {
+        if ($this->battle->type !== BattleType::ELITE_FOUR || $this->battle->status === BattleStatus::ONGOING) {
+            return null;
+        }
+
+        $run = EliteFourRun::query()->where('battle_id', $this->battle->id)->first();
+
+        if ($run === null) {
+            return null;
+        }
+
+        $isActive = $run->status === EliteFourRunStatus::ACTIVE;
+
+        return [
+            'regionLabel'      => $run->region->label(),
+            'status'           => $run->status,
+            'beatenCount'      => $run->status === EliteFourRunStatus::WON ? EliteFourRun::CHAMPION_STAGE : $run->stage - 1,
+            'stageCount'       => EliteFourRun::CHAMPION_STAGE,
+            'opponentName'     => $this->battle->state->trainerName,
+            'nextOpponentName' => $isActive ? new EliteFourOpponentQuery()->handle($run->region, $run->stage)->value('name') : null,
+            'firstMemberName'  => new EliteFourOpponentQuery()->handle($run->region, stage: 1)->value('name'),
+            'championPrize'    => $run->champion_prize,
+        ];
     }
 }

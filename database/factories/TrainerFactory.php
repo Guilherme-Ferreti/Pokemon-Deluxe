@@ -48,4 +48,28 @@ final class TrainerFactory extends Factory
             'position'      => $position,
         ]);
     }
+
+    public function eliteFourMember(Region $region = Region::KANTO, int $position = 1): static
+    {
+        return $this->state([
+            'trainer_class' => 'Elite Four',
+            'role'          => TrainerRole::ELITE_FOUR,
+            'category'      => null,
+            'region'        => $region,
+            'position'      => $position,
+            'payout'        => 0,
+        ]);
+    }
+
+    public function champion(Region $region = Region::KANTO): static
+    {
+        return $this->state([
+            'trainer_class' => 'Champion',
+            'role'          => TrainerRole::CHAMPION,
+            'category'      => null,
+            'region'        => $region,
+            'position'      => 5,
+            'payout'        => 0,
+        ]);
+    }
 }

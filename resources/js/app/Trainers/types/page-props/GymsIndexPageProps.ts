@@ -53,6 +53,9 @@ export type GymsIndexPageProps = {
   eliteFour: {
     members: EliteFourMember[];
     isChampionBeaten: boolean;
+    championPrize: number;
+    run: { stage: number } | null;
+    activeRunRegion: Region | null;
   };
   party: GymPartyPokemon[];
   isBattleInProgress: boolean;

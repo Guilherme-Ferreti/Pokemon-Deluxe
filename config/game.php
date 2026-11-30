@@ -153,5 +153,6 @@ return [
     'trainers' => [
         'min_payout_ratio'         => 0.1, // Least share of a trainer's full payout a win pays, however much the player outlevels it (0.1 = 10%).
         'explore_payout_per_level' => 100, // Full payout of a trainer met while exploring, per level of its team's average level.
+        'champion_prize'           => 30_000, // Paid the first time a player beats a region's Champion, with no level reduction.
     ],
 ];

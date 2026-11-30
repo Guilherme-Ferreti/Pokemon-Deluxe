@@ -8,6 +8,7 @@ use Shared\Enums\PokemonType;
 use Shared\Enums\Region;
 use Shared\Enums\TrainerRole;
 use Shared\Models\Battle;
+use Shared\Models\EliteFourRun;
 use Shared\Models\Pokemon;
 use Shared\Models\Species;
 use Shared\Models\Trainer;
@@ -64,6 +65,9 @@ it('shows the region gyms with their teams, won badges, the Elite Four and the p
             ->where('eliteFour.members.1.id', $lance->id)
             ->where('eliteFour.members.1.role', 'champion')
             ->where('eliteFour.isChampionBeaten', false)
+            ->where('eliteFour.championPrize', 30_000)
+            ->where('eliteFour.run', null)
+            ->where('eliteFour.activeRunRegion', null)
             ->has('party', 1)
             ->where('party.0.id', $party->id)
             ->where('party.0.name', $party->getDisplayName())
@@ -108,3 +112,20 @@ it('says when a battle is in progress', function () {
     get(route('trainers.web.gyms.index'))
         ->assertInertia(fn (Assert $page) => $page->where('isBattleInProgress', true));
 });
+
+it('shows the active Elite Four run in its own region only', function (string $shownRegion, ?array $expectedRun) {
+    $user = User::factory()->create();
+    EliteFourRun::factory()->for($user)->atStage(3)->create(['region' => Region::JOHTO]);
+    EliteFourRun::factory()->atStage(4)->create(['region' => Region::KANTO]);
+
+    actingAs($user);
+
+    get(route('trainers.web.gyms.index', ['region' => $shownRegion]))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('eliteFour.run', $expectedRun)
+            ->where('eliteFour.activeRunRegion', 'johto')
+        );
+})->with([
+    'the run\'s region' => ['johto', ['stage' => 3]],
+    'another region'    => ['kanto', null],
+]);

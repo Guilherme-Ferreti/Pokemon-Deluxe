@@ -78,7 +78,7 @@ final readonly class GymsIndexPageProps implements ProvidesInertiaProperties
     }
 
     /**
-     * @return array{members: list<EliteFourMemberProp>, isChampionBeaten: bool}
+     * @return array{members: list<EliteFourMemberProp>, isChampionBeaten: bool, championPrize: int, run: array{stage: int}|null, activeRunRegion: Region|null}
      */
     private function getEliteFourProp(): array
     {
@@ -86,7 +86,8 @@ final readonly class GymsIndexPageProps implements ProvidesInertiaProperties
             ->sortBy(fn (Trainer $trainer) => [$trainer->role === TrainerRole::CHAMPION, $trainer->position])
             ->values();
 
-        $champion = $members->firstWhere('role', TrainerRole::CHAMPION);
+        $champion  = $members->firstWhere('role', TrainerRole::CHAMPION);
+        $activeRun = currentUser()->eliteFourRuns()->active()->first();
 
         return [
             'members' => array_values($members->map(fn (Trainer $trainer) => [
@@ -101,6 +102,9 @@ final readonly class GymsIndexPageProps implements ProvidesInertiaProperties
                 ->whereBelongsTo(currentUser())
                 ->whereBelongsTo($champion)
                 ->exists(),
+            'championPrize'   => (int) config('game.trainers.champion_prize'),
+            'run'             => $activeRun?->region === $this->region ? ['stage' => $activeRun->stage] : null,
+            'activeRunRegion' => $activeRun?->region,
         ];
     }
 

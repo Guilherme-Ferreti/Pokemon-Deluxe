@@ -39,6 +39,7 @@ use Shared\ValueObjects\IncubatorIndex;
  * @property-read EloquentCollection<int, Pokemon> $pokemon
  * @property-read EloquentCollection<int, Incubation> $incubations
  * @property-read EloquentCollection<int, Battle> $battles
+ * @property-read EloquentCollection<int, EliteFourRun> $eliteFourRuns
  * @property-read Encounter|null $encounter
  * @property-read EloquentCollection<int, UserMission> $missions
  */
@@ -97,6 +98,14 @@ final class User extends Authenticatable
     public function battles(): HasMany
     {
         return $this->hasMany(Battle::class);
+    }
+
+    /**
+     * @return HasMany<EliteFourRun, $this>
+     */
+    public function eliteFourRuns(): HasMany
+    {
+        return $this->hasMany(EliteFourRun::class);
     }
 
     /**

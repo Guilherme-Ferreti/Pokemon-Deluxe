@@ -6,6 +6,7 @@ namespace App\Trainers\Listeners;
 
 use App\Battle\Events\BattleEnded;
 use App\Economy\Actions\AddMoneyAction;
+use App\Trainers\Actions\RecordTrainerVictoryAction;
 use App\Trainers\Events\BadgeEarned;
 use App\Trainers\Mechanics\TrainerPayoutCalculator;
 use App\Trainers\Queries\BadgesQuery;
@@ -16,7 +17,6 @@ use Shared\Enums\BattleType;
 use Shared\Enums\TrainerRole;
 use Shared\Models\Battle;
 use Shared\Models\Trainer;
-use Shared\Models\TrainerVictory;
 use Shared\Models\User;
 use Shared\ValueObjects\BattleLogEntry;
 use Shared\ValueObjects\BattleSide;
@@ -54,7 +54,7 @@ final class PayOutOnBattleEnded
             }
 
             $trainer    = Trainer::query()->findOrFail($event->trainerId);
-            $isFirstWin = $this->recordVictory($user, $trainer);
+            $isFirstWin = new RecordTrainerVictoryAction()->handle($user, $trainer);
 
             return $isFirstWin && $trainer->role === TrainerRole::GYM_LEADER ? $trainer : null;
         });
@@ -82,18 +82,6 @@ final class PayOutOnBattleEnded
         }
 
         return array_sum(array_map(fn (Combatant $combatant) => $combatant->level, $combatants)) / count($combatants);
-    }
-
-    private function recordVictory(User $user, Trainer $trainer): bool
-    {
-        $victory = TrainerVictory::query()->firstOrCreate(
-            ['user_id' => $user->id, 'trainer_id' => $trainer->id],
-            ['wins' => 0, 'first_won_at' => now()],
-        );
-
-        $victory->increment('wins');
-
-        return $victory->wasRecentlyCreated;
     }
 
     private function dispatchBadgeEarned(User $user, Trainer $leader): void

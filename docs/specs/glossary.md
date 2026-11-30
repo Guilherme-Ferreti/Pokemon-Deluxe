@@ -164,7 +164,9 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Challenge a gym | `ChallengeGymAction`, `NotAGymLeaderException`, `GymTeamSizeException`, `GymPokemonNotInPartyException`, `ChallengeGymRequest`, `ChallengeGymController` | A `GYM` battle with 1 to as many party Pokémon as the leader brings, in the chosen order. |
 | Payout | `payout`, `TrainerPayoutCalculator::payout()`, `fullExplorePayout()`, `BattleState::$trainerPayout`, `game.trainers.min_payout_ratio`, `explore_payout_per_level` | Full money for beating a trainer; reduced when the player outlevels it, never below 10%. A trainer met while exploring pays ₽ 100 per level of its team's average level. |
 | Trainer team roll | `TrainerTeamRoller::roll()` | A random NPC team from given species, levels and boost, with base moves (Battle Tower). |
-| Elite Four run | `EliteFourRun`, `stage` 1–5 | Stage 5 is the Champion. |
+| Elite Four run | `EliteFourRun` (`stage` 1–5, `status` `EliteFourRunStatus`, `battle_id`, `champion_prize`), `StartEliteFourRunAction`, `ContinueEliteFourRunAction`, `AdvanceEliteFourRunOnBattleEnded`, `EliteFourOpponentQuery`, `BadgesMissingException`, `EliteFourRunAlreadyActiveException`, `EliteFourRunNotActiveException`, `EliteFourCard`, `eliteFourRun` (battle page prop) | Stage 5 is the Champion. `battle_id` is the run's latest battle. |
+| Champion win | `ChampionDefeated` (`isFirstWin`), `game.trainers.champion_prize`, `AdvanceMissionsOnChampionDefeated` | The prize is paid on the first win only. |
+| Record a trainer victory | `RecordTrainerVictoryAction` (returns whether it is the first win) | |
 | Battle Tower run | `TowerRun`, `floor` | `floor` is the next floor to fight. |
 | Checkpoint | `TowerFloorCalculator::isCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |
 | Battle Points | `battle_points` | Earned in the Tower. |
@@ -186,7 +188,7 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Display portrait | `Species::getDisplayPortrait($isShiny)`, `Pokemon::getDisplayPortrait()` | The shiny portrait for a shiny Pokémon, falling back to the regular one. |
 | Party order | `party_position` (1–6), `inPartyOrder()`, `ReorderPartyAction`, `PartyOrderMismatchException`, `usePartyOrder` | The sending-out order; the first one leads. `inPartyOrder()` lists the party in that order; `inParty()` only filters. |
 | Tower team order | `ReorderTowerTeamAction` | The run's own sending-out order. |
-| Quit the Elite Four | `QuitEliteFourRunAction`, status `QUIT` on `EliteFourRun` | Between battles only. |
+| Quit the Elite Four | `QuitEliteFourRunAction`, status `QUIT` on `EliteFourRun`, `EliteFourBattleOngoingException`, `EliteFourQuitButton` | Between battles only. |
 | Champion prize | `game.trainers.champion_prize` | ₽ 30,000 for beating a region's Champion the first time. |
 
 ## Naming recipes

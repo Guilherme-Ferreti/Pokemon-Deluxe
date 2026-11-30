@@ -3,20 +3,25 @@
 declare(strict_types=1);
 
 use App\Battle\Enums\BattleScene;
+use App\Trainers\Actions\ContinueEliteFourRunAction;
 use Inertia\Testing\AssertableInertia as Assert;
 use Shared\Enums\Ailment;
 use Shared\Enums\Area;
 use Shared\Enums\BattleLogKind;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\BattleType;
+use Shared\Enums\EliteFourRunStatus;
 use Shared\Enums\PokemonGender;
 use Shared\Enums\PokemonType;
 use Shared\Models\Battle;
+use Shared\Models\EliteFourRun;
 use Shared\Models\InventoryItem;
 use Shared\Models\Move;
 use Shared\Models\Pokeball;
 use Shared\Models\Pokemon;
 use Shared\Models\Species;
+use Shared\Models\Trainer;
+use Shared\Models\TrainerPokemon;
 use Shared\Models\User;
 use Shared\ValueObjects\BattleLogEntry;
 use Shared\ValueObjects\BattleSide;
@@ -855,4 +860,46 @@ it('shows the caught pokemon and the ball it was caught with on the end screen',
 })->with([
     'in the party' => [true],
     'in the box'   => [false],
+]);
+
+it('shows the Elite Four run after one of its battles ends', function (int $stageAfter, EliteFourRunStatus $runStatus, int $championPrize, array $expectedRun) {
+    $user   = User::factory()->create();
+    $tackle = Move::factory()->create();
+    Pokemon::factory()->for($user)->inParty()->withActiveMoves()->create(['party_position' => 1]);
+
+    TrainerPokemon::factory()->for(Trainer::factory()->eliteFourMember(position: 1)->create(['name' => 'Lorelei']))->create(['move_slugs' => [$tackle->slug]]);
+    TrainerPokemon::factory()->for(Trainer::factory()->eliteFourMember(position: 2)->create(['name' => 'Bruno']))->create(['move_slugs' => [$tackle->slug]]);
+    TrainerPokemon::factory()->for(Trainer::factory()->eliteFourMember(position: 3)->create(['name' => 'Agatha']))->create(['move_slugs' => [$tackle->slug]]);
+    TrainerPokemon::factory()->for(Trainer::factory()->champion()->create(['name' => 'Blue']))->create(['move_slugs' => [$tackle->slug]]);
+
+    $run    = EliteFourRun::factory()->for($user)->atStage($stageAfter === 3 ? 2 : 5)->create();
+    $battle = new ContinueEliteFourRunAction()->handle($run);
+
+    $battle->update(['status' => BattleStatus::WON]);
+    $run->update(['stage' => $stageAfter, 'status' => $runStatus, 'champion_prize' => $championPrize]);
+
+    actingAs($user)
+        ->get(route('battle.web.show'))
+        ->assertInertia(fn (Assert $page) => $page->where('eliteFourRun', $expectedRun));
+})->with([
+    'a member beaten' => [3, EliteFourRunStatus::ACTIVE, 0, [
+        'regionLabel'      => 'Kanto',
+        'status'           => 'active',
+        'beatenCount'      => 2,
+        'stageCount'       => 5,
+        'opponentName'     => 'Elite Four Bruno',
+        'nextOpponentName' => 'Agatha',
+        'firstMemberName'  => 'Lorelei',
+        'championPrize'    => 0,
+    ]],
+    'the Champion beaten' => [5, EliteFourRunStatus::WON, 30_000, [
+        'regionLabel'      => 'Kanto',
+        'status'           => 'won',
+        'beatenCount'      => 5,
+        'stageCount'       => 5,
+        'opponentName'     => 'Champion Blue',
+        'nextOpponentName' => null,
+        'firstMemberName'  => 'Lorelei',
+        'championPrize'    => 30_000,
+    ]],
 ]);

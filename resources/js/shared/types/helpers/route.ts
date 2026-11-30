@@ -91,6 +91,11 @@ type RouteParameters = {
     trainer: string | number;
   };
   'trainers.web.gyms.index': never;
+  'trainers.web.elite-four.continue': never;
+  'trainers.web.elite-four.quit': never;
+  'trainers.web.elite-four.start': {
+    region: string | number;
+  };
   'trainers.web.gyms.challenge': {
     trainer: string | number;
   };
@@ -182,6 +187,9 @@ const routes = {
   'trainers.web.index': 'trainers',
   'trainers.web.challenge': 'trainers/{trainer}/challenge',
   'trainers.web.gyms.index': 'gyms',
+  'trainers.web.elite-four.continue': 'gyms/elite-four/continue',
+  'trainers.web.elite-four.quit': 'gyms/elite-four',
+  'trainers.web.elite-four.start': 'gyms/{region}/elite-four',
   'trainers.web.gyms.challenge': 'gyms/{trainer}/challenge',
   'storage.local.upload': 'storage/{path}',
 };

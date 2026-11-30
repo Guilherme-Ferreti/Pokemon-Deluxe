@@ -4,6 +4,7 @@ import type {
   BattleLogKind,
   BattleStatus,
   BattleType,
+  EliteFourRunStatus,
 } from '@/shared/types/enums';
 import type { Move, Pokemon, Species } from '@/shared/types/response';
 import type { BattleScene } from '../enums/BattleScene';
@@ -119,5 +120,15 @@ export type BattleShowPageProps = {
       pokeballName: string;
       isInParty: boolean;
     } | null;
+  } | null;
+  eliteFourRun: {
+    regionLabel: string;
+    status: EliteFourRunStatus;
+    beatenCount: number;
+    stageCount: number;
+    opponentName: string | null;
+    nextOpponentName: string | null;
+    firstMemberName: string | null;
+    championPrize: number;
   } | null;
 };
