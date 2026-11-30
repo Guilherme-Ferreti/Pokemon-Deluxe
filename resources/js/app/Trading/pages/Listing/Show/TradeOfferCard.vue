@@ -51,7 +51,6 @@
         v-for="pokemon in offer.pokemon"
         :key="pokemon.id"
         class="flex items-center gap-2 rounded-lg border p-2"
-        :class="pokemon.isShiny && 'border-amber-300 dark:border-amber-700'"
       >
         <SpeciesSprite
           class="size-10"

@@ -23,13 +23,7 @@
             <li
               v-for="member in gym.team"
               :key="member.id"
-              :class="
-                cn(
-                  'flex flex-col items-center gap-1 rounded-lg border p-2 text-center text-xs',
-                  member.isShiny &&
-                    'border-amber-400 ring-2 ring-amber-200 dark:border-amber-500 dark:ring-amber-900',
-                )
-              "
+              class="flex flex-col items-center gap-1 rounded-lg border p-2 text-center text-xs"
             >
               <SpeciesPortrait
                 class="size-10"
@@ -155,7 +149,6 @@ import {
   DialogScrollContent,
   DialogTitle,
 } from '@/shared/components/ui/dialog';
-import { cn } from '@/shared/lib/utils';
 import { route } from '@/shared/types/helpers/route';
 import type {
   Gym,

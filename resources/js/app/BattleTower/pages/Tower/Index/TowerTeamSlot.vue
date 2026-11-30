@@ -30,13 +30,7 @@
       {{ position }}
     </Badge>
     <SpeciesPortrait
-      :class="
-        cn(
-          'size-10 shrink-0 rounded-md',
-          isShiny && 'ring-2 ring-amber-300 dark:ring-amber-600',
-          isFainted && 'grayscale',
-        )
-      "
+      :class="cn('size-10 shrink-0 rounded-md', isFainted && 'grayscale')"
       :url="portrait"
       :name="name"
     />

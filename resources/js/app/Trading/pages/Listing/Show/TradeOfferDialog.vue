@@ -84,10 +84,6 @@
               >
                 <SpeciesPortrait
                   class="size-10"
-                  :class="
-                    pokemon.isShiny &&
-                    'ring-2 ring-amber-300 dark:ring-amber-600'
-                  "
                   :url="pokemon.portrait"
                   :name="pokemon.name"
                 />

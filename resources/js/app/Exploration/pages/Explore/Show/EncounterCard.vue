@@ -3,7 +3,7 @@
     class="mx-auto w-full max-w-md items-center gap-4 px-6 text-center"
     :class="{
       'border-amber-400 ring-1 ring-amber-400 dark:border-amber-500 dark:ring-amber-500':
-        isRare,
+        rarityLabel !== null,
     }"
     :data-test="isRare ? 'encounter-card--rare' : 'encounter-card'"
   >

@@ -1,9 +1,6 @@
 <template>
   <Card
     class="h-full items-center gap-2 p-4 text-center"
-    :class="
-      listing.pokemon.isShiny && 'ring-1 ring-amber-300 dark:ring-amber-700'
-    "
     :data-test="`trade-listing-${listing.id}-card`"
   >
     <SpeciesSprite

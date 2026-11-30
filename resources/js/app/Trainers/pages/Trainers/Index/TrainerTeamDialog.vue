@@ -29,13 +29,7 @@
         <li
           v-for="member in trainer.team"
           :key="member.id"
-          :class="
-            cn(
-              'flex flex-col items-center gap-1 rounded-lg border p-3 text-center',
-              member.isShiny &&
-                'border-amber-400 ring-2 ring-amber-200 dark:border-amber-500 dark:ring-amber-900',
-            )
-          "
+          class="flex flex-col items-center gap-1 rounded-lg border p-3 text-center"
           :data-test="`trainer-${trainer.id}-team-dialog__member-${member.id}-item`"
         >
           <SpeciesPortrait
@@ -85,7 +79,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
-import { cn } from '@/shared/lib/utils';
 import type { TrainerListItem } from '../../../types/page-props/TrainersIndexPageProps';
 import TrainerChallengeButton from './TrainerChallengeButton.vue';
 

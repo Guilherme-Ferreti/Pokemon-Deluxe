@@ -18,9 +18,6 @@
         <div class="flex items-center gap-3 rounded-lg border p-3">
           <SpeciesPortrait
             class="size-12 shrink-0"
-            :class="
-              pokemon.isShiny && 'ring-2 ring-amber-300 dark:ring-amber-600'
-            "
             :url="pokemon.portrait"
             :name="pokemon.name"
           />

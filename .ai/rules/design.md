@@ -44,7 +44,7 @@ How pages look and behave. Follow it for every new page or component; tasks in `
 - The theme supports dark mode. Every colour added must have a `dark:` variant, as `PokemonTypeBadges` does.
 - Colour carries meaning, never decoration:
   - Type colours: only from `PokemonTypeBadges`' palette.
-  - Gold (`amber`/`yellow` ring or badge): shiny and rare things (shiny, legendary, mythical).
+  - Gold (`amber`/`yellow`): shiny and rare things (shiny, legendary, mythical). Shiny Pokémon never get a gold ring or border on their portrait, sprite, card or hero; a "Shiny" badge or gold text marks them.
   - Green: success and "good" (HP above 50%, boosted ball, mission complete).
   - Yellow: warning (HP 20–50%, high boost-stone failure chance).
   - Red (`destructive`): danger and loss (HP below 20%, destructive buttons, errors).
@@ -53,7 +53,7 @@ How pages look and behave. Follow it for every new page or component; tasks in `
 ## Text
 
 - A Pokémon's name always includes "Shiny" when it is shiny ("Shiny Charmeleon", evolving into "Shiny Charizard"), everywhere the name appears: titles, dialogs, toasts, logs and confirmations. Use `PokemonDisplayName` / `getDisplayName()`, never the bare species name, for a Pokémon the player owns or meets.
-- No star or other icon before or inside a shiny Pokémon's name: "Shiny" in the name says it. Shiny is shown with the gold border or a "Shiny" badge where a card needs extra emphasis; the badge itself may carry a star icon.
+- No star or other icon before or inside a shiny Pokémon's name: "Shiny" in the name says it. Shiny is shown with a "Shiny" badge where a card needs extra emphasis (never a gold border); the badge itself may carry a star icon.
 - Sentence case everywhere: "Keep exploring", not "Keep Exploring".
 - A TM is always named by its code and move: "TM 395 Ice Beam" (the move's `tm_code`, with a space after "TM"), in lists, dialogs, toasts and the inventory. Lists of TMs are sorted by code.
 - Numbers players compare use thousands separators (₽ 12,450) and units (Lv 36, +14, x3.5).

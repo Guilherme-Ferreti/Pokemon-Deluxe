@@ -49,12 +49,7 @@
             :data-test="`tower-run-summary-card__xp-${index + 1}-item`"
           >
             <SpeciesPortrait
-              :class="
-                cn(
-                  'size-10 shrink-0',
-                  member.isShiny && 'ring-2 ring-amber-300 dark:ring-amber-600',
-                )
-              "
+              class="size-10 shrink-0"
               :url="member.portrait"
               :name="member.name"
             />
@@ -125,7 +120,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/shared/components/ui/card';
-import { cn } from '@/shared/lib/utils';
 import { route } from '@/shared/types/helpers/route';
 import type {
   BattleTowerIndexPageProps,

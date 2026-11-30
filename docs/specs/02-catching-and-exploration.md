@@ -143,7 +143,7 @@ Balls have conditions, as in the main games. The game has no weight, speed, fish
 └──────────────────────────────────────────────────────────┘
 ```
 
-- The encounter card is the centre of the page. Shiny and legendary encounters get a gold border and badge so they stand out before the fight.
+- The encounter card is the centre of the page. Shiny and legendary encounters get a gold badge so they stand out before the fight; legendary and mythical ones also get a gold border (shinies don't).
 - **Pokémon found here** opens a modal: a grid of species portraits with names, a search box, and a type filter ("All types" or one type). No caught counts.
 - On a phone the card fills the width and the two buttons stack.
 

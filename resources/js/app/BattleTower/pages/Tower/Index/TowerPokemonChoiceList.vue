@@ -43,12 +43,7 @@
           "
         >
           <SpeciesPortrait
-            :class="
-              cn(
-                'size-8 shrink-0',
-                member.isShiny && 'ring-2 ring-amber-300 dark:ring-amber-600',
-              )
-            "
+            class="size-8 shrink-0"
             :url="member.portrait"
             :name="member.name"
           />

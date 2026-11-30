@@ -24,13 +24,7 @@
         <li
           v-for="(member, index) in encounter.team"
           :key="index"
-          :class="
-            cn(
-              'rounded-lg border p-1',
-              member.isShiny &&
-                'border-amber-400 ring-1 ring-amber-200 dark:border-amber-500 dark:ring-amber-900',
-            )
-          "
+          class="rounded-lg border p-1"
         >
           <SpeciesPortrait
             class="size-10"
@@ -61,7 +55,6 @@ import MoneyAmount from '@/shared/components/game/MoneyAmount.vue';
 import SpeciesPortrait from '@/shared/components/game/SpeciesPortrait.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import { Card } from '@/shared/components/ui/card';
-import { cn } from '@/shared/lib/utils';
 import type { ExploreTrainerEncounter } from '../../../types/page-props/ExploreShowPageProps';
 import EncounterActions from './EncounterActions.vue';
 

@@ -2,7 +2,6 @@
   <Card
     class="flex-col gap-6 p-6 sm:flex-row"
     data-test="trade-listing-hero"
-    :class="pokemon.isShiny && 'ring-1 ring-amber-300 dark:ring-amber-700'"
   >
     <SpeciesSprite
       class="size-32 shrink-0 self-center sm:self-start"
