@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Pokemon\Events\PokemonBoosted;
+use Illuminate\Support\Facades\Event;
 use Shared\Enums\PokemonType;
 use Shared\Helpers\RandomHelper;
 use Shared\Models\EvolutionItem;
@@ -361,6 +363,8 @@ it('disables the boost button at the max boost', function () {
 });
 
 it('keeps the boost result open when the pokemon reaches the max boost', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->inBox()->boosted(99)->create();
 

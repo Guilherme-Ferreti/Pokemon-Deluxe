@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Inventory\Exceptions\InsufficientInventoryException;
 use App\Pokemon\Actions\UseBoostStonesAction;
+use App\Pokemon\Events\PokemonBoosted;
 use App\Pokemon\Exceptions\MaxBoostReachedException;
 use App\Pokemon\ValueObjects\BoostResult;
+use Illuminate\Support\Facades\Event;
 use Shared\Helpers\RandomHelper;
 use Shared\Models\InventoryItem;
 use Shared\Models\Pokemon;
@@ -13,6 +15,8 @@ use Shared\Models\SpecialItem;
 use Shared\Models\User;
 
 it('uses one stone', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(14)->create();
     $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 5]);
@@ -27,6 +31,8 @@ it('uses one stone', function () {
 });
 
 it('stops at the target boost', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(10)->create();
     $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 50]);
@@ -40,6 +46,8 @@ it('stops at the target boost', function () {
 });
 
 it('stops at the most stones to use', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(10)->create();
     $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 50]);
@@ -54,6 +62,8 @@ it('stops at the most stones to use', function () {
 });
 
 it('stops at the max boost', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(98)->create();
     $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 10]);
@@ -67,6 +77,8 @@ it('stops at the max boost', function () {
 });
 
 it('stops when the player runs out of stones', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(5)->create();
     $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 2]);
@@ -81,6 +93,8 @@ it('stops when the player runs out of stones', function () {
 });
 
 it('uses up failed stones without lowering the boost', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(60)->create();
     $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 10]);
@@ -122,4 +136,38 @@ it('refuses without boost stones', function () {
 
     expect(fn () => new UseBoostStonesAction()->handle($pokemon, 1))->toThrow(InsufficientInventoryException::class)
         ->and($pokemon->fresh()->boost)->toBe(10);
+});
+
+it('announces the new boost', function () {
+    Event::fake([PokemonBoosted::class]);
+
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->boosted(14)->create();
+
+    InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 5]);
+
+    RandomHelper::fake([true, false, true]);
+
+    new UseBoostStonesAction()->handle($pokemon, 3);
+
+    Event::assertDispatchedTimes(PokemonBoosted::class, 1);
+    Event::assertDispatched(
+        PokemonBoosted::class,
+        fn (PokemonBoosted $event) => $event->pokemonId === $pokemon->id && $event->userId === $user->id && $event->boostBefore === 14 && $event->boostAfter === 16,
+    );
+});
+
+it('announces nothing when every stone fails', function () {
+    Event::fake([PokemonBoosted::class]);
+
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->boosted(14)->create();
+
+    InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 5]);
+
+    RandomHelper::fake([false, false]);
+
+    new UseBoostStonesAction()->handle($pokemon, 2);
+
+    Event::assertNotDispatched(PokemonBoosted::class);
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Economy\Actions;
 
+use App\Economy\Events\MoneySpent;
 use App\Economy\Exceptions\NotEnoughMoneyException;
 use InvalidArgumentException;
 use Shared\Models\User;
@@ -24,6 +25,8 @@ final class SpendMoneyAction
         $isSpent = $this->decrementMoneyIfEnough();
 
         throw_unless($isSpent, fn () => new NotEnoughMoneyException($this->amount, $this->user->money));
+
+        MoneySpent::dispatch($this->user->id, $this->amount);
     }
 
     private function ensureAmountIsPositive(): void

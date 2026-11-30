@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Pokemon\Actions;
 
 use App\Inventory\Actions\RemoveInventoryItemAction;
+use App\Pokemon\Events\TmTaught;
 use App\Pokemon\Exceptions\MoveAlreadyKnownException;
 use App\Pokemon\Exceptions\TmRequirementNotMetException;
 use App\Pokemon\Support\LockKeys;
@@ -42,6 +43,8 @@ final class TeachTmAction
 
             $this->pokemon->knownMoves()->attach($this->move->id, ['slot' => $this->firstEmptySlot()]);
         });
+
+        TmTaught::dispatch($this->pokemon->id, $this->pokemon->user_id, $this->move->id);
     }
 
     private function ensureMoveIsNotKnown(): void

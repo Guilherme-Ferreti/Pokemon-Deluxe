@@ -1933,7 +1933,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.6 Events for the other goals
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the rest of today's built features advance missions.
 
@@ -1942,6 +1942,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** each event advances its goal (one test per listener); a catch counts as a wild win; losses and runs count for nothing.
 
 **Done when:** tests pass.
+
+- As built: three new events. `App\Pokemon\Events\PokemonBoosted` (`pokemonId`, `userId`, `boostBefore`, `boostAfter`) is dispatched by `UseBoostStonesAction` only when the boost went up. `App\Pokemon\Events\TmTaught` (`pokemonId`, `userId`, `moveId`) is dispatched by `TeachTmAction`. `App\Economy\Events\MoneySpent` (`userId`, `amount`) is dispatched by `SpendMoneyAction`, so shop purchases and incubators both count. A Mega evolution counts for both `EVOLVE_POKEMON` and `MEGA_EVOLVE`. `REACH_LEVEL` and `REACH_BOOST` get the new level or boost as the amount. The listeners run synchronously, so a test that fakes `RandomHelper` and fires one of these events also fakes the event: otherwise the first mission call of the day rolls the dailies and uses up the faked values.
 
 ### 5.7 Claim a reward
 

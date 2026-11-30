@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Battle\Events\BattleEnded;
 use App\Pokemon\Events\PokemonCaught;
 use Illuminate\Support\Facades\Event;
 use Shared\Enums\BattleStatus;
@@ -73,7 +74,7 @@ it('catches the wild pokemon with the chosen ball', function () {
 
     InventoryItem::factory()->for($user)->pokeball($pokeBall)->create(['quantity' => 3]);
 
-    Event::fake([PokemonCaught::class]);
+    Event::fake([PokemonCaught::class, BattleEnded::class]);
     RandomHelper::fake([true]);
 
     actingAs($user)

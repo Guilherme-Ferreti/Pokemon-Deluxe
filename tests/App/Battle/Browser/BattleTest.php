@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Battle\Events\BattleEnded;
 use App\Pokemon\Events\PokemonCaught;
 use Illuminate\Support\Facades\Event;
 use Shared\Enums\BattleLogKind;
@@ -462,7 +463,7 @@ it('throws a ball from the throw ball dialog and shows the caught result card', 
         ),
     ]);
 
-    Event::fake([PokemonCaught::class]);
+    Event::fake([PokemonCaught::class, BattleEnded::class]);
     RandomHelper::fake([true]);
 
     actingAs($user);
@@ -1120,6 +1121,8 @@ it('shows a pokemon details in a sheet from its portrait on a phone, without pic
 });
 
 it('clears the bench pick when the pokemon in battle faints or the battle ends', function (int $playerHp, int $opponentHp, string $nextCard) {
+    Event::fake([BattleEnded::class]);
+
     $user    = User::factory()->create();
     $pikachu = Species::factory()->create(['name' => 'Pikachu', 'types' => [PokemonType::ELECTRIC]]);
     $eevee   = Species::factory()->create(['name' => 'Eevee', 'types' => [PokemonType::NORMAL]]);

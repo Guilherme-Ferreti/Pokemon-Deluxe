@@ -161,6 +161,8 @@ it('lets the opponent move first when the turn order roll fails, and a fainted p
 });
 
 it('does not let a fainted opponent act', function () {
+    Event::fake([BattleEnded::class]);
+
     $pikachu      = Species::factory()->create(['name' => 'Pikachu', 'types' => [PokemonType::ELECTRIC]]);
     $pidgey       = Species::factory()->create(['name' => 'Pidgey', 'types' => [PokemonType::NORMAL, PokemonType::FLYING]]);
     $thunderShock = Move::factory()->plainDamage()->create(['name' => 'Thunder Shock', 'type' => PokemonType::ELECTRIC, 'power' => 40]);
@@ -479,6 +481,8 @@ describe('move outcomes', function () {
     ]);
 
     it('deals each hit of a multi-hit move separately and stops when the defender faints', function (int $opponentHp, array $playerRolls, int $expectedOpponentHp, array $expectedLines) {
+        Event::fake([BattleEnded::class]);
+
         $pikachu    = Species::factory()->create(['name' => 'Pikachu', 'types' => [PokemonType::ELECTRIC]]);
         $pidgey     = Species::factory()->create(['name' => 'Pidgey', 'types' => [PokemonType::NORMAL, PokemonType::FLYING]]);
         $furyAttack = Move::factory()->plainDamage()->create(['name' => 'Fury Attack', 'type' => PokemonType::NORMAL, 'power' => 15, 'accuracy' => 85, 'min_hits' => 2, 'max_hits' => 5]);
@@ -1180,6 +1184,8 @@ describe('status effects', function () {
     ]);
 
     it('deals end-of-turn damage in move order and stops once a side has no pokemon left', function (bool $isPlayerFirst, int $currentHp, int $expectedPlayerHp, int $expectedOpponentHp, BattleStatus $expectedStatus, array $expectedLog) {
+        Event::fake([BattleEnded::class]);
+
         $pikachu = Species::factory()->create(['name' => 'Pikachu', 'types' => [PokemonType::ELECTRIC]]);
         $pidgey  = Species::factory()->create(['name' => 'Pidgey', 'types' => [PokemonType::NORMAL, PokemonType::FLYING]]);
         $growl   = Move::factory()->plainDamage()->create(['name' => 'Growl', 'category' => MoveCategory::AILMENT, 'type' => PokemonType::NORMAL, 'power' => null]);

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Pokemon\Events\PokemonBoosted;
+use Illuminate\Support\Facades\Event;
 use Shared\Helpers\RandomHelper;
 use Shared\Models\InventoryItem;
 use Shared\Models\Pokemon;
@@ -23,6 +25,8 @@ it("gives 404 for another player's pokemon", function () {
 });
 
 it('uses boost stones and flashes the result', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(14)->create();
     $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 5]);
@@ -46,6 +50,8 @@ it('uses boost stones and flashes the result', function () {
 });
 
 it('stops at the target boost', function () {
+    Event::fake([PokemonBoosted::class]);
+
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->boosted(10)->create();
 

@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Economy\Actions\SpendMoneyAction;
+use App\Economy\Events\MoneySpent;
 use App\Economy\Exceptions\NotEnoughMoneyException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Shared\Models\User;
 
 use function Pest\Laravel\assertDatabaseCount;
@@ -68,4 +70,25 @@ it('leaves the money unchanged when the transaction is rolled back', function ()
         throw new RuntimeException('Rolling back the transaction.');
     }))->toThrow(RuntimeException::class)
         ->and($user->fresh()->money)->toBe(500);
+});
+
+it('announces the money spent', function () {
+    Event::fake([MoneySpent::class]);
+
+    $user = User::factory()->withMoney(2000)->create();
+
+    new SpendMoneyAction()->handle($user, 1200);
+
+    Event::assertDispatchedTimes(MoneySpent::class, 1);
+    Event::assertDispatched(MoneySpent::class, fn (MoneySpent $event) => $event->userId === $user->id && $event->amount === 1200);
+});
+
+it('announces nothing when the money is not enough', function () {
+    Event::fake([MoneySpent::class]);
+
+    $user = User::factory()->withMoney(500)->create();
+
+    expect(fn () => new SpendMoneyAction()->handle($user, 501))->toThrow(NotEnoughMoneyException::class);
+
+    Event::assertNotDispatched(MoneySpent::class);
 });

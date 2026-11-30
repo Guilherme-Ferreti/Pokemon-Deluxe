@@ -117,7 +117,7 @@ it('catches the wild pokemon, which joins the party, and ends the battle as caug
 });
 
 it('sends the caught pokemon to the box when the party is full', function () {
-    Event::fake([PokemonCaught::class]);
+    Event::fake([PokemonCaught::class, BattleEnded::class]);
 
     config()->set('game.user.max_party_size', 1);
 

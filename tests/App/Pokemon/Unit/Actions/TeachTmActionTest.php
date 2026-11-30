@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Inventory\Exceptions\InsufficientInventoryException;
 use App\Pokemon\Actions\TeachTmAction;
+use App\Pokemon\Events\TmTaught;
 use App\Pokemon\Exceptions\MoveAlreadyKnownException;
 use App\Pokemon\Exceptions\TmRequirementNotMetException;
+use Illuminate\Support\Facades\Event;
 use Shared\Models\InventoryItem;
 use Shared\Models\Move;
 use Shared\Models\Pokemon;
@@ -84,4 +86,22 @@ it('refuses a tm the owner does not have', function () {
     expect(fn () => new TeachTmAction()->handle($pokemon, $tm))->toThrow(InsufficientInventoryException::class);
 
     assertDatabaseCount('pokemon_move', 0);
+});
+
+it('announces the taught tm', function () {
+    Event::fake([TmTaught::class]);
+
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->create(['level' => 30]);
+    $tm      = Move::factory()->plainDamage()->create();
+
+    InventoryItem::factory()->for($user)->tm($tm)->create(['quantity' => 1]);
+
+    new TeachTmAction()->handle($pokemon, $tm);
+
+    Event::assertDispatchedTimes(TmTaught::class, 1);
+    Event::assertDispatched(
+        TmTaught::class,
+        fn (TmTaught $event) => $event->pokemonId === $pokemon->id && $event->userId === $user->id && $event->moveId === $tm->id,
+    );
 });

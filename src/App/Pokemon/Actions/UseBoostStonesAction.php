@@ -6,6 +6,7 @@ namespace App\Pokemon\Actions;
 
 use App\Inventory\Actions\RemoveInventoryItemAction;
 use App\Inventory\Exceptions\InsufficientInventoryException;
+use App\Pokemon\Events\PokemonBoosted;
 use App\Pokemon\Exceptions\MaxBoostReachedException;
 use App\Pokemon\Mechanics\BoostStoneRoller;
 use App\Pokemon\Support\LockKeys;
@@ -38,10 +39,16 @@ final class UseBoostStonesAction
         $this->ensureMaxStonesIsPositive();
         $this->ensureTargetBoostIsInRange();
 
-        return Cache::withoutOverlapping(
+        $boostResult = Cache::withoutOverlapping(
             key: LockKeys::pokemonBoost($pokemon->id),
             callback: fn () => DB::transaction(fn () => $this->useBoostStones()),
         );
+
+        if ($boostResult->successes > 0) {
+            PokemonBoosted::dispatch($this->pokemon->id, $this->pokemon->user_id, $boostResult->boostBefore, $boostResult->boostAfter);
+        }
+
+        return $boostResult;
     }
 
     private function useBoostStones(): BoostResult
