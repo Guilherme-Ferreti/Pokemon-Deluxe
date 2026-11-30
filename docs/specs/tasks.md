@@ -2316,7 +2316,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.11 Battle Tower: rules
 
-- [ ] Done
+- [x] Done
 
 **Goal:** checkpoints, opponent strength and Battle Points.
 
@@ -2332,6 +2332,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 **Tests:** the first five checkpoints; level and boost at floors 1, 100, 101, 550, 1000; team sizes; points on normal and checkpoint floors; legendaries not allowed at floor 50, allowed at 51.
 
 **Done when:** tests pass.
+
+- As built: the new `App\BattleTower` domain starts with `TowerFloorCalculator`. Checkpoint *n* is at `first_checkpoint` x *n* + `checkpoint_gap_step` x *n*(*n* − 1) ÷ 2 (10, 25, 45, 70, 100…); `nextCheckpoint()` counts the floor itself (floor 10 → 10, floor 11 → 25) and is not capped at `top_floor` (after floor 945 it gives 1,045). The level cap and the boost cap come from `game.pokemon.max_level` and `max_boost`, and the boost slope is a new key, `game.battle_tower.floors_per_boost` (9).
 
 ### 6.12 Battle Tower: runs
 

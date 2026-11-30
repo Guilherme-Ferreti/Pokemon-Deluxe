@@ -168,7 +168,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Champion win | `ChampionDefeated` (`isFirstWin`), `game.trainers.champion_prize`, `AdvanceMissionsOnChampionDefeated` | The prize is paid on the first win only. |
 | Record a trainer victory | `RecordTrainerVictoryAction` (returns whether it is the first win) | |
 | Battle Tower run | `TowerRun`, `floor` | `floor` is the next floor to fight. |
-| Checkpoint | `TowerFloorCalculator::isCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |
+| Checkpoint | `TowerFloorCalculator::isCheckpoint()`, `nextCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |
+| Tower floor rules | `TowerFloorCalculator` (`opponentLevel()`, `opponentBoost()`, `teamSize()`, `battlePoints()`, `allowsLegendaries()`), `game.battle_tower.*` | Opponent strength, team size and Battle Points for a floor. |
 | Battle Points | `battle_points` | Earned in the Tower. |
 | Best floor | `best_tower_floor` | Highest floor won. |
 | Listing | `TradeListing`, `ListingStatus` | A Pokémon put on the trade market. |

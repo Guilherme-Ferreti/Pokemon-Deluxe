@@ -155,4 +155,16 @@ return [
         'explore_payout_per_level' => 100, // Full payout of a trainer met while exploring, per level of its team's average level.
         'champion_prize'           => 30_000, // Paid the first time a player beats a region's Champion, with no level reduction.
     ],
+
+    'battle_tower' => [
+        'top_floor'                    => 1000, // Last floor of the Battle Tower.
+        'first_checkpoint'             => 10,   // First checkpoint floor (full heal); also the first gap between checkpoints.
+        'checkpoint_gap_step'          => 5,    // How much longer each gap between checkpoints is than the one before (10, 25, 45, 70, 100…).
+        'floors_per_boost'             => 9,    // Floors past the max level per +1 opponent boost (+100 at floor 1,000).
+        'team_size'                    => 3,    // Opponent Pokémon on a normal floor.
+        'checkpoint_team_size'         => 6,    // Opponent Pokémon on a checkpoint floor.
+        'points_per_floor'             => 1,    // Battle Points for each floor won.
+        'points_per_checkpoint_number' => 5,    // Extra Battle Points at a checkpoint, times its number (5 x 2 = 10 at the 2nd checkpoint).
+        'legendaries_after_floor'      => 50,   // Opponent teams include legendaries and mythicals only after this floor.
+    ],
 ];
