@@ -179,6 +179,7 @@ return [
         'looking_for_max_length' => 200, // Most characters in a listing's "Looking for" text.
         'market_page_size'       => 24,  // Listings per page on the Trade market.
         'recent_trades_size'     => 10,  // Recent trades listed under the Trade market.
+        'listing_picker_size'    => 30,  // Pokémon shown at once in the "New listing" picker.
     ],
 
     'notifications' => [

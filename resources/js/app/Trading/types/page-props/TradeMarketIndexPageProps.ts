@@ -1,6 +1,7 @@
 import type { FilterOption, PaginatedList } from '@/shared/types';
 import type { PokemonType } from '@/shared/types/enums';
 import type { PokemonDetails } from '@/shared/types/response';
+import type { ListingRules, PokemonToList } from '../PokemonToList';
 
 export type TradeListingSummary = {
   id: string;
@@ -35,7 +36,13 @@ export type TradeListingFilters = {
   minLevel: number | null;
 };
 
+export type ListablePokemon = PokemonToList & {
+  unlistableReason: string | null;
+};
+
 export type TradeMarketIndexPageProps = {
+  listablePokemon?: ListablePokemon[];
+  listingRules: ListingRules;
   listings: PaginatedList<TradeListingSummary>;
   recentTrades: RecentTrade[];
   filters: {

@@ -3,7 +3,9 @@
   <AppPageHeader
     title="Trade market"
     description="Offer your Pokémon and items for Pokémon other players have listed."
-  />
+  >
+    <TradeListingCreateButton />
+  </AppPageHeader>
   <AppSection>
     <TradeListingSearchForm />
     <TradeListingGrid />
@@ -17,6 +19,7 @@ import AppSection from '@/shared/components/content/AppSection.vue';
 import AppPageHeader from '@/shared/components/layout/AppPageHeader.vue';
 import { route } from '@/shared/types/helpers/route';
 import RecentTradesCard from './RecentTradesCard.vue';
+import TradeListingCreateButton from './TradeListingCreateButton.vue';
 import TradeListingGrid from './TradeListingGrid.vue';
 import TradeListingSearchForm from './TradeListingSearchForm.vue';
 

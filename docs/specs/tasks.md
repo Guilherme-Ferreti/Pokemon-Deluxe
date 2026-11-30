@@ -2600,14 +2600,14 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.10 New listing
 
-- [ ] Done
+- [x] Done
 
 **Goal:** list a Pokémon from the page.
 
 **Mock-up:** `docs/mockups/trade-market.html` (states "New listing: choose a Pokémon", "New listing: details")
 
 **Build:**
-- Route `POST /trading/listings` (`trading.web.listings.store`, `pokemon_id`, `looking_for`).
+- Route `POST /trading/listings` (`trading.web.listings.store`, `pokemonId`, `lookingFor`).
 - "New listing" opens a two-step dialog: pick a tradeable Pokémon (search; locked, held and Tower-run ones disabled with the reason), then "Looking for" and the fee confirmation. Build it so step two can open on its own: the Pokémon page's "Trade" button (task 8.7) uses it.
 
 **UI suggestions** (ideas, not requirements):
@@ -2618,6 +2618,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** feature test for the route and its errors; browser test: list a Pokémon.
 
 **Done when:** a player can list from the market.
+
+- As built: the fields are camelCase (`pokemonId`, `lookingFor`), as `.ai/rules/requests.md` requires. `CreateListingController` + `CreateListingRequest` (`lookingFor` max `game.trading.looking_for_max_length`) find the Pokémon through the current player (404 otherwise), call `CreateListingAction`, toast "Gible is on the trade market." and redirect to the market; the action's errors (untradeable, not enough money, last in party) come back as warning toasts. The picker's Pokémon load as the optional prop `listablePokemon` (`ListablePokemonQuery`: party first, then level; `listableSearch` filters by species; at most `game.trading.listing_picker_size` = 30). Each has `unlistableReason`: `UntradeableReason::label()` ("Locked", "In a trade", "In a battle", "In a Tower run") or "Last in party". The page also gets `listingRules` (`fee`, `days`, `lookingForMaxLength`). Vue: `TradeListingCreateButton` (page header) opens `TradeListingPickerDialog` then `TradeListingDetailsDialog`. The details dialog lives in `Trading/components/` and takes `pokemon` (`PokemonToList`), `rules` (`ListingRules`) and an optional `hasBackStep`, so task 8.7 can open it alone; it disables "List for ₽ 500" when the player can't pay the fee.
 
 ### 7.11 Listing page and offers
 
@@ -2794,7 +2796,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 **Mock-up:** `docs/mockups/pokemon.html` (states "Overview" and "Locked")
 
-**Build:** a "Trade" outline button in the Pokémon page's action row opens task 7.10's listing dialog at step two. Disabled with the reason when the Pokémon is locked, on trade hold, in a Battle Tower run, or the last party Pokémon; "View listing" instead when it is already listed.
+**Build:** a "Trade" outline button in the Pokémon page's action row opens task 7.10's `TradeListingDetailsDialog` on its own (no back step; pass the Pokémon as `PokemonToList` and the `listingRules`). Disabled with the reason when the Pokémon is locked, on trade hold, in a Battle Tower run, or the last party Pokémon; "View listing" instead when it is already listed.
 
 **Tests:** browser test: list a Pokémon from its page.
 

@@ -11,6 +11,16 @@ enum UntradeableReason: string
     case IN_BATTLE     = 'in_battle';
     case IN_TOWER_RUN  = 'in_tower_run';
 
+    public function label(): string
+    {
+        return match ($this) {
+            self::LOCKED        => 'Locked',
+            self::ON_TRADE_HOLD => 'In a trade',
+            self::IN_BATTLE     => 'In a battle',
+            self::IN_TOWER_RUN  => 'In a Tower run',
+        };
+    }
+
     public function reason(): string
     {
         return match ($this) {
