@@ -9,12 +9,14 @@ use App\Missions\Support\MissionRewardDescriber;
 use Illuminate\Database\Eloquent\Collection;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
+use Shared\Enums\MissionCategory;
 use Shared\Enums\MissionKind;
 use Shared\Models\User;
 use Shared\Models\UserMission;
 
 /**
  * @phpstan-type MissionProp array{id: string, difficulty: string|null, description: string, progress: int, target: int, isCompleted: bool, isClaimed: bool, reward: array{money: int, items: list<array{name: string, sprite: string|null}>}}
+ * @phpstan-type AchievementGroupProp array{category: string, label: string, completedCount: int, achievements: array<int, MissionProp>}
  */
 final class MissionsIndexPageProps implements ProvidesInertiaProperties
 {
@@ -29,13 +31,14 @@ final class MissionsIndexPageProps implements ProvidesInertiaProperties
     public function toInertiaProperties(RenderContext $context): array
     {
         return [
-            'dailies'          => fn () => $this->todaysDailies->map($this->toMissionProp(...))->values()->all(),
-            'streakBonuses'    => $this->getStreakBonusesProp(...),
-            'resetsAt'         => today()->addDay()->toIso8601String(),
-            'streak'           => new MissionStreakCalculator()->shownStreak($this->user()),
-            'streakBonusEvery' => (int) config('game.missions.streak_bonus_every'),
-            'isRerollUsed'     => $this->user()->last_reroll_on?->isToday() === true,
-            'maxStack'         => (int) config('game.inventory.max_stack'),
+            'dailies'           => fn () => $this->todaysDailies->map($this->toMissionProp(...))->values()->all(),
+            'streakBonuses'     => $this->getStreakBonusesProp(...),
+            'achievementGroups' => $this->getAchievementGroupsProp(...),
+            'resetsAt'          => today()->addDay()->toIso8601String(),
+            'streak'            => new MissionStreakCalculator()->shownStreak($this->user()),
+            'streakBonusEvery'  => (int) config('game.missions.streak_bonus_every'),
+            'isRerollUsed'      => $this->user()->last_reroll_on?->isToday() === true,
+            'maxStack'          => (int) config('game.inventory.max_stack'),
         ];
     }
 
@@ -53,6 +56,42 @@ final class MissionsIndexPageProps implements ProvidesInertiaProperties
             ->map($this->toMissionProp(...))
             ->values()
             ->all();
+    }
+
+    /**
+     * @return array<int, AchievementGroupProp>
+     */
+    private function getAchievementGroupsProp(): array
+    {
+        $achievementMissions = UserMission::query()
+            ->whereBelongsTo($this->user())
+            ->where('kind', MissionKind::ACHIEVEMENT)
+            ->with('achievement')
+            ->get();
+
+        $groups = [];
+
+        foreach (MissionCategory::cases() as $category) {
+            $categoryMissions = $achievementMissions
+                ->filter(fn (UserMission $mission): bool => $mission->achievement?->category === $category)
+                ->sortBy([
+                    fn (UserMission $first, UserMission $second): int => ($first->claimed_at !== null) <=> ($second->claimed_at !== null),
+                    fn (UserMission $first, UserMission $second): int => $first->achievement?->sort_order <=> $second->achievement?->sort_order,
+                ]);
+
+            if ($categoryMissions->isEmpty()) {
+                continue;
+            }
+
+            $groups[] = [
+                'category'       => $category->value,
+                'label'          => $category->label(),
+                'completedCount' => $categoryMissions->filter(fn (UserMission $mission): bool => $mission->isCompleted())->count(),
+                'achievements'   => $categoryMissions->map($this->toMissionProp(...))->values()->all(),
+            ];
+        }
+
+        return $groups;
     }
 
     /**

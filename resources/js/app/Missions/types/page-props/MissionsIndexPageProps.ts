@@ -17,9 +17,17 @@ export type Mission = {
   };
 };
 
+export type MissionAchievementGroup = {
+  category: 'catching' | 'battling' | 'collection';
+  label: string;
+  completedCount: number;
+  achievements: Mission[];
+};
+
 export type MissionsIndexPageProps = {
   dailies: Mission[];
   streakBonuses: Mission[];
+  achievementGroups: MissionAchievementGroup[];
   resetsAt: string;
   streak: number;
   streakBonusEvery: number;

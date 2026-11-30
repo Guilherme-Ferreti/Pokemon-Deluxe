@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use Shared\Enums\InventoryItemType;
+use Shared\Enums\MissionCategory;
 use Shared\Enums\MissionDifficulty;
 use Shared\Enums\MissionGoal;
+use Shared\Models\Achievement;
 use Shared\Models\InventoryItem;
 use Shared\Models\Pokeball;
 use Shared\Models\User;
@@ -45,6 +47,8 @@ it('says all is done once every daily is claimed', function () {
     visit(route('missions.web.index'))
         ->assertSeeIn('@missions-all-done-card', 'All done for today')
         ->assertSeeIn('@missions-all-done-card', 'Your streak is now 5 days.')
+        ->click('@missions-all-done-card__see-achievements-button')
+        ->assertQueryStringHas('tab', 'achievements')
         ->assertNoJavascriptErrors();
 });
 
@@ -120,4 +124,35 @@ it('disables rerolling once today\'s reroll is used', function () {
     visit(route('missions.web.index'))
         ->assertAttribute("@mission-{$mission->id}-reroll-button", 'disabled', '')
         ->assertNoJavascriptErrors();
+});
+
+it('lists achievements by category and claims one', function () {
+    $user = User::factory()->withMoney(0)->create();
+
+    UserMission::factory()->for($user)->create(['difficulty' => MissionDifficulty::EASY]);
+
+    $catchHundred = Achievement::factory()->create(['name' => 'Catch 100 Pokémon', 'target' => 100, 'sort_order' => 1]);
+    $catchShiny   = Achievement::factory()->create(['name' => 'Catch a shiny Pokémon', 'goal' => MissionGoal::CATCH_SHINY, 'target' => 1, 'sort_order' => 2, 'reward' => new MissionReward(money: 5_000)]);
+    $winTen       = Achievement::factory()->create(['name' => 'Win 10 battles', 'category' => MissionCategory::BATTLING, 'goal' => MissionGoal::WIN_BATTLES, 'target' => 10, 'sort_order' => 3]);
+
+    UserMission::factory()->for($user)->forAchievement($catchHundred)->create(['progress' => 37]);
+    $caughtShiny = UserMission::factory()->for($user)->forAchievement($catchShiny)->completed()->create();
+    UserMission::factory()->for($user)->forAchievement($winTen)->create(['progress' => 4]);
+
+    actingAs($user);
+
+    visit(route('missions.web.index'))
+        ->assertSeeIn('@missions-tabs__achievements-button', '1')
+        ->click('@missions-tabs__achievements-button')
+        ->assertSeeIn('@mission-achievement-catching-group', 'Catch 100 Pokémon')
+        ->assertSeeIn('@mission-achievement-catching-group__count-indicator', '1 / 2')
+        ->assertSeeIn('@mission-achievement-battling-group', 'Win 10 battles')
+        ->click("@mission-{$caughtShiny->id}-claim-button")
+        ->wait(1)
+        ->assertSee('You got ₽ 5,000.')
+        ->assertSeeIn("@mission-{$caughtShiny->id}-row", 'Claimed ✓ · ₽ 5,000')
+        ->assertQueryStringHas('tab', 'achievements')
+        ->assertNoJavascriptErrors();
+
+    expect($user->fresh()?->money)->toBe(5_000);
 });

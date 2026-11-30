@@ -2065,7 +2065,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.13 Missions page: achievements
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the Achievements tab.
 
@@ -2080,6 +2080,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** feature test for the grouped props.
 
 **Done when:** the tab lists achievements and they can be claimed.
+
+- As built: `MissionsIndexPageProps` adds `achievementGroups`: one entry per `MissionCategory` that has achievements (`category`, `label`, `completedCount`, `achievements` with the same mission shape as the dailies), sorted unclaimed first, then by the achievement's `sort_order`. `MissionsTabs` holds the Daily / Achievements tabs (`useTabInUrl`, `?tab=daily|achievements`); the Achievements tab shows a green count of achievements ready to claim, and the breadcrumb follows the tab. Each group is `MissionAchievementGroup` ("Catching" with "2 / 3" finished) holding compact `MissionAchievementRow`s: name, progress bar with numbers, then the reward, or `MissionClaimButton` when finished; a claimed row is dimmed and reads "Claimed ✓ · ₽ 5,000". The "All done for today" card's "See achievements" button switches to the Achievements tab. Claiming keeps the tab, since the redirect goes back to the same URL.
 
 ### 5.14 Something to claim: navigation dot
 

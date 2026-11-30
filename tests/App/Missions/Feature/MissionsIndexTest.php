@@ -6,10 +6,12 @@ use Database\Seeders\PokeballSeeder;
 use Database\Seeders\SpecialItemSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
 use Shared\Enums\InventoryItemType;
+use Shared\Enums\MissionCategory;
 use Shared\Enums\MissionDifficulty;
 use Shared\Enums\MissionGoal;
 use Shared\Enums\MissionKind;
 use Shared\Enums\RewardItemPool;
+use Shared\Models\Achievement;
 use Shared\Models\Move;
 use Shared\Models\Pokeball;
 use Shared\Models\User;
@@ -66,6 +68,7 @@ it('loads the missions page with expected structure', function () {
                 ],
             ]])
             ->where('streakBonuses', [])
+            ->where('achievementGroups', [])
             ->where('resetsAt', today()->addDay()->toIso8601String())
             ->where('streak', 4)
             ->where('streakBonusEvery', 7)
@@ -127,4 +130,43 @@ it('shows a streak of 0 after a missed day', function () {
 
     get(route('missions.web.index'))
         ->assertInertia(fn (Assert $page) => $page->where('streak', 0));
+});
+
+it('groups achievements by category with claimed ones last', function () {
+    $user = User::factory()->create();
+
+    UserMission::factory()->for($user)->create();
+
+    $catchTen     = Achievement::factory()->create(['name' => 'Catch 10 Pokémon', 'target' => 10, 'sort_order' => 1]);
+    $catchHundred = Achievement::factory()->create(['name' => 'Catch 100 Pokémon', 'target' => 100, 'sort_order' => 2]);
+    $catchShiny   = Achievement::factory()->create(['name' => 'Catch a shiny Pokémon', 'goal' => MissionGoal::CATCH_SHINY, 'target' => 1, 'sort_order' => 3]);
+    $winTen       = Achievement::factory()->create(['name' => 'Win 10 battles', 'category' => MissionCategory::BATTLING, 'goal' => MissionGoal::WIN_BATTLES, 'target' => 10, 'sort_order' => 4]);
+
+    $claimedCatchTen = UserMission::factory()->for($user)->forAchievement($catchTen)->claimed()->create();
+    $catchingHundred = UserMission::factory()->for($user)->forAchievement($catchHundred)->create(['progress' => 37]);
+    $caughtShiny     = UserMission::factory()->for($user)->forAchievement($catchShiny)->completed()->create();
+    $winningTen      = UserMission::factory()->for($user)->forAchievement($winTen)->create(['progress' => 4]);
+    UserMission::factory()->forAchievement($catchTen)->create();
+
+    actingAs($user);
+
+    get(route('missions.web.index'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('achievementGroups', 2)
+            ->where('achievementGroups.0.category', 'catching')
+            ->where('achievementGroups.0.label', 'Catching')
+            ->where('achievementGroups.0.completedCount', 2)
+            ->where('achievementGroups.0.achievements.0.id', $catchingHundred->id)
+            ->where('achievementGroups.0.achievements.0.progress', 37)
+            ->where('achievementGroups.0.achievements.1.id', $caughtShiny->id)
+            ->where('achievementGroups.0.achievements.1.isCompleted', true)
+            ->where('achievementGroups.0.achievements.2.id', $claimedCatchTen->id)
+            ->where('achievementGroups.0.achievements.2.isClaimed', true)
+            ->has('achievementGroups.0.achievements', 3)
+            ->where('achievementGroups.1.category', 'battling')
+            ->where('achievementGroups.1.label', 'Battling')
+            ->where('achievementGroups.1.completedCount', 0)
+            ->where('achievementGroups.1.achievements.0.id', $winningTen->id)
+            ->has('achievementGroups.1.achievements', 1)
+        );
 });
