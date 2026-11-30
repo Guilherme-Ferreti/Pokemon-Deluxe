@@ -18,9 +18,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from '@/shared/components/ui/avatar';
-import type { TrainerListItem } from '../../../types/page-props/TrainersIndexPageProps';
-
 defineProps<{
-  trainer: TrainerListItem;
+  trainer: { sprite: string | null; fullName: string };
 }>();
 </script>

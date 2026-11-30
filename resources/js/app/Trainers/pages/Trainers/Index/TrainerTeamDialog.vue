@@ -85,8 +85,8 @@ import {
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
 import { cn } from '@/shared/lib/utils';
+import TrainerAvatar from '../../../components/TrainerAvatar.vue';
 import type { TrainerListItem } from '../../../types/page-props/TrainersIndexPageProps';
-import TrainerAvatar from './TrainerAvatar.vue';
 import TrainerChallengeButton from './TrainerChallengeButton.vue';
 
 defineProps<{

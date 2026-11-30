@@ -2262,7 +2262,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.9 Gyms page
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the badge case per region.
 
@@ -2285,6 +2285,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 **Done when:** a player can browse gyms and challenge one.
 
+- As built: `GymsController@index` reads `?region=` with `$request->enum()` (Kanto when missing or unknown) and passes it to `GymsIndexPageProps`: `region`, `regions` (`value`, `label`), `gyms` (the region's gym leaders by position: `fullName`, `sprite`, `badgeName`, `gymType`, `position`, `payout`, `teamSize`, `team` with display name, portrait, level and shiny, and `isWon`), `badgeCount` (`BadgesQuery`), `eliteFour` (`members`: the four members by position then the Champion, each with `role`; `isChampionBeaten`), `party` (display name, gender, portrait, level, shiny) and `isBattleInProgress`. `ChallengeGymRequest` validates `pokemonIds` (1 to the party size, distinct strings); `ChallengeGymController` calls `ChallengeGymAction` and redirects to `battle.web.show`, and its domain errors come back as warning toasts. Switching region tabs visits the page again with `?region=`. The page is `GymsRegionTabs` (tabs, "Badges 1 / 8", the battle-in-progress notice), `GymBadgeCase` of `GymBadgeTile`s (`GymBadge`: a gold award icon when earned, a dashed outline when not), `GymChallengeDialog` (step "details" with the leader, team, rule and payout, then step "team" with `GymTeamPicker` and "2 / 6 chosen"), `GymFewerPokemonDialog` and `EliteFourCard` (locked: "Earn all 8 Kanto badges to challenge the Elite Four. 3 to go."; unlocked: the five trainers in order; a gold "Champion ✓" badge once the Champion is beaten). `GymTeamPicker` is a list of checkboxes that show the picking order inside the box (the design rule's `RadioGroup` is for single choices); the rows past the leader's team size are disabled. `TrainerAvatar` moved to `Trainers/components` and takes any `{ sprite, fullName }`. The TypeScript enums `Region` and `TrainerRole` were added. The "Start the Elite Four" button and its rewards line come with task 6.10, which adds the route.
+
 ### 6.10 Elite Four run
 
 - [ ] Done
@@ -2298,7 +2300,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 - Listener `App\Trainers\Listeners\AdvanceEliteFourRunOnBattleEnded` for `ELITE_FOUR` battles: a win → next stage; after the Champion: `WON`, record the victory, dispatch `ChampionDefeated`, and on the player's first win against that Champion pay `game.trainers.champion_prize` (30,000) with `AddMoneyAction` (no level reduction). A loss or a run → `LOST`.
 - `QuitEliteFourRunAction::handle(EliteFourRun $run): void`: only an active run, and only between battles (refused while its battle is ongoing: the player runs from the battle instead); status `QUIT`.
 - Routes: `POST /gyms/{region}/elite-four` (`trainers.web.elite-four.start`), `POST /gyms/elite-four/continue` (`trainers.web.elite-four.continue`, redirects to the battle) and `DELETE /gyms/elite-four` (`trainers.web.elite-four.quit`, back to the Gyms page with a toast).
-- Gyms page (task 6.9) during a run: the five steps with the beaten ones ticked, a primary "Continue: battle Agatha" and a destructive-outline "Quit the Elite Four" that asks for confirmation. The battle end screen after a member is beaten shows "Next: Agatha" and the same quit button (task 6.14).
+- Gyms page (task 6.9): the unlocked `EliteFourCard` gets the primary "Start the Elite Four" and the line about the Champion prize (both left out of task 6.9). During a run: the five steps with the beaten ones ticked, a primary "Continue: battle Agatha" and a destructive-outline "Quit the Elite Four" that asks for confirmation. The battle end screen after a member is beaten shows "Next: Agatha" and the same quit button (task 6.14).
 
 **Mock-up:** `docs/mockups/gyms.html` (states "Elite Four run in progress", "Quit the Elite Four", "Champion beaten") and `docs/mockups/battle.html` (states "Elite Four: member beaten", "Elite Four: quit confirmation", "Elite Four: Champion beaten")
 

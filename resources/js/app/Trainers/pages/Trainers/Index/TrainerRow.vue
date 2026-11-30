@@ -53,8 +53,8 @@ import { computed } from 'vue';
 import MoneyAmount from '@/shared/components/game/MoneyAmount.vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
 import { Badge } from '@/shared/components/ui/badge';
+import TrainerAvatar from '../../../components/TrainerAvatar.vue';
 import type { TrainerListItem } from '../../../types/page-props/TrainersIndexPageProps';
-import TrainerAvatar from './TrainerAvatar.vue';
 import TrainerChallengeButton from './TrainerChallengeButton.vue';
 import TrainerTeamDialog from './TrainerTeamDialog.vue';
 

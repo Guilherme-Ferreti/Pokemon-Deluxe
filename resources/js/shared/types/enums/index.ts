@@ -12,3 +12,5 @@ export * from '@/shared/types/enums/SortDirection';
 export * from '@/shared/types/enums/SpeciesTrait';
 export * from '@/shared/types/enums/TrainerCategory';
 export * from '@/shared/types/enums/EncounterKind';
+export * from '@/shared/types/enums/Region';
+export * from '@/shared/types/enums/TrainerRole';

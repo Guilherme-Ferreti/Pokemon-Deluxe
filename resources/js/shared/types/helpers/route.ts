@@ -90,6 +90,10 @@ type RouteParameters = {
   'trainers.web.challenge': {
     trainer: string | number;
   };
+  'trainers.web.gyms.index': never;
+  'trainers.web.gyms.challenge': {
+    trainer: string | number;
+  };
   'storage.local.upload': {
     path: string | number;
   };
@@ -177,5 +181,7 @@ const routes = {
   'shop.web.buy': 'shop/buy',
   'trainers.web.index': 'trainers',
   'trainers.web.challenge': 'trainers/{trainer}/challenge',
+  'trainers.web.gyms.index': 'gyms',
+  'trainers.web.gyms.challenge': 'gyms/{trainer}/challenge',
   'storage.local.upload': 'storage/{path}',
 };

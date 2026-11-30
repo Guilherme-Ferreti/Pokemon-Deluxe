@@ -154,13 +154,14 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Challenge a trainer | `ChallengeTrainerAction`, `TrainerNotChallengeableException` | Start a battle against a hand-made `TRAINER`; gym leaders, the Elite Four and Champions are challenged elsewhere. |
 | Trainer victory | `TrainerVictory` (`trainer_victories`: `wins`, `first_won_at`), `PayOutOnBattleEnded` | A player's wins against one trainer; the listener pays the reduced payout and records the win. |
 | Trainer category | `TrainerCategory` | Townsfolk, Outdoors, Water, Fighters, Mystics, Experts; the Trainers page tabs. Only for the `TRAINER` role. |
+| Gyms page | `/gyms?region=`, `GymsController`, `GymsIndexPageProps`, `GymsRegionTabs`, `GymBadgeCase`, `GymBadgeTile`, `GymBadge`, `GymChallengeDialog`, `GymTeamPicker`, `GymFewerPokemonDialog`, `EliteFourCard` | The badge case per region, with each gym's leader, team and Challenge, and the Elite Four below. |
 | Trainers page | `/trainers`, `TrainersController`, `TrainersIndexPageProps`, `ChallengeTrainerController`, `TrainersTabs`, `TrainerRow`, `TrainerTeamDialog`, `TrainerChallengeButton` | The list of hand-made trainers by category, with each team and a Battle button. |
 | Estimated payout | `estimatedPayout` | The payout shown on the Trainers page for the current party; the real one uses the Pokémon that came onto the field. |
 | Battle in progress notice | `BattleInProgressNotice` (`description`) | The card that links back to an ongoing battle on pages that start one. |
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
 | Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |
 | Badge | a `TrainerVictory` against a gym leader, `badge_name`, `BadgesQuery`, `BadgeEarned` (`regionBadgeCount`), `AdvanceMissionsOnBadgeEarned` | Earned on the first win against a leader; rematches pay but give no new badge. |
-| Challenge a gym | `ChallengeGymAction`, `NotAGymLeaderException`, `GymTeamSizeException`, `GymPokemonNotInPartyException` | A `GYM` battle with 1 to as many party Pokémon as the leader brings, in the chosen order. |
+| Challenge a gym | `ChallengeGymAction`, `NotAGymLeaderException`, `GymTeamSizeException`, `GymPokemonNotInPartyException`, `ChallengeGymRequest`, `ChallengeGymController` | A `GYM` battle with 1 to as many party Pokémon as the leader brings, in the chosen order. |
 | Payout | `payout`, `TrainerPayoutCalculator::payout()`, `fullExplorePayout()`, `BattleState::$trainerPayout`, `game.trainers.min_payout_ratio`, `explore_payout_per_level` | Full money for beating a trainer; reduced when the player outlevels it, never below 10%. A trainer met while exploring pays ₽ 100 per level of its team's average level. |
 | Trainer team roll | `TrainerTeamRoller::roll()` | A random NPC team from given species, levels and boost, with base moves (Battle Tower). |
 | Elite Four run | `EliteFourRun`, `stage` 1–5 | Stage 5 is the Champion. |
