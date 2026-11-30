@@ -2175,7 +2175,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.5 Fight a trainer from the list
 
-- [ ] Done
+- [x] Done
 
 **Goal:** battle hand-made trainers and get paid.
 
@@ -2189,6 +2189,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 **Done when:** tests pass.
 
+- As built: `ChallengeTrainerAction` refuses any other role with `App\Trainers\Exceptions\TrainerNotChallengeableException` ("Gym leaders, the Elite Four and Champions are challenged from the Gyms page.") and starts the battle through `StartTrainerBattleAction` with the trainer's team in order. `PayOutOnBattleEnded` runs synchronously for won `TRAINER` and `GYM` battles that have a trainer. Inside a transaction that locks the battle row it compares the trainer's average level (the whole team) with the average level of the player's Pokémon that entered the field. It adds the money (skipped when the payout is 0) and appends a `RESULT` entry to the end turn of the log ("You got ₽ 1,620 for winning!"), which the battle log card shows with the end turn. `TrainerVictory` is one row per player and trainer, with `wins` going up on each win and `first_won_at` set once. Gym wins are recorded too (task 6.8 reads them for badges). `AdvanceMissionsOnBattleEnded` advances `WIN_TRAINER_BATTLES` for won `TRAINER` battles only (not gyms). The daily templates for trainer battles stay off until the Trainers page exists (task 6.6).
+
 ### 6.6 Trainers page
 
 - [ ] Done
@@ -2201,6 +2203,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 - Route `GET /trainers` named `trainers.web.index` → `App\Trainers\Http\Web\Controllers\TrainersController@index` with `TrainersIndexPageProps`: every `TRAINER` (name, class, sprite, team size, level range, types used, full payout, and the team: species, level, types, shiny) sorted by level, with each trainer's category; plus the player's party average level for the payout hint.
 - Route `POST /trainers/{trainer}/challenge` named `trainers.web.challenge` → `ChallengeTrainerController`, redirects to the battle page.
 - The sidebar's placeholder "Battle" item becomes a collapsible group, like "Your Pokémon", with "Trainers" as its first sub-item; tasks 6.9 and 6.13 add "Gyms" and "Battle Tower".
+- Turn on the trainer daily mission templates in `config/missions.php` ("Win {target} battles against trainers", medium and hard), now that players can reach trainers.
 
 **UI suggestions** (ideas, not requirements):
 - `AppPageHeader` with a search `InputGroup` on the right, placeholder "Search by name". It matches the trainer's `name` only ("Bob"), not the trainer class; the category tabs cover classes.

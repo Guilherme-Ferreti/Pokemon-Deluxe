@@ -150,6 +150,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Trainer (NPC) | `Trainer`, `TrainerRole`, `TrainerSeeder`, `trainers.json` | Hand-made trainers, gym leaders, Elite Four, Champions. Not the player ("original trainer" is a player). |
 | Trainer's team | `team()`, `TrainerPokemon` (`trainer_pokemon` table) | A trainer's Pokémon in order (`position` 1–6), with `level`, `boost`, `is_shiny`, `gender` and `move_slugs`. |
 | Trainer battle | `StartTrainerBattleAction`, `OpponentPokemon`, `SendOutNextOpponent`, `BattleState::$trainerId` / `$trainerName` / `$healsAfter`, `BattleEnded::$trainerId` | A battle against an NPC team (trainer, gym, Elite Four, Battle Tower); the opponent sends out its next Pokémon in team order after a faint. |
+| Challenge a trainer | `ChallengeTrainerAction`, `TrainerNotChallengeableException` | Start a battle against a hand-made `TRAINER`; gym leaders, the Elite Four and Champions are challenged elsewhere. |
+| Trainer victory | `TrainerVictory` (`trainer_victories`: `wins`, `first_won_at`), `PayOutOnBattleEnded` | A player's wins against one trainer; the listener pays the reduced payout and records the win. |
 | Trainer category | `TrainerCategory` | Townsfolk, Outdoors, Water, Fighters, Mystics, Experts; the Trainers page tabs. Only for the `TRAINER` role. |
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
 | Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |

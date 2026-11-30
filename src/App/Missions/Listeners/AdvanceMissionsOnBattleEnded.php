@@ -25,5 +25,9 @@ final class AdvanceMissionsOnBattleEnded
         if ($event->type === BattleType::WILD) {
             new AdvanceMissionsAction()->handle($user, MissionGoal::WIN_WILD_BATTLES);
         }
+
+        if ($event->type === BattleType::TRAINER) {
+            new AdvanceMissionsAction()->handle($user, MissionGoal::WIN_TRAINER_BATTLES);
+        }
     }
 }
