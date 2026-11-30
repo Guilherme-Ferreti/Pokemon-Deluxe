@@ -2483,7 +2483,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.4 List a Pokémon
 
-- [ ] Done
+- [x] Done
 
 **Goal:** put a Pokémon on the market.
 
@@ -2495,6 +2495,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** listing created and fee spent; leaves the party and goes on hold; locked, held, in-battle, in-Tower-run and last-party Pokémon refused; not enough money refused; nothing changes when refused.
 
 **Done when:** tests pass.
+
+- As built: the tradeable check is the pure `App\Trading\Mechanics\TradeabilityChecker::check(Pokemon, ?Battle $ongoingBattle, ?TowerRun $activeTowerRun): ?UntradeableReason`, so offers (7.5) can reuse it; the action loads the player's ongoing battle and active Tower run first. `App\Trading\Enums\UntradeableReason` (`LOCKED`, `ON_TRADE_HOLD`, `IN_BATTLE`, `IN_TOWER_RUN`) gives the reason, and the toast reads "Shiny Gible can't be traded. It is locked. Unlock it first." (or "It is already in a listing or an offer.", "It is taking part in a battle. Finish the battle first.", "It is in a Battle Tower run. Quit the run first."). The action locks the player row, refuses another player's Pokémon and a "Looking for" over `game.trading.looking_for_max_length` with `InvalidArgumentException` (the request validates both in 7.10), trims "Looking for" and stores blank text as null, and keeps the fee it charged on the listing (`fee`). New `BattleFactory::withPlayerPokemonIds()` state for tests.
 
 ### 7.5 Make, withdraw and decline offers
 

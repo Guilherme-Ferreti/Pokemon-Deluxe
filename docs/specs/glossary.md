@@ -185,6 +185,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Offer | `TradeOffer` (`pending()`, `pokemon()`, `items()`), `TradeOfferItem`, `OfferStatus`, `User::tradeOffers()` | Pokémon and items offered for a listing. |
 | Looking for | `looking_for` | The seller's free-text wish, up to 200 characters. |
 | Listing fee | `fee`, `game.trading.listing_fee` | ₽ 500, refunded on expiry. |
+| List a Pokémon | `CreateListingAction` | Spends the fee and puts the Pokémon on hold in a new listing. |
+| Tradeable check | `TradeabilityChecker`, `UntradeableReason`, `PokemonNotTradeableException` | Whether a Pokémon can be listed or offered, and why not. |
 | On trade hold | `is_on_trade_hold`, `isOnTradeHold`, `Pokemon::tradeable()`, `PokemonFactory::onTradeHold()`, `PokemonOnTradeHoldException`, `ensurePokemonIsNotOnTradeHold()`, `PokemonTradeHoldButton` | The Pokémon is in a listing or offer and can't be used. |
 | Accept / decline / withdraw / cancel / expire | `AcceptOfferAction`, `DeclineOfferAction`, `WithdrawOfferAction`, `CancelListingAction`, `ExpireListingAction` | |
 | Notification | Laravel database notifications, `Shared\Base\GameNotification`, `App\Trading\Notifications\*` (`OfferReceived`, `OfferAccepted`, `OfferDeclined`, `ListingTraded`, `ListingExpired`), `NotificationBell`, `notifications.unreadCount`, `MarkAllNotificationsAsReadAction` | Shown under the bell. |

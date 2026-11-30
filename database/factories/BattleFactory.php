@@ -40,6 +40,22 @@ final class BattleFactory extends Factory
         ];
     }
 
+    /**
+     * @param  list<string>  $pokemonIds
+     */
+    public function withPlayerPokemonIds(array $pokemonIds): static
+    {
+        return $this->state(fn () => [
+            'state' => new BattleState(
+                turn: 1,
+                playerSide: new BattleSide(combatants: array_map(fn (string $pokemonId) => $this->makeCombatant($pokemonId), $pokemonIds), activeIndex: 0),
+                opponentSide: new BattleSide(combatants: [$this->makeCombatant(pokemonId: null)], activeIndex: 0),
+                isAwaitingSendOut: false,
+                log: [],
+            ),
+        ]);
+    }
+
     private function makeCombatant(?string $pokemonId): Combatant
     {
         $level   = fake()->numberBetween(1, 100);
