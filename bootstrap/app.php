@@ -43,6 +43,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 Route::name('trainers.web.')->group(base_path('src/App/Trainers/Http/Web/routes.php'));
 
                 Route::name('trading.web.')->group(base_path('src/App/Trading/Http/Web/routes.php'));
+
+                Route::name('social.web.')->group(base_path('src/App/Social/Http/Web/routes.php'));
             });
 
             foreach (Route::getRoutes()->getRoutes() as $route) {

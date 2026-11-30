@@ -15,12 +15,18 @@
           class="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-4 py-2 text-sm"
           :data-test="`recent-trades-card__trade-${trade.id}-item`"
         >
-          <span class="font-medium">{{ trade.sellerName }}</span>
+          <PlayerNameLink
+            :id="trade.sellerId"
+            :name="trade.sellerName"
+          />
           traded
           <TradedPokemonBadge :pokemon="trade.listedPokemon" />
-          <template v-if="trade.buyerName">
+          <template v-if="trade.buyerId && trade.buyerName">
             to
-            <span class="font-medium">{{ trade.buyerName }}</span>
+            <PlayerNameLink
+              :id="trade.buyerId"
+              :name="trade.buyerName"
+            />
           </template>
           <template
             v-if="trade.offeredPokemon.length + trade.offeredItems.length > 0"
@@ -59,6 +65,7 @@
 
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
+import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import { Card } from '@/shared/components/ui/card';
 import type { TradeMarketIndexPageProps } from '../../../types/page-props/TradeMarketIndexPageProps';
 import TradedPokemonBadge from './TradedPokemonBadge.vue';

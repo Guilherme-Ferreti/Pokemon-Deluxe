@@ -2731,7 +2731,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 ### 8.4 Profile page
 
-- [ ] Done
+- [x] Done
 
 **Goal:** a player's public profile.
 
@@ -2752,6 +2752,8 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 **Done when:** profiles open from every player name.
 
+- As built: `PlayerController@show` (`social.web.players.show`, `{user}` bound by id, 404 otherwise) → `Social::Players/Show` with `PlayerShowPageProps`: `player` = `PlayerProfileDescriber` data plus `joinedOn` ("Mar 2026"), `isJoinedToday` and `isOwnProfile`; email and money are never sent. Vue: `PlayerHeaderCard` (initials `Avatar` via the new `nameInitials()` in `shared/lib/utils.ts`, also used by the sidebar; "This is you"; "Joined Mar 2026" or "Joined today"), `PlayerStatGrid` (Pokédex "702 / 1,330" with `Progress` and the %, Shinies, Best Battle Tower floor or "—" and "Not climbed yet"), `PlayerBadgesCard` (one row per region with progress: 8 marks, gold when earned, "5 / 8", "Elite Four" and gold "Champion" badges; the rest as "No badges yet in …" or "No badges yet.") and `PlayerListingGrid`. `TradeListingCard` moved to `shared/components/game` (it now takes `testIdBlock` and `isSellerShown`), with its type `TradeListingCard` in `shared/types/response`. New shared `PlayerNameLink` (`id`, `name`). Linked names: the market's listing cards and recent trades, the listing page's seller, "Traded to" and offerers (props gained `sellerId`, `buyerId`, `tradedToId`, `offererId`; My trades' offers gained `sellerId`). Not linked: My trades rows (each row is already a link to the listing, and links can't nest), history sentences, dialog text and notification messages (stored as plain text). The captures feed has no page until 8.6, which should use `PlayerNameLink`. The sidebar user menu's "Profile" item became "My profile". The "Players" breadcrumb has no link until 8.5.
+
 ### 8.5 Player search
 
 - [ ] Done
@@ -2770,6 +2772,8 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 - `AppPageHeader` ("Players") with a search `InputGroup` that searches as you type (debounced).
 - One list `Card` with rows: avatar initials, name, "Joined Nov 2026", "Pokédex 68%", the whole row linking to the profile. `AppPagination` below.
 - Empty search shows the newest players; no match: `AppEmptyState` "No players named "gary"".
+
+- Link the profile page's "Players" breadcrumb to `social.web.players.index` (left without a link in 8.4).
 
 **Tests:** feature tests: search by part of a name, ignoring case; pagination.
 
@@ -2793,6 +2797,8 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 - Then "Latest captures" and "Recent trades" side by side on desktop, stacked on phones; each row: portrait, "Misty caught Shiny Gyarados Lv 34", time ago; names link to profiles.
 - Shortcuts: a row of outline buttons (Explore, Party, Box, Shop, Missions, Trading).
 - Phone order: waiting, missions, captures, trades, shortcuts.
+
+- Player names in the captures and trades lists use `PlayerNameLink` (8.4).
 
 **Tests:** feature test for each prop group, including "All caught up" when nothing waits.
 

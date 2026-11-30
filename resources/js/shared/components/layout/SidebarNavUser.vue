@@ -51,8 +51,13 @@
           <DropdownMenuGroup>
             <DropdownMenuItem as-child>
               <AppNavLink
-                title="Profile"
-                url="#"
+                title="My profile"
+                data-test="sidebar__profile-link"
+                :url="
+                  route('social.web.players.show', {
+                    user: page.props.auth.user?.id ?? '',
+                  })
+                "
                 :icon="IconUser"
               />
             </DropdownMenuItem>
@@ -136,6 +141,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/shared/components/ui/sidebar';
+import { nameInitials } from '@/shared/lib/utils';
 import { route } from '@/shared/types/helpers/route';
 
 const page = usePage();
@@ -146,11 +152,6 @@ const user = {
   name: page.props.auth.user?.name,
   email: page.props.auth.user?.email,
   avatar: '',
-  initials: (page.props.auth.user?.name ?? '')
-    .split(' ')
-    .map((name) => name[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase(),
+  initials: nameInitials(page.props.auth.user?.name ?? ''),
 };
 </script>

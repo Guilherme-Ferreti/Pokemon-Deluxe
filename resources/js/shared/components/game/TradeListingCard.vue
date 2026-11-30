@@ -1,7 +1,7 @@
 <template>
   <Card
     class="h-full items-center gap-2 p-4 text-center"
-    :data-test="`trade-listing-${listing.id}-card`"
+    :data-test="testIdBlock"
   >
     <SpeciesSprite
       class="size-20"
@@ -10,7 +10,7 @@
     />
     <p
       class="font-semibold text-foreground"
-      :data-test="`trade-listing-${listing.id}-card__name`"
+      :data-test="`${testIdBlock}__name`"
     >
       <Link
         class="hover:underline"
@@ -40,12 +40,19 @@
       class="justify-center"
       :types="listing.pokemon.types"
     />
-    <span class="text-xs text-muted-foreground">
-      by {{ listing.sellerName }}
+    <span
+      v-if="isSellerShown"
+      class="text-xs text-muted-foreground"
+    >
+      by
+      <PlayerNameLink
+        :id="listing.sellerId"
+        :name="listing.sellerName"
+      />
     </span>
     <div
       class="flex w-full justify-between text-xs text-muted-foreground"
-      :data-test="`trade-listing-${listing.id}-card__meta`"
+      :data-test="`${testIdBlock}__meta`"
     >
       <span class="tabular-nums">
         {{ listing.offerCount }}
@@ -59,7 +66,7 @@
           type="button"
           variant="ghost"
           size="sm"
-          :data-test="`trade-listing-${listing.id}-card__details-button`"
+          :data-test="`${testIdBlock}__details-button`"
         >
           Details
         </Button>
@@ -71,7 +78,7 @@
       >
         <Link
           :href="listingUrl"
-          :data-test="`trade-listing-${listing.id}-card__view-link`"
+          :data-test="`${testIdBlock}__view-link`"
         >
           View
         </Link>
@@ -83,6 +90,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import PokemonDetailsDialog from '@/shared/components/game/PokemonDetailsDialog.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
@@ -91,11 +99,16 @@ import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import { route } from '@/shared/types/helpers/route';
-import type { TradeListingSummary } from '../../../types/page-props/TradeMarketIndexPageProps';
+import type { TradeListingCard } from '@/shared/types/response';
 
-const props = defineProps<{
-  listing: TradeListingSummary;
-}>();
+const props = withDefaults(
+  defineProps<{
+    listing: TradeListingCard;
+    testIdBlock: string;
+    isSellerShown?: boolean;
+  }>(),
+  { isSellerShown: true },
+);
 
 const listingUrl = computed(() =>
   route('trading.web.listings.show', { listing: props.listing.id }),

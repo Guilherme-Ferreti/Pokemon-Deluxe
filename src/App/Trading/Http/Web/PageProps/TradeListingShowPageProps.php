@@ -25,7 +25,7 @@ use Shared\Models\User;
  * @phpstan-import-type PokemonDetailsProp from PokemonDetailsHelper
  *
  * @phpstan-type OfferedItemProp array{name: string, sprite: string|null, quantity: int}
- * @phpstan-type OfferProp array{id: string, offererName: string, status: OfferStatus, madeAgo: string, isOwn: bool, pokemon: list<PokemonDetailsProp>, items: list<OfferedItemProp>}
+ * @phpstan-type OfferProp array{id: string, offererId: string, offererName: string, status: OfferStatus, madeAgo: string, isOwn: bool, pokemon: list<PokemonDetailsProp>, items: list<OfferedItemProp>}
  */
 final readonly class TradeListingShowPageProps implements ProvidesInertiaProperties
 {
@@ -69,6 +69,7 @@ final readonly class TradeListingShowPageProps implements ProvidesInertiaPropert
             'id'         => $this->listing->id,
             'status'     => $this->listing->status,
             'pokemon'    => PokemonDetailsHelper::toProp($this->listing->pokemon),
+            'sellerId'   => $this->listing->user_id,
             'sellerName' => $this->listing->user->name,
             'lookingFor' => $this->listing->looking_for,
             'fee'        => $this->listing->fee,
@@ -76,8 +77,9 @@ final readonly class TradeListingShowPageProps implements ProvidesInertiaPropert
             'timeLeft'   => $this->listing->status === ListingStatus::OPEN
                 ? now()->diffForHumans($this->listing->expires_at, CarbonInterface::DIFF_ABSOLUTE)
                 : null,
-            'tradedTo' => $acceptedOffer?->user->name,
-            'tradedOn' => $this->listing->traded_at?->format('j M Y'),
+            'tradedToId' => $acceptedOffer?->user_id,
+            'tradedTo'   => $acceptedOffer?->user->name,
+            'tradedOn'   => $this->listing->traded_at?->format('j M Y'),
         ];
     }
 
@@ -107,6 +109,7 @@ final readonly class TradeListingShowPageProps implements ProvidesInertiaPropert
 
         return array_values($offers->map(fn (TradeOffer $offer) => [
             'id'          => $offer->id,
+            'offererId'   => $offer->user_id,
             'offererName' => $offer->user->name,
             'status'      => $offer->status,
             'madeAgo'     => $offer->created_at?->diffForHumans(['options' => CarbonInterface::JUST_NOW | CarbonInterface::ONE_DAY_WORDS]) ?? '',

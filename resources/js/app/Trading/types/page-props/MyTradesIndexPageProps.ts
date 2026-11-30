@@ -24,6 +24,7 @@ export type MyTradesIndexPageProps = {
     id: string;
     listingId: string;
     pokemon: TradePokemonSummary;
+    sellerId: string;
     sellerName: string;
     offered: string;
   }[];

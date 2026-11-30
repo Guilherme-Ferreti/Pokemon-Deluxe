@@ -11,7 +11,7 @@ use Shared\Models\TradeListing;
 /**
  * @phpstan-import-type PokemonDetailsProp from PokemonDetailsHelper
  *
- * @phpstan-type TradeListingCardProp array{id: string, pokemon: PokemonDetailsProp, sellerName: string, offerCount: int, timeLeft: string}
+ * @phpstan-type TradeListingCardProp array{id: string, pokemon: PokemonDetailsProp, sellerId: string, sellerName: string, offerCount: int, timeLeft: string}
  */
 final class TradeListingCardDescriber
 {
@@ -23,6 +23,7 @@ final class TradeListingCardDescriber
         return [
             'id'         => $listing->id,
             'pokemon'    => PokemonDetailsHelper::toProp($listing->pokemon),
+            'sellerId'   => $listing->user_id,
             'sellerName' => $listing->user->name,
             'offerCount' => $listing->pending_offers_count ?? 0,
             'timeLeft'   => now()->diffForHumans($listing->expires_at, CarbonInterface::DIFF_ABSOLUTE),

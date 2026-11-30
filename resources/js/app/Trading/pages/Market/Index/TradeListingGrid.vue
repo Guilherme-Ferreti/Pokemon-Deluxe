@@ -8,7 +8,10 @@
         v-for="listing in page.props.listings.data"
         :key="listing.id"
       >
-        <TradeListingCard :listing="listing" />
+        <TradeListingCard
+          :listing="listing"
+          :test-id-block="`trade-listing-${listing.id}-card`"
+        />
       </li>
     </ul>
     <AppPagination
@@ -50,11 +53,11 @@ import { Link, usePage } from '@inertiajs/vue3';
 import { IconArrowsExchange, IconFilterOff } from '@tabler/icons-vue';
 import { computed } from 'vue';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
+import TradeListingCard from '@/shared/components/game/TradeListingCard.vue';
 import AppPagination from '@/shared/components/list/AppPagination.vue';
 import { Button } from '@/shared/components/ui/button';
 import { route } from '@/shared/types/helpers/route';
 import type { TradeMarketIndexPageProps } from '../../../types/page-props/TradeMarketIndexPageProps';
-import TradeListingCard from './TradeListingCard.vue';
 
 const page = usePage<TradeMarketIndexPageProps>();
 

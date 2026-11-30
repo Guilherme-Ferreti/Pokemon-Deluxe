@@ -125,6 +125,7 @@ it('lists the pending offers with their listing and what was offered', function 
                     'level'    => 10,
                     'boost'    => 0,
                 ],
+                'sellerId'   => $misty->id,
                 'sellerName' => 'Misty',
                 'offered'    => 'Gengar + 3 Boost Stones',
             ])

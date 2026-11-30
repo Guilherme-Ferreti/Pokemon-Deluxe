@@ -62,7 +62,7 @@ final readonly class MyTradesIndexPageProps implements ProvidesInertiaProperties
     }
 
     /**
-     * @return list<array{id: string, listingId: string, pokemon: TradePokemonSummaryProp, sellerName: string, offered: string}>
+     * @return list<array{id: string, listingId: string, pokemon: TradePokemonSummaryProp, sellerId: string, sellerName: string, offered: string}>
      */
     private function getOffersProp(User $user): array
     {
@@ -79,6 +79,7 @@ final readonly class MyTradesIndexPageProps implements ProvidesInertiaProperties
             'id'         => $offer->id,
             'listingId'  => $offer->trade_listing_id,
             'pokemon'    => $this->toPokemonSummaryProp($offer->listing->pokemon),
+            'sellerId'   => $offer->listing->user_id,
             'sellerName' => $offer->listing->user->name,
             'offered'    => $offerDescriber->describeContents($offer),
         ])->all());

@@ -45,7 +45,7 @@ it('counts the owned species, every species row and the owned shinies', function
 
 it('stops counting a pokemon traded away', function () {
     $seller = User::factory()->create(['money' => 500]);
-    Pokemon::factory()->for($seller)->inParty()->create(['party_position' => 1]);
+    Pokemon::factory()->for($seller)->regular()->inParty()->create(['party_position' => 1]);
     $shiny = Pokemon::factory()->for($seller)->shiny()->inBox()->create();
     $buyer = User::factory()->create();
     $stone = SpecialItem::factory()->boostStone()->create();

@@ -21,7 +21,7 @@ use Shared\Models\TradeListing;
 
 /**
  * @phpstan-type TradedPokemonProp array{name: string, level: int, boost: int, isShiny: bool}
- * @phpstan-type RecentTradeProp array{id: string, sellerName: string, buyerName: string|null, listedPokemon: TradedPokemonProp, offeredPokemon: list<TradedPokemonProp>, offeredItems: list<string>, tradedAgo: string}
+ * @phpstan-type RecentTradeProp array{id: string, sellerId: string, sellerName: string, buyerId: string|null, buyerName: string|null, listedPokemon: TradedPokemonProp, offeredPokemon: list<TradedPokemonProp>, offeredItems: list<string>, tradedAgo: string}
  */
 final readonly class TradeMarketIndexPageProps implements ProvidesInertiaProperties
 {
@@ -90,7 +90,9 @@ final readonly class TradeMarketIndexPageProps implements ProvidesInertiaPropert
 
         return [
             'id'             => $listing->id,
+            'sellerId'       => $listing->user_id,
             'sellerName'     => $listing->user->name,
+            'buyerId'        => $acceptedOffer?->user_id,
             'buyerName'      => $acceptedOffer?->user->name,
             'listedPokemon'  => $this->toTradedPokemonProp($listing->pokemon),
             'offeredPokemon' => $acceptedOffer === null ? [] : array_values($acceptedOffer->pokemon->map($this->toTradedPokemonProp(...))->all()),

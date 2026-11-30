@@ -67,14 +67,22 @@
         data-test="trade-listing-hero__meta"
       >
         Listed by
-        <span class="font-semibold text-foreground">{{
-          listing.sellerName
-        }}</span>
+        <PlayerNameLink
+          :id="listing.sellerId"
+          data-test="trade-listing-hero__seller-link"
+          :name="listing.sellerName"
+        />
         <template v-if="listing.timeLeft">
           · Expires in {{ listing.timeLeft }}
         </template>
         <template v-else-if="listing.tradedTo">
-          · Traded to {{ listing.tradedTo }} on {{ listing.tradedOn }}
+          · Traded to
+          <PlayerNameLink
+            v-if="listing.tradedToId"
+            :id="listing.tradedToId"
+            :name="listing.tradedTo ?? ''"
+          />
+          on {{ listing.tradedOn }}
         </template>
       </p>
       <div class="flex flex-wrap gap-2">
@@ -99,6 +107,7 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import PokemonDetailsDialog from '@/shared/components/game/PokemonDetailsDialog.vue';
 import PokemonDetailsMoveChip from '@/shared/components/game/PokemonDetailsMoveChip.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';

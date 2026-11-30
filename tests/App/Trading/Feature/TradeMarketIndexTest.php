@@ -119,7 +119,9 @@ it('lists the latest public trades', function () {
             ->has('recentTrades', 1)
             ->where('recentTrades.0', [
                 'id'             => $listing->id,
+                'sellerId'       => $seller->id,
                 'sellerName'     => 'Misty',
+                'buyerId'        => $buyer->id,
                 'buyerName'      => 'Brock',
                 'listedPokemon'  => ['name' => 'Shiny Gible', 'level' => 48, 'boost' => 30, 'isShiny' => true],
                 'offeredPokemon' => [['name' => 'Onix', 'level' => 100, 'boost' => 50, 'isShiny' => false]],

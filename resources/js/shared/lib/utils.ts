@@ -106,3 +106,13 @@ export function toPokemonTypeOptions(
     .filter((type) => presentTypes.has(type))
     .map((type) => ({ value: type, label: typeLabels[type] }));
 }
+
+export function nameInitials(name: string): string {
+  return name
+    .split(' ')
+    .filter((word) => word !== '')
+    .map((word) => word[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}

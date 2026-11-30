@@ -10,6 +10,7 @@ export type OfferedItem = {
 
 export type TradeOffer = {
   id: string;
+  offererId: string;
   offererName: string;
   status: OfferStatus;
   madeAgo: string;
@@ -30,11 +31,13 @@ export type TradeListingShowPageProps = {
     id: string;
     status: ListingStatus;
     pokemon: PokemonDetails;
+    sellerId: string;
     sellerName: string;
     lookingFor: string | null;
     fee: number;
     isSeller: boolean;
     timeLeft: string | null;
+    tradedToId: string | null;
     tradedTo: string | null;
     tradedOn: string | null;
   };

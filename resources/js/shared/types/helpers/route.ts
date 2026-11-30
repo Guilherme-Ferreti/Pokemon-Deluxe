@@ -127,6 +127,9 @@ type RouteParameters = {
   'trading.web.offers.decline': {
     offer: string | number;
   };
+  'social.web.players.show': {
+    user: string | number;
+  };
   'storage.local.upload': {
     path: string | number;
   };
@@ -235,5 +238,6 @@ const routes = {
   'trading.web.offers.destroy': 'trading/offers/{offer}',
   'trading.web.offers.accept': 'trading/offers/{offer}/accept',
   'trading.web.offers.decline': 'trading/offers/{offer}/decline',
+  'social.web.players.show': 'players/{user}',
   'storage.local.upload': 'storage/{path}',
 };
