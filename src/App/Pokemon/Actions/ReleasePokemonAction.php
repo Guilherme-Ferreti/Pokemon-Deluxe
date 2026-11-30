@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Pokemon\Actions;
 
 use App\Battle\Exceptions\BattleAlreadyInProgressException;
+use App\BattleTower\Exceptions\PokemonInTowerRunException;
+use App\BattleTower\Queries\ActiveTowerRunQuery;
 use App\Pokemon\Exceptions\PartyCannotBeEmptyException;
 use App\Pokemon\Exceptions\PokemonLockedException;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +31,8 @@ final class ReleasePokemonAction
             $this->ensureNoBattleIsOngoing();
 
             $this->ensurePokemonIsNotLocked();
+
+            $this->ensurePokemonIsNotInATowerRun();
 
             $this->ensurePartyKeepsAPokemon();
 
@@ -60,6 +64,13 @@ final class ReleasePokemonAction
     private function ensurePokemonIsNotLocked(): void
     {
         throw_if($this->pokemon->is_locked, fn () => new PokemonLockedException($this->pokemon->getDisplayName()));
+    }
+
+    private function ensurePokemonIsNotInATowerRun(): void
+    {
+        $isInTowerRun = new ActiveTowerRunQuery()->handle($this->owner)->first()?->team->contains($this->pokemon->id) ?? false;
+
+        throw_if($isInTowerRun, fn () => new PokemonInTowerRunException($this->pokemon->getDisplayName()));
     }
 
     private function ensurePartyKeepsAPokemon(): void

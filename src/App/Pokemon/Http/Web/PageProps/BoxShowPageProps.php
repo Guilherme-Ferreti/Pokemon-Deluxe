@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Pokemon\Http\Web\PageProps;
 
+use App\BattleTower\Queries\ActiveTowerRunQuery;
 use App\Pokemon\Mechanics\BoostStoneCalculator;
 use App\Pokemon\Mechanics\EvolutionRequirementChecker;
 use App\Pokemon\Mechanics\ExperienceCalculator;
@@ -66,9 +67,10 @@ final readonly class BoxShowPageProps implements ProvidesInertiaProperties
                 'name'   => $this->pokemon->pokeball->name,
                 'sprite' => $this->pokemon->pokeball->sprite,
             ],
-            'caughtAt' => $this->pokemon->caught_at->toIso8601String(),
-            'isLocked' => $this->pokemon->is_locked,
-            'inParty'  => $this->pokemon->in_party,
+            'caughtAt'     => $this->pokemon->caught_at->toIso8601String(),
+            'isLocked'     => $this->pokemon->is_locked,
+            'inParty'      => $this->pokemon->in_party,
+            'isInTowerRun' => new ActiveTowerRunQuery()->handle(currentUser())->first()?->team->contains($this->pokemon->id) ?? false,
         ];
     }
 

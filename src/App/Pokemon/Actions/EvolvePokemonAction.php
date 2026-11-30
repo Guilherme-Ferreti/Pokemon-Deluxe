@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Pokemon\Actions;
 
+use App\BattleTower\Exceptions\PokemonInTowerRunException;
+use App\BattleTower\Queries\ActiveTowerRunQuery;
 use App\Inventory\Actions\RemoveInventoryItemAction;
 use App\Pokemon\Enums\EvolutionRequirement;
 use App\Pokemon\Events\PokemonEvolved;
@@ -47,6 +49,7 @@ final class EvolvePokemonAction
         $this->loadOwnedEvolutionItemIds();
 
         $this->ensureEvolutionIsOfSpecies();
+        $this->ensurePokemonIsNotInATowerRun();
         $this->ensureRequirementsAreMet();
 
         $fromSpeciesId = $this->pokemon->species_id;
@@ -86,6 +89,13 @@ final class EvolvePokemonAction
         if ($this->evolution->from_species_id !== $this->pokemon->species_id) {
             throw new EvolutionNotOfSpeciesException($this->pokemon, $this->evolution);
         }
+    }
+
+    private function ensurePokemonIsNotInATowerRun(): void
+    {
+        $isInTowerRun = new ActiveTowerRunQuery()->handle($this->pokemon->user)->first()?->team->contains($this->pokemon->id) ?? false;
+
+        throw_if($isInTowerRun, fn () => new PokemonInTowerRunException($this->pokemon->getDisplayName()));
     }
 
     private function ensureRequirementsAreMet(): void

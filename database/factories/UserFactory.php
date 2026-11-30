@@ -35,6 +35,8 @@ final class UserFactory extends Factory
             'purchased_incubator_indexes' => Arr::take(AppHelper::allIncubatorIndexes(), fake()->numberBetween(1, config('game.user.max_incubators'))),
             'money'                       => 0,
             'is_xp_share_enabled'         => false,
+            'best_tower_floor'            => 0,
+            'battle_points'               => 0,
             'mission_streak'              => 0,
             'streak_last_completed_on'    => null,
             'last_reroll_on'              => null,

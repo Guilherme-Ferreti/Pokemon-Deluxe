@@ -23,6 +23,8 @@ return new class extends Migration
             $table->date('streak_last_completed_on')->nullable();
             $table->date('last_reroll_on')->nullable();
             $table->boolean('is_xp_share_enabled')->default(false);
+            $table->unsignedInteger('best_tower_floor')->default(0);
+            $table->unsignedInteger('battle_points')->default(0);
             $table->rememberToken();
             $table->timestamps();
         });

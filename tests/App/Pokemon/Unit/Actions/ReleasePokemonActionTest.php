@@ -3,11 +3,14 @@
 declare(strict_types=1);
 
 use App\Battle\Exceptions\BattleAlreadyInProgressException;
+use App\BattleTower\Exceptions\PokemonInTowerRunException;
 use App\Pokemon\Actions\ReleasePokemonAction;
 use App\Pokemon\Exceptions\PartyCannotBeEmptyException;
 use App\Pokemon\Exceptions\PokemonLockedException;
+use Shared\Enums\TowerRunStatus;
 use Shared\Models\Battle;
 use Shared\Models\Pokemon;
+use Shared\Models\TowerRun;
 use Shared\Models\User;
 
 use function Pest\Laravel\assertDatabaseMissing;
@@ -52,6 +55,22 @@ it('refuses a locked pokemon', function () {
     expect(fn () => new ReleasePokemonAction()->handle($pokemon))->toThrow(PokemonLockedException::class);
 
     assertModelExists($pokemon);
+});
+
+it('refuses a pokemon in an active Battle Tower run, but not after the run ends', function () {
+    $user = User::factory()->create();
+    $team = Pokemon::factory()->for($user)->inBox()->count(6)->create();
+    $run  = TowerRun::factory()->for($user)->withTeam($team)->create();
+
+    expect(fn () => new ReleasePokemonAction()->handle($team[0]))->toThrow(PokemonInTowerRunException::class);
+
+    assertModelExists($team[0]);
+
+    $run->update(['status' => TowerRunStatus::ENDED]);
+
+    new ReleasePokemonAction()->handle($team[0]);
+
+    assertModelMissing($team[0]);
 });
 
 it('refuses the last party pokemon', function () {

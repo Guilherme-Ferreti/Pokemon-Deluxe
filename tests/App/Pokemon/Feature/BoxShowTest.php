@@ -14,6 +14,7 @@ use Shared\Models\Pokemon;
 use Shared\Models\SpecialItem;
 use Shared\Models\Species;
 use Shared\Models\SpeciesEvolution;
+use Shared\Models\TowerRun;
 use Shared\Models\User;
 
 use function Pest\Laravel\actingAs;
@@ -56,6 +57,7 @@ it('loads the pokemon page with expected structure', function () {
             ->where('pokemon.caughtAt', $pokemon->caught_at->toIso8601String())
             ->where('pokemon.isLocked', false)
             ->where('pokemon.inParty', true)
+            ->where('pokemon.isInTowerRun', false)
             ->where('party', [[
                 'id'       => $pokemon->id,
                 'name'     => 'Shiny Charmeleon',
@@ -156,6 +158,16 @@ it('has no next level or next boost at the max', function () {
             ->where('pokemon.experience', null)
             ->where('boostStones', ['quantity' => 0, 'failureChance' => null, 'maxBoost' => 100])
         );
+});
+
+it('says when the pokemon is in an active Battle Tower run', function () {
+    $user = User::factory()->create();
+    $team = Pokemon::factory()->for($user)->withActiveMoves()->count(6)->create();
+    TowerRun::factory()->for($user)->withTeam($team)->create();
+
+    actingAs($user)
+        ->get(route('pokemon.web.box.show', $team[2]))
+        ->assertInertia(fn (Assert $page) => $page->where('pokemon.isInTowerRun', true));
 });
 
 it("gives 404 for another player's pokemon", function () {

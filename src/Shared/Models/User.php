@@ -34,12 +34,15 @@ use Shared\ValueObjects\IncubatorIndex;
  * @property CarbonImmutable|null $streak_last_completed_on
  * @property CarbonImmutable|null $last_reroll_on
  * @property bool $is_xp_share_enabled
+ * @property int $best_tower_floor
+ * @property int $battle_points
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read EloquentCollection<int, Pokemon> $pokemon
  * @property-read EloquentCollection<int, Incubation> $incubations
  * @property-read EloquentCollection<int, Battle> $battles
  * @property-read EloquentCollection<int, EliteFourRun> $eliteFourRuns
+ * @property-read EloquentCollection<int, TowerRun> $towerRuns
  * @property-read Encounter|null $encounter
  * @property-read EloquentCollection<int, UserMission> $missions
  */
@@ -65,6 +68,8 @@ final class User extends Authenticatable
             'streak_last_completed_on'    => 'immutable_date',
             'last_reroll_on'              => 'immutable_date',
             'is_xp_share_enabled'         => 'boolean',
+            'best_tower_floor'            => 'integer',
+            'battle_points'               => 'integer',
         ];
     }
 
@@ -106,6 +111,14 @@ final class User extends Authenticatable
     public function eliteFourRuns(): HasMany
     {
         return $this->hasMany(EliteFourRun::class);
+    }
+
+    /**
+     * @return HasMany<TowerRun, $this>
+     */
+    public function towerRuns(): HasMany
+    {
+        return $this->hasMany(TowerRun::class);
     }
 
     /**

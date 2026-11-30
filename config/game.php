@@ -158,6 +158,7 @@ return [
 
     'battle_tower' => [
         'top_floor'                    => 1000, // Last floor of the Battle Tower.
+        'player_team_size'             => 6,    // Pokémon the player brings to a run, from the party or the Box.
         'first_checkpoint'             => 10,   // First checkpoint floor (full heal); also the first gap between checkpoints.
         'checkpoint_gap_step'          => 5,    // How much longer each gap between checkpoints is than the one before (10, 25, 45, 70, 100…).
         'floors_per_boost'             => 9,    // Floors past the max level per +1 opponent boost (+100 at floor 1,000).

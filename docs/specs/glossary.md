@@ -167,7 +167,10 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Elite Four run | `EliteFourRun` (`stage` 1–5, `status` `EliteFourRunStatus`, `battle_id`, `champion_prize`), `StartEliteFourRunAction`, `ContinueEliteFourRunAction`, `AdvanceEliteFourRunOnBattleEnded`, `EliteFourOpponentQuery`, `BadgesMissingException`, `EliteFourRunAlreadyActiveException`, `EliteFourRunNotActiveException`, `EliteFourCard`, `eliteFourRun` (battle page prop) | Stage 5 is the Champion. `battle_id` is the run's latest battle. |
 | Champion win | `ChampionDefeated` (`isFirstWin`), `game.trainers.champion_prize`, `AdvanceMissionsOnChampionDefeated` | The prize is paid on the first win only. |
 | Record a trainer victory | `RecordTrainerVictoryAction` (returns whether it is the first win) | |
-| Battle Tower run | `TowerRun`, `floor` | `floor` is the next floor to fight. |
+| Battle Tower run | `TowerRun` (`status` `TowerRunStatus`, `floor`, `team`, `battle_id`, `battle_points_earned`), `StartTowerRunAction`, `ClimbTowerFloorAction`, `QuitTowerRunAction`, `EndTowerRunAction`, `AdvanceTowerRunOnBattleEnded`, `ActiveTowerRunQuery`, `TowerRunAlreadyActiveException`, `TowerRunNotActiveException`, `TowerBattleOngoingException` | `floor` is the next floor to fight. |
+| Tower team (frozen copy) | `TowerTeam`, `TowerTeamMember` (`savedExperience`), `AsTowerTeam`, `game.battle_tower.player_team_size` | The 6 Pokémon as they were when the run started, with HP and saved-up XP. |
+| Tower hold | `PokemonInTowerRunException`, `pokemon.isInTowerRun` | A Pokémon in an active run can't be released, evolved or traded. |
+| Tower trainer | `TowerOpponentRoller::rollTrainerName()` | "Tower Trainer {name}". |
 | Checkpoint | `TowerFloorCalculator::isCheckpoint()`, `nextCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |
 | Tower floor rules | `TowerFloorCalculator` (`opponentLevel()`, `opponentBoost()`, `teamSize()`, `battlePoints()`, `allowsLegendaries()`), `game.battle_tower.*` | Opponent strength, team size and Battle Points for a floor. |
 | Battle Points | `battle_points` | Earned in the Tower. |

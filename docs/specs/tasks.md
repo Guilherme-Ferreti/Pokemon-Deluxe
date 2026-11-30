@@ -2337,7 +2337,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.12 Battle Tower: runs
 
-- [ ] Done
+- [x] Done
 
 **Goal:** start, climb, reorder, resume, quit.
 
@@ -2348,12 +2348,14 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 - `ReorderTowerTeamAction::handle(TowerRun $run, array $pokemonIds): void`: exactly the run's 6 Pokémon in a new order (otherwise `InvalidArgumentException`); only between floors (refused while the run's battle is ongoing).
 - Listener `App\BattleTower\Listeners\AdvanceTowerRunOnBattleEnded` for `BATTLE_TOWER` battles. Every ending: add each member's XP from the battle (task 1.17's counting with the Tower bonus; no XP Share) to its saved-up XP. On a win: store each member's HP back in the run, add the floor's points, `floor` + 1; on a checkpoint floor, heal the whole team. On a loss or a run: status `ENDED`.
 - When the run ends (loss, quit or floor 1,000): pay each member's saved-up XP with `AwardExperienceAction` (to the live Pokémon), update `best_tower_floor` (highest floor won) and add points to `users.battle_points`.
-- Tower hold: `App\BattleTower\Queries\ActiveTowerTeamQuery::contains(Pokemon $pokemon): bool`. `ReleasePokemonAction` and `EvolvePokemonAction` refuse a Pokémon in an active run (`App\BattleTower\Exceptions\PokemonInTowerRunException`). Listing and offering refuse it too (tasks 7.4 and 7.5, as a reason of `PokemonNotTradeableException`). The Pokémon page shows an "In a Battle Tower run" badge, with a tooltip that boosts and TMs count from its next run.
+- Tower hold: `App\BattleTower\Queries\ActiveTowerRunQuery::handle(User $user): Builder` (the run's `team->contains($pokemonId)`). `ReleasePokemonAction` and `EvolvePokemonAction` refuse a Pokémon in an active run (`App\BattleTower\Exceptions\PokemonInTowerRunException`). Listing and offering refuse it too (tasks 7.4 and 7.5, as a reason of `PokemonNotTradeableException`). The Pokémon page shows an "In a Battle Tower run" badge, with a tooltip that boosts and TMs count from its next run.
 - `QuitTowerRunAction::handle(TowerRun $run): void`: ends the run, paying XP and keeping points and best floor.
 
 **Tests:** start needs 6 and keeps their order; the run uses the frozen copy even after a team member levels up elsewhere; damage carries over between floors; checkpoint heals; XP is saved up per floor (the lost floor's too) and paid only when the run ends (loss, run, quit); loss ends the run and keeps points; best floor updated; reorder changes who starts the next floor, refuses a wrong list and is refused during the run's battle; a fainted first member is skipped; no legendaries on floor 50; Tower hold refuses release and evolve; climbing is refused during another battle; resume after reload (the run is just loaded again).
 
 **Done when:** tests pass.
+
+- As built: the run is `Shared\Models\TowerRun` (`status` `TowerRunStatus`, nullable `battle_id` like `EliteFourRun`, `active()` scope) with `team` cast by `AsTowerTeam` to `Shared\ValueObjects\TowerTeam`, a list of `TowerTeamMember` (Pokémon and species IDs, level, boost, shiny, gender, types, active move IDs, max HP, current HP, `savedExperience`); stats are worked out from the frozen level, boost and shine, so they are not stored. `TowerTeamMember::fromPokemon()` takes the copy; `TowerTeam::toCombatants()` builds the player side (the first member with HP left starts on the field) and `reordered()` refuses a list that isn't exactly the run's Pokémon. `StartTrainerBattleAction::handle()` gains `?array $playerCombatants` (the Tower passes the frozen side; the active index is the combatant that has entered the field, and "Go!" names its species). The opponent is "Tower Trainer {name}" (`TowerOpponentRoller::rollTrainerName()` from `trainers.generated_names`) with a payout of 0. `game.battle_tower.player_team_size` is 6. Ending a run (`EndTowerRunAction`, shared by the listener and `QuitTowerRunAction`) pays saved XP, adds `battle_points_earned` to `users.battle_points` and sets `best_tower_floor` to the highest of it and `floor` − 1; the saved XP stays on the ended run for the end summary. Winning floor 1,000 also ends the run. Exceptions: `TowerRunAlreadyActiveException`, `TowerRunNotActiveException`, `TowerBattleOngoingException` (quit and reorder during the run's battle), `PokemonInTowerRunException`; a wrong team size or a Pokémon the player doesn't own is an `InvalidArgumentException`. The trade-hold check is left to Spec 7 (the column doesn't exist yet). The Pokémon page prop `pokemon.isInTowerRun` drives the badge.
 
 ### 6.13 Battle Tower page
 
@@ -2477,7 +2479,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 **Build:**
 - `App\Trading\Actions\CreateListingAction::handle(User $user, Pokemon $pokemon, ?string $lookingFor): TradeListing`
-  - The Pokémon must be tradeable (`App\Trading\Exceptions\PokemonNotTradeableException` with the reason: locked, on hold, taking part in an ongoing battle (its ID is on the player's side of the player's `ONGOING` battle), or in an active Battle Tower run (`ActiveTowerTeamQuery`, task 6.12)) and not the last party Pokémon (`PartyCannotBeEmptyException`).
+  - The Pokémon must be tradeable (`App\Trading\Exceptions\PokemonNotTradeableException` with the reason: locked, on hold, taking part in an ongoing battle (its ID is on the player's side of the player's `ONGOING` battle), or in an active Battle Tower run (`ActiveTowerRunQuery`, task 6.12)) and not the last party Pokémon (`PartyCannotBeEmptyException`).
   - Spends the fee (`SpendMoneyAction`), removes it from the party (closing the gap in the party order, task 4.15), sets `is_on_trade_hold`, sets `expires_at`. One transaction.
 
 **Tests:** listing created and fee spent; leaves the party and goes on hold; locked, held, in-battle, in-Tower-run and last-party Pokémon refused; not enough money refused; nothing changes when refused.

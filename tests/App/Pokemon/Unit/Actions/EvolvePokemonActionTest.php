@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\BattleTower\Exceptions\PokemonInTowerRunException;
 use App\Pokemon\Actions\EvolvePokemonAction;
 use App\Pokemon\Events\PokemonEvolved;
 use App\Pokemon\Exceptions\EvolutionNotAllowedException;
@@ -13,6 +14,7 @@ use Shared\Models\Move;
 use Shared\Models\Pokemon;
 use Shared\Models\Species;
 use Shared\Models\SpeciesEvolution;
+use Shared\Models\TowerRun;
 
 use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseHas;
@@ -85,6 +87,29 @@ it('evolves by level alone without an item', function () {
 
     expect($pokemon->fresh()?->species_id)->toBe($into->id);
 });
+
+it('refuses a pokemon in an active Battle Tower run', function () {
+    $from = Species::factory()->create();
+    $into = Species::factory()->create();
+
+    $pokemon   = Pokemon::factory()->withActiveMoves()->create(['species_id' => $from->id, 'level' => 100]);
+    $teammates = Pokemon::factory()->for($pokemon->user)->withActiveMoves()->count(5)->create();
+    TowerRun::factory()->for($pokemon->user)->withTeam([$pokemon, ...$teammates])->create();
+
+    $evolution = SpeciesEvolution::factory()->create([
+        'from_species_id'   => $from->id,
+        'into_species_id'   => $into->id,
+        'evolution_item_id' => null,
+        'min_level'         => 100,
+        'gender'            => null,
+    ]);
+
+    try {
+        new EvolvePokemonAction()->handle($pokemon, $evolution);
+    } finally {
+        expect($pokemon->fresh()?->species_id)->toBe($from->id);
+    }
+})->throws(PokemonInTowerRunException::class);
 
 it('refuses an evolution whose requirements are not met', function (int $level, int $ownedQuantity) {
     Event::fake([PokemonEvolved::class]);

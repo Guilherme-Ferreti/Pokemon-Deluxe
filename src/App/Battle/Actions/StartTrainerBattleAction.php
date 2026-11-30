@@ -19,6 +19,7 @@ use Shared\Enums\BattleType;
 use Shared\Models\Battle;
 use Shared\Models\Move;
 use Shared\Models\Pokemon;
+use Shared\Models\Species;
 use Shared\Models\Trainer;
 use Shared\Models\TrainerPokemon;
 use Shared\Models\User;
@@ -47,8 +48,11 @@ final class StartTrainerBattleAction
 
     private ?int $payout = null;
 
-    /** @var EloquentCollection<int, Pokemon> */
-    private EloquentCollection $playerPokemon;
+    /** @var list<Combatant>|null */
+    private ?array $playerCombatants = null;
+
+    /** @var list<Combatant> */
+    private array $builtPlayerCombatants;
 
     /** @var list<OpponentPokemon> */
     private array $opponentPokemon;
@@ -56,8 +60,9 @@ final class StartTrainerBattleAction
     /**
      * @param  array<int, TrainerPokemon|OpponentPokemon>  $opponentTeam
      * @param  list<string>|null  $playerPokemonIds
+     * @param  list<Combatant>|null  $playerCombatants
      */
-    public function handle(User $user, BattleType $type, array $opponentTeam, ?Trainer $trainer, ?array $playerPokemonIds = null, bool $healsAfter = true, ?string $trainerName = null, ?int $payout = null): Battle
+    public function handle(User $user, BattleType $type, array $opponentTeam, ?Trainer $trainer, ?array $playerPokemonIds = null, bool $healsAfter = true, ?string $trainerName = null, ?int $payout = null, ?array $playerCombatants = null): Battle
     {
         $this->user             = $user;
         $this->type             = $type;
@@ -67,6 +72,7 @@ final class StartTrainerBattleAction
         $this->healsAfter       = $healsAfter;
         $this->trainerName      = $trainerName;
         $this->payout           = $payout;
+        $this->playerCombatants = $playerCombatants;
 
         $this->ensureTypeIsATrainerBattle();
         $this->ensureOpponentTeamIsNotEmpty();
@@ -81,13 +87,14 @@ final class StartTrainerBattleAction
     {
         $this->ensureNoBattleIsOngoing();
 
-        $this->loadPlayerPokemon();
+        $this->builtPlayerCombatants = $this->playerCombatants ?? $this->buildPlayerCombatants();
 
         $this->ensurePlayerTeamIsNotEmpty();
 
         $this->opponentPokemon = array_map($this->toOpponentPokemon(...), $this->opponentTeam);
 
-        $trainerName = $this->trainerName();
+        $trainerName       = $this->trainerName();
+        $playerActiveIndex = $this->playerActiveIndex();
 
         return Battle::create([
             'user_id' => $this->user->id,
@@ -95,13 +102,13 @@ final class StartTrainerBattleAction
             'status'  => BattleStatus::ONGOING,
             'state'   => new BattleState(
                 turn: 1,
-                playerSide: new BattleSide(combatants: $this->buildPlayerCombatants(), activeIndex: 0),
+                playerSide: new BattleSide(combatants: $this->builtPlayerCombatants, activeIndex: $playerActiveIndex),
                 opponentSide: new BattleSide(combatants: $this->buildOpponentCombatants(), activeIndex: 0),
                 isAwaitingSendOut: false,
                 log: [
                     new BattleLogEntry(0, BattleLogKind::INFO, "{$trainerName} wants to battle!"),
                     new BattleLogEntry(0, BattleLogKind::EVENT, "{$trainerName} sent out {$this->firstOpponentName()}!"),
-                    new BattleLogEntry(0, BattleLogKind::EVENT, "Go! {$this->playerPokemon->firstOrFail()->getDisplayName()}!"),
+                    new BattleLogEntry(0, BattleLogKind::EVENT, "Go! {$this->combatantName($this->builtPlayerCombatants[$playerActiveIndex])}!"),
                 ],
                 trainerId: $this->trainer?->id,
                 trainerName: $trainerName,
@@ -128,29 +135,48 @@ final class StartTrainerBattleAction
 
     private function ensurePlayerTeamIsNotEmpty(): void
     {
-        throw_if($this->playerPokemon->isEmpty(), EmptyPartyException::class);
+        throw_if($this->builtPlayerCombatants === [], EmptyPartyException::class);
     }
 
-    private function loadPlayerPokemon(): void
+    /**
+     * @return EloquentCollection<int, Pokemon>
+     */
+    private function loadPlayerPokemon(): EloquentCollection
     {
         $query = $this->user->pokemon()->with('species:id,name,types', 'activeMoves:id');
 
         if ($this->playerPokemonIds === null) {
-            $this->playerPokemon = $query->inPartyOrder()->get();
-
-            return;
+            return $query->inPartyOrder()->get();
         }
 
         $playerPokemonIds = $this->playerPokemonIds;
 
-        $this->playerPokemon = $query->whereKey($playerPokemonIds)
+        $playerPokemon = $query->whereKey($playerPokemonIds)
             ->get()
             ->sortBy(fn (Pokemon $pokemon) => array_search($pokemon->id, $playerPokemonIds, true))
             ->values();
 
-        $missingPokemonIds = array_diff($playerPokemonIds, $this->playerPokemon->modelKeys());
+        $missingPokemonIds = array_diff($playerPokemonIds, $playerPokemon->modelKeys());
 
         throw_if($missingPokemonIds !== [], InvalidArgumentException::class, sprintf('Pokémon [%s] do not belong to the player.', implode(', ', $missingPokemonIds)));
+
+        return $playerPokemon;
+    }
+
+    private function playerActiveIndex(): int
+    {
+        foreach ($this->builtPlayerCombatants as $index => $combatant) {
+            if ($combatant->hasEnteredField) {
+                return $index;
+            }
+        }
+
+        throw new InvalidArgumentException('One player combatant must start on the field.');
+    }
+
+    private function combatantName(Combatant $combatant): string
+    {
+        return Species::query()->findOrFail($combatant->speciesId)->getDisplayName($combatant->isShiny);
     }
 
     private function trainerName(): string
@@ -194,7 +220,7 @@ final class StartTrainerBattleAction
      */
     private function buildPlayerCombatants(): array
     {
-        return array_values($this->playerPokemon
+        return array_values($this->loadPlayerPokemon()
             ->map(fn (Pokemon $pokemon, int $index) => $this->buildPlayerCombatant($pokemon, isFirst: $index === 0))
             ->all());
     }

@@ -63,6 +63,22 @@
                 Can't be released or traded until it's unlocked.
               </TooltipContent>
             </Tooltip>
+            <Tooltip v-if="pokemon.isInTowerRun">
+              <TooltipTrigger as-child>
+                <Badge
+                  variant="outline"
+                  tabindex="0"
+                  data-test="pokemon-hero__tower-run-indicator"
+                >
+                  <IconBuildingCastle />
+                  In a Battle Tower run
+                </Badge>
+              </TooltipTrigger>
+              <TooltipContent>
+                Can't be released, traded or evolved during the run. Boosts and
+                TMs count from its next run.
+              </TooltipContent>
+            </Tooltip>
           </div>
         </div>
         <div class="flex max-w-md flex-col gap-1">
@@ -111,7 +127,11 @@
 
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
-import { IconLock, IconStarFilled } from '@tabler/icons-vue';
+import {
+  IconBuildingCastle,
+  IconLock,
+  IconStarFilled,
+} from '@tabler/icons-vue';
 import { computed } from 'vue';
 import ItemSprite from '@/shared/components/game/ItemSprite.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
