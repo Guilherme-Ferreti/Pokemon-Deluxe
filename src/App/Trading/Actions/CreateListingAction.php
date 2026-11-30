@@ -25,7 +25,7 @@ final class CreateListingAction
 
     private Pokemon $pokemon;
 
-    private ?string $lookingFor;
+    private ?string $lookingFor = null;
 
     private ?Battle $ongoingBattle = null;
 

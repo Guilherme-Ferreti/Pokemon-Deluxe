@@ -79,7 +79,7 @@ it('marks the badges, the elite four and the champion per region', function () {
 
     $regions = collect(new PlayerProfileDescriber()->describe($player)['regions'])->keyBy(fn (array $region) => $region['region']->value);
 
-    expect($regions)->toHaveCount(count(Region::cases()))
+    expect($regions)->toHaveSameSize(Region::cases())
         ->and($regions['kanto']['badges'])->toBe([
             ['name' => 'Boulder Badge', 'isEarned' => true],
             ['name' => 'Cascade Badge', 'isEarned' => false],
@@ -89,7 +89,7 @@ it('marks the badges, the elite four and the champion per region', function () {
         ->and($regions['johto']['badges'])->toBe([['name' => 'Zephyr Badge', 'isEarned' => false]])
         ->and($regions['johto']['hasBeatenEliteFour'])->toBeFalse()
         ->and($regions['johto']['isChampion'])->toBeFalse()
-        ->and($regions['paldea']['badges'])->toBe([]);
+        ->and($regions['paldea']['badges'])->toBeEmpty();
 });
 
 it('needs every elite four member beaten', function () {

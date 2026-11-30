@@ -9,7 +9,7 @@ use Shared\Models\TradeListing;
 
 final class ListingExpired extends GameNotification
 {
-    public function __construct(private TradeListing $listing) {}
+    public function __construct(private readonly TradeListing $listing) {}
 
     public function message(): string
     {

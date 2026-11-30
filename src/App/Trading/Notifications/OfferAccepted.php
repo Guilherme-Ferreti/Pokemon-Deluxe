@@ -9,7 +9,7 @@ use Shared\Models\TradeOffer;
 
 final class OfferAccepted extends GameNotification
 {
-    public function __construct(private TradeOffer $offer) {}
+    public function __construct(private readonly TradeOffer $offer) {}
 
     public function message(): string
     {
