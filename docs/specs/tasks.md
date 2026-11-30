@@ -1947,7 +1947,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.7 Claim a reward
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the Claim button.
 
@@ -1957,6 +1957,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** claim gives the reward once; not completed refused; already claimed refused; overflow refused unless accepted.
 
 **Done when:** tests pass.
+
+- As built: the action locks the mission's row (`lockForUpdate()`) in its own transaction before checking it, so a second claim waits for the first to commit and is then refused; `GrantRewardAction` and `claimed_at` commit together, so a refused overflow leaves the mission unclaimed. `MissionNotClaimableException` (key `mission`) says "This reward was already claimed." or "Finish this mission before claiming its reward."
 
 ### 5.8 Reroll a daily
 
