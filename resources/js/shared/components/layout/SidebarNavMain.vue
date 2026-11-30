@@ -75,6 +75,7 @@
 import { usePage } from '@inertiajs/vue3';
 import {
   IconArchive,
+  IconArrowsExchange,
   IconAward,
   IconBackpack,
   IconBook,
@@ -194,6 +195,11 @@ const items = computed(() => [
     title: 'Inventory',
     url: route('inventory.web.index'),
     icon: IconBackpack,
+  },
+  {
+    title: 'Trading',
+    url: route('trading.web.index'),
+    icon: IconArrowsExchange,
   },
   {
     title: 'Pokédex',

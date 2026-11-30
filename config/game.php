@@ -177,6 +177,8 @@ return [
         'max_offer_pokemon'      => 6,   // Most Pokémon one offer can hold.
         'max_offer_items'        => 10,  // Most different items one offer can hold.
         'looking_for_max_length' => 200, // Most characters in a listing's "Looking for" text.
+        'market_page_size'       => 24,  // Listings per page on the Trade market.
+        'recent_trades_size'     => 10,  // Recent trades listed under the Trade market.
     ],
 
     'notifications' => [

@@ -15,8 +15,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Override;
 use Shared\Enums\ListingStatus;
+use Shared\Enums\OfferStatus;
 
 /**
  * @property string $id
@@ -32,6 +34,8 @@ use Shared\Enums\ListingStatus;
  * @property-read User $user
  * @property-read Pokemon $pokemon
  * @property-read EloquentCollection<int, TradeOffer> $offers
+ * @property-read TradeOffer|null $acceptedOffer
+ * @property-read int|null $pending_offers_count
  */
 #[Unguarded]
 final class TradeListing extends Model
@@ -61,6 +65,14 @@ final class TradeListing extends Model
     public function offers(): HasMany
     {
         return $this->hasMany(TradeOffer::class);
+    }
+
+    /**
+     * @return HasOne<TradeOffer, $this>
+     */
+    public function acceptedOffer(): HasOne
+    {
+        return $this->hasOne(TradeOffer::class)->where('status', OfferStatus::ACCEPTED);
     }
 
     #[Override]

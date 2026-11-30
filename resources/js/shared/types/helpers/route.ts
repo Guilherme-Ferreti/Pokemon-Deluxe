@@ -106,6 +106,7 @@ type RouteParameters = {
   'trainers.web.gyms.challenge': {
     trainer: string | number;
   };
+  'trading.web.index': never;
   'storage.local.upload': {
     path: string | number;
   };
@@ -205,5 +206,6 @@ const routes = {
   'trainers.web.elite-four.quit': 'gyms/elite-four',
   'trainers.web.elite-four.start': 'gyms/{region}/elite-four',
   'trainers.web.gyms.challenge': 'gyms/{trainer}/challenge',
+  'trading.web.index': 'trading',
   'storage.local.upload': 'storage/{path}',
 };

@@ -2574,7 +2574,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.9 Trade market page
 
-- [ ] Done
+- [x] Done
 
 **Goal:** browse open listings.
 
@@ -2596,6 +2596,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 **Done when:** a player can browse and filter listings.
 
+- As built: `App\Trading\Filters\SearchTradeListingsFilters` (`search`, up to 2 `types`, `isShiny`, `minBoost`, `minLevel`; the thresholds are clamped to the max boost and level, and options come in steps of 10: "+20 or more", "Lv 50 or more") and `SearchTradeListingsQuery` (open listings whose `expires_at` is still ahead, so past-due ones vanish before the expiry command runs; eager-loads `PokemonDetailsHelper::RELATIONS` and counts pending offers). Each listing prop: `id`, `pokemon` (the 7.8 details), `sellerName`, `offerCount` (pending offers) and `timeLeft` ("6 days"). `recentTrades` comes from `RecentTradesQuery` (traded listings, newest first, `game.trading.recent_trades_size` = 10) through the new `TradeListing::acceptedOffer()` relation: `sellerName`, `buyerName`, `listedPokemon` and `offeredPokemon` (name, level, boost, shiny), `offeredItems` ("10 Boost Stones") and `tradedAgo`. Listings are paginated by `game.trading.market_page_size` (24). Page: `Trading::Market/Index` with `TradeListingSearchForm` (search, `TradeListingFiltersDialog` with type checkboxes, "Shiny only" and two selects, and removable filter chips), `TradeListingGrid` (auto-fill 13rem; "No listings match" with "Clear filters", or "No listings yet"), `TradeListingCard` (gold ring and name for shiny, "Details" opens `PokemonDetailsDialog`) and `RecentTradesCard` (with `TradedPokemonBadge`; "No trades yet."). Left out until their routes exist: "New listing" (7.10), the card's "View" button and the name link to the listing page (7.11), "My trades" (7.12) and the player-name profile links (Spec 8). Sidebar: "Trading" (`IconArrowsExchange`) after "Inventory".
+
 ### 7.10 New listing
 
 - [ ] Done
@@ -2610,6 +2612,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 **UI suggestions** (ideas, not requirements):
 - Step 2 shows the chosen Pokémon's summary, a `Textarea` for "Looking for" with a 200-character counter, the fee ("Listing costs ₽ 500, refunded if no one trades within 7 days"), and a primary "List for ₽ 500".
+
+- Add the "New listing" (primary) button to the Trade market's `AppPageHeader` (left out in 7.9).
 
 **Tests:** feature test for the route and its errors; browser test: list a Pokémon.
 
@@ -2634,6 +2638,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 - Accept asks for confirmation: "Trade your Shiny Gible for Shiny Dratini and 5 boost stones? The other 2 offers will be declined."
 - Seller's own listing: "Cancel listing" (destructive outline) with a confirmation that the fee isn't refunded.
 
+- Add the "View" (outline) button next to "Details" on `TradeListingCard` and link the card's name to the listing page (left out in 7.9).
+
 **Tests:** feature tests for each route and error, including that the listing props hold the details for the listed and offered Pokémon (from 7.8); browser tests: make an offer; accept an offer; "Details" on an offered Pokémon opens `PokemonDetailsDialog`.
 
 **Done when:** a full trade can be done from the pages.
@@ -2653,6 +2659,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 - Tabs: My listings, My offers, History.
 - Listings and offers as compact rows linking to the listing page, with status badges (Open, Pending, Accepted, Declined, Expired, Cancelled) coloured by meaning.
 - History rows say what happened in a sentence: "You traded Shiny Gible to Brock for Onix" with the date.
+
+- Add the "My trades" (outline) button to the Trade market's `AppPageHeader` (left out in 7.9).
 
 **Tests:** feature test for each tab's props.
 
