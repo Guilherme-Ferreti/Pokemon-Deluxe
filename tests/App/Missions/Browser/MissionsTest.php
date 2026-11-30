@@ -156,3 +156,18 @@ it('lists achievements by category and claims one', function () {
 
     expect($user->fresh()?->money)->toBe(5_000);
 });
+
+it('marks the missions link while a reward is waiting', function () {
+    $user    = User::factory()->withMoney(0)->create();
+    $mission = UserMission::factory()->for($user)->completed()->create(['difficulty' => MissionDifficulty::EASY, 'reward' => new MissionReward(money: 1_000)]);
+    UserMission::factory()->for($user)->create(['difficulty' => MissionDifficulty::MEDIUM]);
+
+    actingAs($user);
+
+    visit(route('missions.web.index'))
+        ->assertPresent('@app-nav-link__missions-1-claimable-indicator')
+        ->click("@mission-{$mission->id}-claim-button")
+        ->wait(1)
+        ->assertMissing('@app-nav-link__missions-1-claimable-indicator')
+        ->assertNoJavascriptErrors();
+});

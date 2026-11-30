@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shared\Middlewares;
 
+use App\Missions\Queries\ClaimableMissionsQuery;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Override;
@@ -50,6 +51,9 @@ final class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user()?->only('id', 'name', 'email', 'money'),
+            ],
+            'missions' => fn (): ?array => $request->user() === null ? null : [
+                'claimableCount' => new ClaimableMissionsQuery()->handle($request->user())->count(),
             ],
         ];
     }

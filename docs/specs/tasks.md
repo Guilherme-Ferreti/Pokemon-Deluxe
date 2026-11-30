@@ -2085,7 +2085,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.14 Something to claim: navigation dot
 
-- [ ] Done
+- [x] Done
 
 **Goal:** players notice rewards waiting.
 
@@ -2099,6 +2099,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** feature test: the shared count.
 
 **Done when:** the dot shows when something is claimable.
+
+- As built: `App\Missions\Queries\ClaimableMissionsQuery` counts the player's finished, unclaimed missions: achievements, streak bonuses and today's dailies (a finished daily from an earlier day is not counted, since the page no longer shows it). `HandleInertiaRequests` shares it lazily as `missions.claimableCount` (`missions` is null for guests). `AppNavLink` takes an optional `dotLabel` (`text`, `testId`): a primary dot after the label with a tooltip such as "2 rewards to claim" (also read by screen readers), and, with the sidebar collapsed to icons, a dot on the icon's corner and the text in the item's tooltip ("Missions · 2 rewards to claim").
 
 ---
 

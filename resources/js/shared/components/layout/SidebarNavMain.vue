@@ -8,13 +8,18 @@
         <SidebarMenuItem v-if="!item.subItems">
           <SidebarMenuButton
             as-child
-            :tooltip="item.title"
+            :tooltip="
+              item.dotLabel
+                ? `${item.title} · ${item.dotLabel.text}`
+                : item.title
+            "
             :data-active="isCurrentPage(item.url)"
           >
             <AppNavLink
               :title="item.title"
               :url="item.url"
               :icon="item.icon"
+              :dot-label="item.dotLabel"
             />
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -67,6 +72,7 @@
 </template>
 
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
 import {
   IconArchive,
   IconBackpack,
@@ -81,6 +87,7 @@ import {
   IconTargetArrow,
   IconTrees,
 } from '@tabler/icons-vue';
+import { computed } from 'vue';
 import AppNavLink from '@/shared/components/layout/AppNavLink.vue';
 import {
   Collapsible,
@@ -99,7 +106,22 @@ import {
 import { isCurrentPage } from '@/shared/lib/utils';
 import { route } from '@/shared/types/helpers/route';
 
-const items = [
+const page = usePage();
+
+const missionsDotLabel = computed(() => {
+  const claimableCount = page.props.missions?.claimableCount ?? 0;
+
+  if (claimableCount === 0) {
+    return undefined;
+  }
+
+  return {
+    text: `${claimableCount} ${claimableCount === 1 ? 'reward' : 'rewards'} to claim`,
+    testId: `missions-${claimableCount}-claimable`,
+  };
+});
+
+const items = computed(() => [
   {
     title: 'Dashboard',
     url: route('dashboard.web.home'),
@@ -141,6 +163,7 @@ const items = [
     title: 'Missions',
     url: route('missions.web.index'),
     icon: IconTargetArrow,
+    dotLabel: missionsDotLabel.value,
   },
   {
     title: 'Shop',
@@ -162,7 +185,7 @@ const items = [
     url: route('dex.web.attackdex.index'),
     icon: IconSword,
   },
-];
+]);
 
 function isAnyCurrentPage(urls: string[]) {
   return urls.some((url) => isCurrentPage(url));

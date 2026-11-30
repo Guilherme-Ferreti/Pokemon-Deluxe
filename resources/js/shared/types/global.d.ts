@@ -40,6 +40,9 @@ declare module '@inertiajs/core' {
       authLayout: {
         sprites: string[];
       };
+      missions: {
+        claimableCount: number;
+      } | null;
       [key: string]: unknown;
     };
     flashDataType: {
