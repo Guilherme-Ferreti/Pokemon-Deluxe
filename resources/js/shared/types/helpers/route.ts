@@ -86,6 +86,10 @@ type RouteParameters = {
   'public.web.home': never;
   'shop.web.index': never;
   'shop.web.buy': never;
+  'trainers.web.index': never;
+  'trainers.web.challenge': {
+    trainer: string | number;
+  };
   'storage.local.upload': {
     path: string | number;
   };
@@ -171,5 +175,7 @@ const routes = {
   'public.web.home': '',
   'shop.web.index': 'shop',
   'shop.web.buy': 'shop/buy',
+  'trainers.web.index': 'trainers',
+  'trainers.web.challenge': 'trainers/{trainer}/challenge',
   'storage.local.upload': 'storage/{path}',
 };

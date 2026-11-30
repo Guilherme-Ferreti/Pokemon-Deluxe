@@ -86,6 +86,7 @@ import {
   IconSwords,
   IconTargetArrow,
   IconTrees,
+  IconUsers,
 } from '@tabler/icons-vue';
 import { computed } from 'vue';
 import AppNavLink from '@/shared/components/layout/AppNavLink.vue';
@@ -156,8 +157,15 @@ const items = computed(() => [
   },
   {
     title: 'Battle',
-    url: '#',
+    url: undefined,
     icon: IconSwords,
+    subItems: [
+      {
+        title: 'Trainers',
+        url: route('trainers.web.index'),
+        icon: IconUsers,
+      },
+    ],
   },
   {
     title: 'Missions',

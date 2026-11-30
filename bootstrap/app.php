@@ -35,6 +35,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 Route::name('public.web.')->group(base_path('src/App/Public/Http/Web/routes.php'));
 
                 Route::name('shop.web.')->group(base_path('src/App/Shop/Http/Web/routes.php'));
+
+                Route::name('trainers.web.')->group(base_path('src/App/Trainers/Http/Web/routes.php'));
             });
 
             foreach (Route::getRoutes()->getRoutes() as $route) {

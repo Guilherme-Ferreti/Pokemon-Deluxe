@@ -29,7 +29,7 @@ it('starts a trainer battle with the party in party order against the trainer te
     $user    = User::factory()->create();
     $pikachu = Species::factory()->create(['name' => 'Pikachu', 'types' => [PokemonType::ELECTRIC]]);
     $geodude = Species::factory()->create(['name' => 'Geodude', 'types' => [PokemonType::ROCK, PokemonType::GROUND]]);
-    $onix    = Species::factory()->create(['name' => 'Onix', 'types' => [PokemonType::ROCK, PokemonType::GROUND]]);
+    $onix    = Species::factory()->create(['name' => 'Onix', 'types' => [PokemonType::ROCK, PokemonType::GROUND], 'gender_rate' => PokemonGenderRate::EQUAL]);
     $tackle  = Move::factory()->create(['slug' => 'tackle']);
     $bind    = Move::factory()->create(['slug' => 'bind']);
 

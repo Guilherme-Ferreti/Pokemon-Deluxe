@@ -1,31 +1,29 @@
 <template>
   <div class="flex flex-wrap gap-1">
     <Badge
+      v-for="type in shownTypes"
+      :key="type"
       variant="secondary"
       class="dark:border-none dark:bg-muted dark:text-foreground"
-      :class="colors[types[0]]"
+      :class="colors[type]"
     >
-      {{ $page.props.labels.pokemonType[types[0]] }}
-    </Badge>
-    <Badge
-      v-if="types[1]"
-      variant="secondary"
-      class="dark:border-none dark:bg-muted dark:text-foreground"
-      :class="colors[types[1]]"
-    >
-      {{ $page.props.labels.pokemonType[types[1]] }}
+      {{ $page.props.labels.pokemonType[type] }}
     </Badge>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { Badge } from '@/shared/components/ui/badge';
 import { PokemonType } from '@/shared/types/enums';
-import type { Species } from '@/shared/types/response';
 
-defineProps<{
-  types: Species['types'];
+const props = defineProps<{
+  types: readonly (PokemonType | undefined)[];
 }>();
+
+const shownTypes = computed(() =>
+  props.types.filter((type): type is PokemonType => type !== undefined),
+);
 
 const colors = {
   [PokemonType.FIRE]: 'bg-orange-100 text-orange-700 border-orange-200',

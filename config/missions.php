@@ -51,7 +51,7 @@ return [
             'target'      => [3, 5],
             'parameters'  => [],
             'reward'      => ['money' => 3000, 'items' => [['item_type' => 'special-item', 'slug' => 'boost-stone', 'quantity' => 1]]],
-            'enabled'     => false, // Trainers are not built yet (Spec 6).
+            'enabled'     => true,
         ],
         [
             'difficulty'  => 'medium',
@@ -90,7 +90,7 @@ return [
                 ['item_type' => 'special-item', 'slug' => 'boost-stone', 'quantity' => 2],
                 ['item_type' => 'pokeball', 'slug' => 'ultra-ball', 'quantity' => 3],
             ]],
-            'enabled' => false, // Trainers are not built yet (Spec 6).
+            'enabled' => true,
         ],
         [
             'difficulty'  => 'hard',

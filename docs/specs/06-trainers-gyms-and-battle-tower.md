@@ -52,6 +52,7 @@ TRAINERS                                   [Search by name]
 ```
 
 - Tabs by trainer category (Townsfolk, Outdoors, Water, Fighters, Mystics, Experts), not by difficulty; each sorted by level. Each row: sprite, name, team size, level range, types used, full payout and Battle.
+- When the party outlevels a trainer, the row shows an estimate under the payout ("You'd get about ₽ 900 (your team is stronger)"). It uses the payout formula with the average level of the whole party, since nothing has come onto the field yet; the real payout after the battle uses the Pokémon that did.
 
 ## Gyms page
 

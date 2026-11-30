@@ -10,3 +10,4 @@ export * from '@/shared/types/enums/MoveCategory';
 export * from '@/shared/types/enums/PokemonGender';
 export * from '@/shared/types/enums/SortDirection';
 export * from '@/shared/types/enums/SpeciesTrait';
+export * from '@/shared/types/enums/TrainerCategory';

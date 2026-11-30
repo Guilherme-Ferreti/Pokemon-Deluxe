@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Shared\Enums\PokemonGender;
 use Shared\Models\Species;
 use Shared\Models\Trainer;
 use Shared\Models\TrainerPokemon;
@@ -26,7 +25,7 @@ final class TrainerPokemonFactory extends Factory
             'level'      => fake()->numberBetween(5, 100),
             'boost'      => 0,
             'is_shiny'   => false,
-            'gender'     => PokemonGender::MALE,
+            'gender'     => fn (array $attributes) => Species::query()->findOrFail((string) $attributes['species_id'])->getRandomGender(),
             'move_slugs' => ['tackle'],
             'position'   => 1,
         ];

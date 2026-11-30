@@ -2193,7 +2193,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.6 Trainers page
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the list of hand-made trainers.
 
@@ -2216,6 +2216,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 **Tests:** feature tests for the props and the challenge route (refused during a battle).
 
 **Done when:** a player can find and battle trainers.
+
+- As built: `TrainersIndexPageProps` sends `trainers` (every `TRAINER`, sorted by lowest level, then highest level, then name) and `isBattleInProgress`. Each trainer has `fullName` ("Hiker Bob"), `lowestLevel`/`highestLevel`, `types` (every type its team uses, in team order), `hasShiny`, `payout` and `estimatedPayout`, plus its `team` (display name such as "Shiny Onix", portrait, level, types, shiny). Instead of sending the party average level, the server works out `estimatedPayout` with `TrainerPayoutCalculator` from the trainer's average level and the party's average level (the full payout when the party is empty); the hint shows only when it is below the payout. `ChallengeTrainerController` calls `ChallengeTrainerAction` and redirects to `battle.web.show`; a battle in progress or a gym leader is refused with a warning toast by the global handler. The page filters by category tab (`?category=`) and name search in the browser. `useTabInUrl` takes an optional query key for this (default `tab`). `BattleInProgressNotice` moved from the Explore page to `shared/components/game` and takes a `description`. `PokemonTypeBadges` now takes any number of types. A trainer without a sprite shows a person icon. The sidebar's "Battle" item is a group with "Trainers" (`IconUsers`). The two trainer daily templates in `config/missions.php` are on. `TrainerPokemonFactory` now picks a gender that fits the species (it was always male, which failed at random against species of other gender rates).
 
 ### 6.7 Trainers met while exploring
 

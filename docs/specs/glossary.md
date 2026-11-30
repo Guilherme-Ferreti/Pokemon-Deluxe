@@ -153,6 +153,9 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Challenge a trainer | `ChallengeTrainerAction`, `TrainerNotChallengeableException` | Start a battle against a hand-made `TRAINER`; gym leaders, the Elite Four and Champions are challenged elsewhere. |
 | Trainer victory | `TrainerVictory` (`trainer_victories`: `wins`, `first_won_at`), `PayOutOnBattleEnded` | A player's wins against one trainer; the listener pays the reduced payout and records the win. |
 | Trainer category | `TrainerCategory` | Townsfolk, Outdoors, Water, Fighters, Mystics, Experts; the Trainers page tabs. Only for the `TRAINER` role. |
+| Trainers page | `/trainers`, `TrainersController`, `TrainersIndexPageProps`, `ChallengeTrainerController`, `TrainersTabs`, `TrainerRow`, `TrainerTeamDialog`, `TrainerChallengeButton` | The list of hand-made trainers by category, with each team and a Battle button. |
+| Estimated payout | `estimatedPayout` | The payout shown on the Trainers page for the current party; the real one uses the Pokémon that came onto the field. |
+| Battle in progress notice | `BattleInProgressNotice` (`description`) | The card that links back to an ongoing battle on pages that start one. |
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
 | Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |
 | Badge | a `TrainerVictory` against a gym leader, `badge_name` | |
