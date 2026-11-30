@@ -25,16 +25,21 @@ final class DailyMissionRoller
      */
     public function roll(): array
     {
-        return array_map($this->rollForDifficulty(...), MissionDifficulty::cases());
+        return array_map(fn (MissionDifficulty $difficulty): NewDailyMission => $this->rollForDifficulty($difficulty), MissionDifficulty::cases());
     }
 
-    private function rollForDifficulty(MissionDifficulty $difficulty): NewDailyMission
+    public function rollReplacement(MissionDifficulty $difficulty, MissionGoal $replacedGoal): NewDailyMission
+    {
+        return $this->rollForDifficulty($difficulty, $replacedGoal);
+    }
+
+    private function rollForDifficulty(MissionDifficulty $difficulty, ?MissionGoal $avoidedGoal = null): NewDailyMission
     {
         $templates = $this->enabledTemplatesOf($difficulty);
 
         throw_if($templates === [], LogicException::class, "No daily mission template is enabled for the [{$difficulty->value}] difficulty.");
 
-        $template = RandomHelper::pick($templates);
+        $template = RandomHelper::pick($this->withoutGoalWhenPossible($templates, $avoidedGoal));
 
         $target         = RandomHelper::integer(...$template['target']);
         $goalParameters = [];
@@ -65,6 +70,20 @@ final class DailyMissionRoller
             $templates,
             fn (array $template): bool => $template['enabled'] && $template['difficulty'] === $difficulty->value,
         ));
+    }
+
+    /**
+     * @param  non-empty-list<DailyMissionTemplate>  $templates
+     * @return non-empty-list<DailyMissionTemplate>
+     */
+    private function withoutGoalWhenPossible(array $templates, ?MissionGoal $avoidedGoal): array
+    {
+        $otherTemplates = array_values(array_filter(
+            $templates,
+            fn (array $template): bool => $template['goal'] !== $avoidedGoal?->value,
+        ));
+
+        return $otherTemplates === [] ? $templates : $otherTemplates;
     }
 
     /**

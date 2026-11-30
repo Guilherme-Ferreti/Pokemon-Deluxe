@@ -1962,7 +1962,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.8 Reroll a daily
 
-- [ ] Done
+- [x] Done
 
 **Goal:** one free reroll per day.
 
@@ -1972,6 +1972,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** reroll replaces the mission; second reroll the same day refused; completed missions refused; works again the next day.
 
 **Done when:** tests pass.
+
+- As built: the mission row is rewritten in place (same ID) with the new goal, parameters, target, description and reward, and progress back to 0. `DailyMissionRoller::rollReplacement(MissionDifficulty $difficulty, MissionGoal $replacedGoal)` picks among the difficulty's enabled templates with another goal, or rolls the same template again when it is the only one (today's hard templates). The action locks the player's row before its checks. Achievements, yesterday's dailies and completed (or claimed) dailies are refused with `App\Missions\Exceptions\MissionNotRerollableException` ("Only today's unfinished daily missions can be rerolled."); `RerollAlreadyUsedException` says "You've already used today's reroll. You get a new one tomorrow."
 
 ### 5.9 Streak and bonus
 

@@ -159,3 +159,29 @@ it('gives only items that exist in the shipped templates', function () {
         expect($model::query()->where('slug', $item->slug)->exists())->toBeTrue("[{$item->slug}] does not exist.");
     }
 });
+
+it('rolls a replacement from another template of the same difficulty', function () {
+    config(['missions.daily_templates' => [
+        ['difficulty' => 'easy', 'goal' => 'catch-pokemon', 'description' => 'Catch {target} Pokémon', 'target' => [5, 10], 'parameters' => [], 'reward' => ['money' => 1000, 'items' => []], 'enabled' => true],
+        ['difficulty' => 'easy', 'goal' => 'hatch-eggs', 'description' => 'Hatch {target} eggs', 'target' => [1, 2], 'parameters' => [], 'reward' => ['money' => 2000, 'items' => []], 'enabled' => true],
+        ['difficulty' => 'medium', 'goal' => 'evolve-pokemon', 'description' => 'Evolve {target} Pokémon', 'target' => [1, 2], 'parameters' => [], 'reward' => ['money' => 3000, 'items' => []], 'enabled' => true],
+    ]]);
+
+    foreach (range(1, 10) as $attempt) {
+        $replacement = new DailyMissionRoller()->rollReplacement(MissionDifficulty::EASY, MissionGoal::CATCH_POKEMON);
+
+        expect($replacement->difficulty)->toBe(MissionDifficulty::EASY)
+            ->and($replacement->goal)->toBe(MissionGoal::HATCH_EGGS);
+    }
+});
+
+it('rolls a replacement from the same template when it is the only one', function () {
+    config(['missions.daily_templates' => [
+        ['difficulty' => 'hard', 'goal' => 'catch-pokemon-at-level', 'description' => 'Catch a Pokémon at level {level} or higher', 'target' => [1, 1], 'parameters' => ['level' => [50, 60]], 'reward' => ['money' => 0, 'items' => []], 'enabled' => true],
+        ['difficulty' => 'hard', 'goal' => 'climb-tower-floors', 'description' => 'Climb {target} floors', 'target' => [10, 15], 'parameters' => [], 'reward' => ['money' => 0, 'items' => []], 'enabled' => false],
+    ]]);
+
+    $replacement = new DailyMissionRoller()->rollReplacement(MissionDifficulty::HARD, MissionGoal::CATCH_POKEMON_AT_LEVEL);
+
+    expect($replacement->goal)->toBe(MissionGoal::CATCH_POKEMON_AT_LEVEL);
+});

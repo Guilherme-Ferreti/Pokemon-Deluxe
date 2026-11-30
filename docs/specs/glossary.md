@@ -138,7 +138,7 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Advance progress | `AdvanceMissionsAction`, `MissionGoalChecker`, `AdvanceMissionsOn{Event}` listeners | An event adds to every open mission whose goal and parameters fit; reach goals keep the highest value. |
 | Catch source | `CatchSource` (`WILD`, `EGG`) on `PokemonCaught` | Wild catches count for "Catch" goals, egg catches for "Hatch eggs". |
 | Claim | `ClaimMissionAction`, `claimed_at`, `MissionNotClaimableException` | Pressing Claim gives the reward. |
-| Reroll | `RerollDailyMissionAction`, `last_reroll_on` | One per day. |
+| Reroll | `RerollDailyMissionAction`, `last_reroll_on`, `DailyMissionRoller::rollReplacement()`, `RerollAlreadyUsedException`, `MissionNotRerollableException` | One per day. |
 | Streak | `mission_streak`, `streak_last_completed_on` | Days in a row with all 3 dailies done. |
 | Achievement (definition) | `Achievement`, `AchievementSeeder`, `achievements.json` | The hand-written list; each player's progress is a `UserMission` row pointing at it. |
 | Reward | `MissionReward`, `GrantRewardAction`, `RewardRoller`, `RewardOverflowException` | Money plus items; random items are rolled when the reward is given, and a reward that does not fit the stacks is refused unless the overflow is accepted. |
