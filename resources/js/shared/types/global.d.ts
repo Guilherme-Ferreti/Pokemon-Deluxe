@@ -55,6 +55,10 @@ declare module '@inertiajs/core' {
         boostBefore: number;
         boostAfter: number;
       };
+      rewardOverflow?: {
+        missionId: string;
+        overflowingItems: string[];
+      };
     };
   }
 }

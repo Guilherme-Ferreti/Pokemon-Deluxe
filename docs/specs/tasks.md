@@ -2041,7 +2041,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.12 Missions page: claim and reroll
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the actions on the daily cards.
 
@@ -2060,6 +2060,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** feature tests for both routes and their errors; browser test: claim and reroll.
 
 **Done when:** a player can claim and reroll from the page.
+
+- As built: the claim field is `acceptOverflow` (camelCase, like every request field). `ClaimMissionController` and `RerollDailyMissionController` find the mission among the player's own (`missions()->findOrFail()`, 404 otherwise). Claim's toast is "Reward claimed" / "You got ₽ 3,000 and 1 Boost Stone.", built by `App\Missions\Support\MissionRewardDescriber` (also used by the page props for reward names). `RewardOverflowException` is the one domain exception a controller catches: instead of the usual warning toast, it flashes `rewardOverflow` (`missionId`, `overflowingItems` such as "3 Poké Balls") and `MissionClaimButton` opens an `AlertDialog` ("Some of this reward won't fit", "You can hold up to 9,999 of each item." from a new `maxStack` prop, "Not now" / "Claim anyway"). Reroll's toast is "Mission rerolled" / "Your new mission: Hatch 1 egg."; `MissionRerollButton` is a ghost button on unfinished dailies, disabled with the tooltip "One reroll per day" once `isRerollUsed`.
 
 ### 5.13 Missions page: achievements
 

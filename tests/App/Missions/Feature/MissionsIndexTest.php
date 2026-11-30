@@ -70,6 +70,7 @@ it('loads the missions page with expected structure', function () {
             ->where('streak', 4)
             ->where('streakBonusEvery', 7)
             ->where('isRerollUsed', true)
+            ->where('maxStack', 9_999)
         );
 });
 

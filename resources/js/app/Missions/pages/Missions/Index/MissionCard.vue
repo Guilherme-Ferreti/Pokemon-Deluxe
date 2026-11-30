@@ -51,12 +51,22 @@
         :reward="mission.reward"
       />
     </div>
-    <span
-      v-if="mission.isClaimed"
-      class="ml-auto text-sm text-muted-foreground"
-    >
-      Claimed ✓
-    </span>
+    <div class="ml-auto flex flex-col items-end gap-2">
+      <span
+        v-if="mission.isClaimed"
+        class="text-sm text-muted-foreground"
+      >
+        Claimed ✓
+      </span>
+      <MissionClaimButton
+        v-else-if="mission.isCompleted"
+        :mission="mission"
+      />
+      <MissionRerollButton
+        v-else-if="!isStreakBonus"
+        :mission="mission"
+      />
+    </div>
   </Card>
 </template>
 
@@ -67,7 +77,9 @@ import { Card } from '@/shared/components/ui/card';
 import { Progress } from '@/shared/components/ui/progress';
 import { cn } from '@/shared/lib/utils';
 import type { Mission } from '../../../types/page-props/MissionsIndexPageProps';
+import MissionClaimButton from './MissionClaimButton.vue';
 import MissionDifficultyBadge from './MissionDifficultyBadge.vue';
+import MissionRerollButton from './MissionRerollButton.vue';
 import MissionRewardList from './MissionRewardList.vue';
 
 const props = defineProps<{

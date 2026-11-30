@@ -1,20 +1,19 @@
 <template>
-  <span class="tabular-nums">
-    <WhenMounted>
-      {{ formattedRemaining }}
-      <template #fallback>--:--:--</template>
-    </WhenMounted>
-  </span>
+  <span class="tabular-nums">{{
+    isMounted ? formattedRemaining : '--:--:--'
+  }}</span>
 </template>
 
 <script setup lang="ts">
-import { router, usePage, WhenMounted } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import type { MissionsIndexPageProps } from '../../../types/page-props/MissionsIndexPageProps';
 
 const page = usePage<MissionsIndexPageProps>();
 
 const now = ref(0);
+
+const isMounted = ref(false);
 
 let interval: number;
 
@@ -47,6 +46,7 @@ const tick = () => {
 
 onMounted(() => {
   now.value = Date.now();
+  isMounted.value = true;
 
   interval = setInterval(tick, 1000);
 });

@@ -5,21 +5,13 @@ declare(strict_types=1);
 namespace App\Missions\Http\Web\PageProps;
 
 use App\Missions\Mechanics\MissionStreakCalculator;
+use App\Missions\Support\MissionRewardDescriber;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Str;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
-use LogicException;
-use Shared\Enums\InventoryItemType;
 use Shared\Enums\MissionKind;
-use Shared\Helpers\ItemHelper;
-use Shared\Models\EvolutionItem;
-use Shared\Models\Move;
-use Shared\Models\Pokeball;
-use Shared\Models\SpecialItem;
 use Shared\Models\User;
 use Shared\Models\UserMission;
-use Shared\ValueObjects\MissionRewardItem;
 
 /**
  * @phpstan-type MissionProp array{id: string, difficulty: string|null, description: string, progress: int, target: int, isCompleted: bool, isClaimed: bool, reward: array{money: int, items: list<array{name: string, sprite: string|null}>}}
@@ -43,6 +35,7 @@ final class MissionsIndexPageProps implements ProvidesInertiaProperties
             'streak'           => new MissionStreakCalculator()->shownStreak($this->user()),
             'streakBonusEvery' => (int) config('game.missions.streak_bonus_every'),
             'isRerollUsed'     => $this->user()->last_reroll_on?->isToday() === true,
+            'maxStack'         => (int) config('game.inventory.max_stack'),
         ];
     }
 
@@ -77,44 +70,9 @@ final class MissionsIndexPageProps implements ProvidesInertiaProperties
             'isClaimed'   => $mission->claimed_at !== null,
             'reward'      => [
                 'money' => $mission->reward->money,
-                'items' => array_map($this->toRewardItemProp(...), $mission->reward->items),
+                'items' => new MissionRewardDescriber()->items($mission->reward),
             ],
         ];
-    }
-
-    /**
-     * @return array{name: string, sprite: string|null}
-     */
-    private function toRewardItemProp(MissionRewardItem $rewardItem): array
-    {
-        if ($rewardItem->randomPool !== null) {
-            $poolName = lcfirst($rewardItem->randomPool->label());
-
-            return [
-                'name'   => $rewardItem->quantity === 1 ? "a {$poolName}" : number_format($rewardItem->quantity) . ' ' . Str::plural($poolName),
-                'sprite' => null,
-            ];
-        }
-
-        $item = $this->findItem($rewardItem);
-
-        return [
-            'name'   => number_format($rewardItem->quantity) . ' ' . ItemHelper::name($item, $rewardItem->quantity),
-            'sprite' => $item instanceof Move ? $item->tmSprite() : $item->sprite,
-        ];
-    }
-
-    private function findItem(MissionRewardItem $rewardItem): EvolutionItem|Pokeball|Move|SpecialItem
-    {
-        $query = match ($rewardItem->itemType) {
-            InventoryItemType::POKEBALL       => Pokeball::query(),
-            InventoryItemType::EVOLUTION_ITEM => EvolutionItem::query(),
-            InventoryItemType::TM             => Move::query(),
-            InventoryItemType::SPECIAL_ITEM   => SpecialItem::query(),
-            null                              => throw new LogicException('A random reward item has no item to show.'),
-        };
-
-        return $query->where('slug', $rewardItem->slug)->firstOrFail();
     }
 
     private function user(): User

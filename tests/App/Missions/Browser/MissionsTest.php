@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+use Shared\Enums\InventoryItemType;
 use Shared\Enums\MissionDifficulty;
+use Shared\Enums\MissionGoal;
+use Shared\Models\InventoryItem;
+use Shared\Models\Pokeball;
 use Shared\Models\User;
 use Shared\Models\UserMission;
+use Shared\ValueObjects\MissionReward;
+use Shared\ValueObjects\MissionRewardItem;
 
 use function Pest\Laravel\actingAs;
 
@@ -39,5 +45,79 @@ it('says all is done once every daily is claimed', function () {
     visit(route('missions.web.index'))
         ->assertSeeIn('@missions-all-done-card', 'All done for today')
         ->assertSeeIn('@missions-all-done-card', 'Your streak is now 5 days.')
+        ->assertNoJavascriptErrors();
+});
+
+it('claims a finished mission', function () {
+    $user    = User::factory()->withMoney(0)->create();
+    $mission = UserMission::factory()->for($user)->completed()->create(['difficulty' => MissionDifficulty::EASY, 'reward' => new MissionReward(money: 1_000)]);
+    UserMission::factory()->for($user)->create(['difficulty' => MissionDifficulty::MEDIUM]);
+
+    actingAs($user);
+
+    visit(route('missions.web.index'))
+        ->click("@mission-{$mission->id}-claim-button")
+        ->wait(1)
+        ->assertSee('You got ₽ 1,000.')
+        ->assertSeeIn("@mission-{$mission->id}-card", 'Claimed ✓')
+        ->assertNoJavascriptErrors();
+
+    expect($user->fresh()?->money)->toBe(1_000);
+});
+
+it('asks before claiming a reward that won\'t fit', function () {
+    config(['game.inventory.max_stack' => 10]);
+
+    $user      = User::factory()->withMoney(0)->create();
+    $pokeball  = Pokeball::factory()->create(['slug' => 'poke-ball', 'name' => 'Poké Ball']);
+    $pokeballs = InventoryItem::factory()->for($user)->pokeball($pokeball)->create(['quantity' => 8]);
+    $mission   = UserMission::factory()->for($user)->completed()->create(['difficulty' => MissionDifficulty::EASY, 'reward' => new MissionReward(items: [
+        new MissionRewardItem(quantity: 5, itemType: InventoryItemType::POKEBALL, slug: 'poke-ball'),
+    ])]);
+    UserMission::factory()->for($user)->create(['difficulty' => MissionDifficulty::MEDIUM]);
+
+    actingAs($user);
+
+    visit(route('missions.web.index'))
+        ->click("@mission-{$mission->id}-claim-button")
+        ->wait(1)
+        ->assertSeeIn("@mission-{$mission->id}-claim-button__overflow-dialog", '3 Poké Balls')
+        ->click("@mission-{$mission->id}-claim-button__claim-anyway-button")
+        ->wait(1)
+        ->assertSeeIn("@mission-{$mission->id}-card", 'Claimed ✓')
+        ->assertNoJavascriptErrors();
+
+    expect($pokeballs->fresh()?->quantity)->toBe(10);
+});
+
+it('rerolls a daily', function () {
+    config(['missions.daily_templates' => [
+        ['difficulty' => 'easy', 'goal' => 'catch-pokemon', 'description' => 'Catch {target} Pokémon', 'target' => [5, 5], 'parameters' => [], 'reward' => ['money' => 1000, 'items' => []], 'enabled' => true],
+        ['difficulty' => 'easy', 'goal' => 'hatch-eggs', 'description' => 'Hatch {target} egg|Hatch {target} eggs', 'target' => [1, 1], 'parameters' => [], 'reward' => ['money' => 2000, 'items' => []], 'enabled' => true],
+    ]]);
+
+    $user    = User::factory()->create();
+    $mission = UserMission::factory()->for($user)->create(['difficulty' => MissionDifficulty::EASY, 'goal' => MissionGoal::CATCH_POKEMON, 'description' => 'Catch 5 Pokémon']);
+
+    actingAs($user);
+
+    visit(route('missions.web.index'))
+        ->click("@mission-{$mission->id}-reroll-button")
+        ->wait(1)
+        ->assertSee('Your new mission: Hatch 1 egg.')
+        ->assertSeeIn("@mission-{$mission->id}-card", 'Hatch 1 egg')
+        ->assertNoJavascriptErrors();
+
+    expect($user->fresh()?->last_reroll_on?->isToday())->toBeTrue();
+});
+
+it('disables rerolling once today\'s reroll is used', function () {
+    $user    = User::factory()->create(['last_reroll_on' => today()]);
+    $mission = UserMission::factory()->for($user)->create(['difficulty' => MissionDifficulty::EASY]);
+
+    actingAs($user);
+
+    visit(route('missions.web.index'))
+        ->assertAttribute("@mission-{$mission->id}-reroll-button", 'disabled', '')
         ->assertNoJavascriptErrors();
 });

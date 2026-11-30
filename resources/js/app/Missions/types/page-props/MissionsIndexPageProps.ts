@@ -24,4 +24,5 @@ export type MissionsIndexPageProps = {
   streak: number;
   streakBonusEvery: number;
   isRerollUsed: boolean;
+  maxStack: number;
 };
