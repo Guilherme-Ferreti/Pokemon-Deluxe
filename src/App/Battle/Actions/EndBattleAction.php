@@ -122,11 +122,11 @@ final class EndBattleAction
                 continue;
             }
 
-            $experience = number_format($gain->earnedExperience);
+            $experience = number_format($gain->earnedExperience) . ($gain->isFromExperienceShare ? ' XP via XP Share' : ' XP');
 
             $entries[] = new BattleLogEntry($turn, BattleLogKind::EVENT, $gain->levelAfter > $gain->levelBefore
-                ? "{$name} gained {$experience} XP and grew to level {$gain->levelAfter}!"
-                : "{$name} gained {$experience} XP!");
+                ? "{$name} gained {$experience} and grew to level {$gain->levelAfter}!"
+                : "{$name} gained {$experience}!");
         }
 
         return $entries;
@@ -145,32 +145,45 @@ final class EndBattleAction
      */
     private function payExperience(): array
     {
-        $earnedByCombatant = new EarnedExperienceCalculator()->earnedByCombatant(
-            $this->battle->state,
-            $this->battle->type,
-            $this->status,
-        );
+        $earnedExperienceCalculator = new EarnedExperienceCalculator;
 
         $gains = [];
 
-        foreach ($earnedByCombatant as $combatantIndex => $earned) {
-            $gains[] = $this->payCombatant($combatantIndex, $earned);
+        foreach ($earnedExperienceCalculator->earnedByCombatant($this->battle->state, $this->battle->type, $this->status) as $combatantIndex => $earned) {
+            $gains[] = $this->payCombatant($combatantIndex, $earned, isFromExperienceShare: false);
+        }
+
+        if (! $this->battle->user->is_xp_share_enabled) {
+            return $gains;
+        }
+
+        foreach ($earnedExperienceCalculator->sharedByCombatant($this->battle->state, $this->battle->type, $this->status) as $combatantIndex => $shared) {
+            if ($shared > 0 && $this->hasPlayerPokemon($combatantIndex)) {
+                $gains[] = $this->payCombatant($combatantIndex, $shared, isFromExperienceShare: true);
+            }
         }
 
         return $gains;
     }
 
-    private function payCombatant(int $combatantIndex, int $earned): ExperienceGain
+    private function hasPlayerPokemon(int $combatantIndex): bool
+    {
+        $pokemonId = $this->battle->state->playerSide->combatants[$combatantIndex]->pokemonId;
+
+        return $pokemonId !== null && $this->playerPokemon->has($pokemonId);
+    }
+
+    private function payCombatant(int $combatantIndex, int $earned, bool $isFromExperienceShare): ExperienceGain
     {
         $combatant = $this->battle->state->playerSide->combatants[$combatantIndex];
         $pokemon   = $combatant->pokemonId === null ? null : $this->playerPokemon->get($combatant->pokemonId);
 
         if ($this->battle->type === BattleType::BATTLE_TOWER) {
-            return new ExperienceGain($combatantIndex, $earned, $combatant->level, $combatant->level, isFromExperienceShare: false, isAtMaxLevel: false);
+            return new ExperienceGain($combatantIndex, $earned, $combatant->level, $combatant->level, $isFromExperienceShare, isAtMaxLevel: false);
         }
 
         if (! $pokemon instanceof Pokemon) {
-            return new ExperienceGain($combatantIndex, 0, $combatant->level, $combatant->level, isFromExperienceShare: false, isAtMaxLevel: false);
+            return new ExperienceGain($combatantIndex, 0, $combatant->level, $combatant->level, $isFromExperienceShare, isAtMaxLevel: false);
         }
 
         $experienceBefore = $pokemon->experience;
@@ -183,7 +196,7 @@ final class EndBattleAction
             $pokemon->experience - $experienceBefore,
             $levelBefore,
             $pokemon->level,
-            isFromExperienceShare: false,
+            isFromExperienceShare: $isFromExperienceShare,
             isAtMaxLevel: $earned > 0 && $levelBefore === (int) config('game.pokemon.max_level'),
         );
     }

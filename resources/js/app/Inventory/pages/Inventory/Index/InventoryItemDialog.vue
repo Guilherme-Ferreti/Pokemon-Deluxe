@@ -14,9 +14,20 @@
           :url="item.sprite"
         />
         <div class="flex min-w-0 flex-col gap-1">
-          <DialogTitle>{{ item.name }}</DialogTitle>
+          <div class="flex flex-wrap items-center gap-1">
+            <DialogTitle>{{ item.name }}</DialogTitle>
+            <Badge
+              v-if="isXpShare"
+              variant="secondary"
+            >
+              Key item
+            </Badge>
+          </div>
           <DialogDescription>{{ item.description }}</DialogDescription>
-          <p class="text-sm tabular-nums">
+          <p
+            v-if="!isXpShare"
+            class="text-sm tabular-nums"
+          >
             You own
             <span class="font-semibold">
               {{ item.quantity.toLocaleString('en-US') }}
@@ -24,6 +35,7 @@
           </p>
         </div>
       </DialogHeader>
+      <XpShareSwitch v-if="isXpShare" />
       <DialogFooter>
         <DialogClose as-child>
           <Button variant="ghost">Close</Button>
@@ -34,7 +46,9 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import ItemSprite from '@/shared/components/game/ItemSprite.vue';
+import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import {
   Dialog,
@@ -46,10 +60,13 @@ import {
   DialogTitle,
 } from '@/shared/components/ui/dialog';
 import type { OwnedItem } from '../../../types/page-props/InventoryIndexPageProps';
+import XpShareSwitch from './XpShareSwitch.vue';
 
-defineProps<{
+const props = defineProps<{
   item: OwnedItem | null;
 }>();
+
+const isXpShare = computed(() => props.item?.slug === 'xp-share');
 
 const emit = defineEmits<{
   close: [];

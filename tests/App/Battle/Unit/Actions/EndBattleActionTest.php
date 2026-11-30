@@ -13,6 +13,7 @@ use Shared\Enums\PokemonType;
 use Shared\Models\Battle;
 use Shared\Models\Pokemon;
 use Shared\Models\Species;
+use Shared\Models\User;
 use Shared\ValueObjects\BattleLogEntry;
 use Shared\ValueObjects\BattleSide;
 use Shared\ValueObjects\BattleState;
@@ -323,6 +324,160 @@ describe('experience', function () {
         new EndBattleAction()->handle($battle, BattleStatus::WON);
 
         expect($pokemon->fresh()?->experience)->toBe(50_000)
+            ->and($battle->fresh()?->state->experienceGains)->toEqual([
+                new ExperienceGain(combatantIndex: 0, earnedExperience: 375, levelBefore: 50, levelAfter: 50, isFromExperienceShare: false, isAtMaxLevel: false),
+            ]);
+    });
+
+    it('pays half the XP without the knockout bonus to party pokemon that stayed out when the XP Share is on', function (bool $isXpShareEnabled, int $expectedBenchedExperience) {
+        Event::fake([BattleEnded::class]);
+
+        $user           = User::factory()->create(['is_xp_share_enabled' => $isXpShareEnabled]);
+        $activePokemon  = Pokemon::factory()->for($user)->create(['level' => 50]);
+        $benchedPokemon = Pokemon::factory()->for($user)->create(['level' => 50]);
+        $pikachu        = Species::factory()->create(['name' => 'Pikachu']);
+
+        $combatant = [
+            'pokemonId'                => null,
+            'speciesId'                => $pikachu->id,
+            'level'                    => 50,
+            'boost'                    => 0,
+            'isShiny'                  => false,
+            'gender'                   => PokemonGender::MALE,
+            'types'                    => [PokemonType::NORMAL],
+            'moveIds'                  => ['move-1'],
+            'maxHp'                    => 218,
+            'currentHp'                => 218,
+            'ailment'                  => null,
+            'ailmentTurnsLeft'         => 0,
+            'confusionTurnsLeft'       => 0,
+            'hasEnteredField'          => true,
+            'usedOncePerBattleMoveIds' => [],
+        ];
+
+        $battle = Battle::factory()->for($user)->create([
+            'type'   => BattleType::TRAINER,
+            'status' => BattleStatus::ONGOING,
+            'state'  => new BattleState(
+                turn: 4,
+                playerSide: new BattleSide(combatants: [
+                    new Combatant(...[...$combatant, 'pokemonId' => $activePokemon->id]),
+                    new Combatant(...[...$combatant, 'pokemonId' => $benchedPokemon->id, 'hasEnteredField' => false]),
+                ], activeIndex: 0),
+                opponentSide: new BattleSide(combatants: [
+                    new Combatant(...[...$combatant, 'currentHp' => 0, 'knockedOutBy' => 0]),
+                    new Combatant(...[...$combatant, 'currentHp' => 0, 'knockedOutBy' => 0]),
+                ], activeIndex: 1),
+                isAwaitingSendOut: false,
+                log: [],
+            ),
+        ]);
+
+        new EndBattleAction()->handle($battle, BattleStatus::WON);
+
+        expect($activePokemon->fresh()?->experience)->toBe(51_124)
+            ->and($benchedPokemon->fresh()?->experience)->toBe($expectedBenchedExperience)
+            ->and($battle->fresh()?->state->experienceGains)->toEqual([
+                new ExperienceGain(combatantIndex: 0, earnedExperience: 1_124, levelBefore: 50, levelAfter: 51, isFromExperienceShare: false, isAtMaxLevel: false),
+                ...($isXpShareEnabled ? [new ExperienceGain(combatantIndex: 1, earnedExperience: 375, levelBefore: 50, levelAfter: 50, isFromExperienceShare: true, isAtMaxLevel: false)] : []),
+            ]);
+    })->with([
+        'XP Share on'  => [true, 50_375],
+        'XP Share off' => [false, 50_000],
+    ]);
+
+    it('logs the XP a pokemon got from the XP Share', function () {
+        Event::fake([BattleEnded::class]);
+
+        $user           = User::factory()->create(['is_xp_share_enabled' => true]);
+        $activePokemon  = Pokemon::factory()->for($user)->create(['level' => 50]);
+        $benchedPokemon = Pokemon::factory()->for($user)->create(['level' => 10]);
+        $pikachu        = Species::factory()->create(['name' => 'Pikachu']);
+        $eevee          = Species::factory()->create(['name' => 'Eevee']);
+
+        $combatant = [
+            'pokemonId'                => null,
+            'speciesId'                => $pikachu->id,
+            'level'                    => 50,
+            'boost'                    => 0,
+            'isShiny'                  => false,
+            'gender'                   => PokemonGender::MALE,
+            'types'                    => [PokemonType::NORMAL],
+            'moveIds'                  => ['move-1'],
+            'maxHp'                    => 218,
+            'currentHp'                => 218,
+            'ailment'                  => null,
+            'ailmentTurnsLeft'         => 0,
+            'confusionTurnsLeft'       => 0,
+            'hasEnteredField'          => true,
+            'usedOncePerBattleMoveIds' => [],
+        ];
+
+        $battle = Battle::factory()->for($user)->create([
+            'type'   => BattleType::WILD,
+            'status' => BattleStatus::ONGOING,
+            'state'  => new BattleState(
+                turn: 2,
+                playerSide: new BattleSide(combatants: [
+                    new Combatant(...[...$combatant, 'pokemonId' => $activePokemon->id]),
+                    new Combatant(...[...$combatant, 'pokemonId' => $benchedPokemon->id, 'speciesId' => $eevee->id, 'level' => 10, 'hasEnteredField' => false]),
+                ], activeIndex: 0),
+                opponentSide: new BattleSide(combatants: [
+                    new Combatant(...[...$combatant, 'currentHp' => 0, 'knockedOutBy' => 0]),
+                ], activeIndex: 0),
+                isAwaitingSendOut: false,
+                log: [],
+            ),
+        ]);
+
+        new EndBattleAction()->handle($battle, BattleStatus::WON);
+
+        expect($battle->fresh()?->state->log)->toContainEqual(new BattleLogEntry(2, BattleLogKind::EVENT, 'Eevee gained 375 XP via XP Share!'));
+    });
+
+    it('pays nothing through the XP Share in a Battle Tower battle', function () {
+        Event::fake([BattleEnded::class]);
+
+        $user           = User::factory()->create(['is_xp_share_enabled' => true]);
+        $activePokemon  = Pokemon::factory()->for($user)->create(['level' => 50]);
+        $benchedPokemon = Pokemon::factory()->for($user)->create(['level' => 50]);
+
+        $combatant = [
+            'pokemonId'                => null,
+            'speciesId'                => 'species-1',
+            'level'                    => 50,
+            'boost'                    => 0,
+            'isShiny'                  => false,
+            'gender'                   => PokemonGender::MALE,
+            'types'                    => [PokemonType::NORMAL],
+            'moveIds'                  => ['move-1'],
+            'maxHp'                    => 218,
+            'currentHp'                => 218,
+            'ailment'                  => null,
+            'ailmentTurnsLeft'         => 0,
+            'confusionTurnsLeft'       => 0,
+            'hasEnteredField'          => true,
+            'usedOncePerBattleMoveIds' => [],
+        ];
+
+        $battle = Battle::factory()->for($user)->create([
+            'type'   => BattleType::BATTLE_TOWER,
+            'status' => BattleStatus::ONGOING,
+            'state'  => new BattleState(
+                turn: 3,
+                playerSide: new BattleSide(combatants: [
+                    new Combatant(...[...$combatant, 'pokemonId' => $activePokemon->id]),
+                    new Combatant(...[...$combatant, 'pokemonId' => $benchedPokemon->id, 'hasEnteredField' => false]),
+                ], activeIndex: 0),
+                opponentSide: new BattleSide(combatants: [new Combatant(...[...$combatant, 'currentHp' => 0, 'knockedOutBy' => 0])], activeIndex: 0),
+                isAwaitingSendOut: false,
+                log: [],
+            ),
+        ]);
+
+        new EndBattleAction()->handle($battle, BattleStatus::WON);
+
+        expect($benchedPokemon->fresh()?->experience)->toBe(50_000)
             ->and($battle->fresh()?->state->experienceGains)->toEqual([
                 new ExperienceGain(combatantIndex: 0, earnedExperience: 375, levelBefore: 50, levelAfter: 50, isFromExperienceShare: false, isAtMaxLevel: false),
             ]);

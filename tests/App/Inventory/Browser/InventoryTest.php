@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Shared\Models\InventoryItem;
 use Shared\Models\Pokeball;
+use Shared\Models\SpecialItem;
 use Shared\Models\TmRotation;
 use Shared\Models\User;
 
@@ -51,4 +52,23 @@ it('says where to get items for an empty tab and keeps the tab in the url', func
         ->assertPathIs(route('shop.web.index', absolute: false))
         ->assertQueryStringHas('tab', 'tms')
         ->assertNoJavascriptErrors();
+});
+
+it('switches the XP Share on from its dialog', function () {
+    $user  = User::factory()->create(['is_xp_share_enabled' => false]);
+    $stack = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->xpShare()->create())->create(['quantity' => 1]);
+
+    actingAs($user);
+
+    visit(route('inventory.web.index', ['tab' => 'key-items']))
+        ->assertSeeIn("@inventory-item-{$stack->id}-tile__xp-share-indicator", 'Off')
+        ->click("@inventory-item-{$stack->id}-tile")
+        ->assertSeeIn('@xp-share-switch', 'Share XP with the whole party')
+        ->click('@xp-share-switch__toggle-button')
+        ->wait(1)
+        ->assertSee('XP Share on')
+        ->assertSeeIn("@inventory-item-{$stack->id}-tile__xp-share-indicator", 'On')
+        ->assertNoJavascriptErrors();
+
+    expect($user->fresh()?->is_xp_share_enabled)->toBeTrue();
 });

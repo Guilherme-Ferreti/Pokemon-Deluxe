@@ -20,10 +20,10 @@ it('redirects guests to login', function () {
 });
 
 it('loads the inventory page with expected structure', function () {
-    $user          = User::factory()->create();
-    $pokeball      = Pokeball::factory()->create(['name' => 'Ultra Ball', 'description' => 'Catches with 2x.', 'sprite' => 'https://example.com/ultra-ball.png', 'price' => 1200]);
-    $evolutionItem = EvolutionItem::factory()->create(['name' => 'Fire Stone', 'description' => 'Evolves Vulpix.', 'sprite' => 'https://example.com/fire-stone.png', 'price' => 3000]);
-    $tm            = Move::factory()->plainDamage()->create(['tm_code' => 'TM395', 'name' => 'Ice Beam', 'type' => PokemonType::ICE, 'power' => 90]);
+    $user          = User::factory()->create(['is_xp_share_enabled' => true]);
+    $pokeball      = Pokeball::factory()->create(['slug' => 'ultra-ball', 'name' => 'Ultra Ball', 'description' => 'Catches with 2x.', 'sprite' => 'https://example.com/ultra-ball.png', 'price' => 1200]);
+    $evolutionItem = EvolutionItem::factory()->create(['slug' => 'fire-stone', 'name' => 'Fire Stone', 'description' => 'Evolves Vulpix.', 'sprite' => 'https://example.com/fire-stone.png', 'price' => 3000]);
+    $tm            = Move::factory()->plainDamage()->create(['slug' => 'ice-beam', 'tm_code' => 'TM395', 'name' => 'Ice Beam', 'type' => PokemonType::ICE, 'power' => 90]);
     $boostStone    = SpecialItem::factory()->boostStone()->create(['description' => 'May raise a boost.', 'sprite' => null]);
     $xpShare       = SpecialItem::factory()->xpShare()->create(['description' => 'Shares XP.', 'sprite' => 'https://example.com/exp-share.png']);
 
@@ -41,6 +41,7 @@ it('loads the inventory page with expected structure', function () {
             ->component('Inventory/pages/Inventory/Index/index')
             ->where('pokeballs', [[
                 'id'          => $pokeballStack->id,
+                'slug'        => 'ultra-ball',
                 'name'        => 'Ultra Ball',
                 'sprite'      => 'https://example.com/ultra-ball.png',
                 'description' => 'Catches with 2x.',
@@ -48,6 +49,7 @@ it('loads the inventory page with expected structure', function () {
             ]])
             ->where('evolutionItems', [[
                 'id'          => $evolutionItemStack->id,
+                'slug'        => 'fire-stone',
                 'name'        => 'Fire Stone',
                 'sprite'      => 'https://example.com/fire-stone.png',
                 'description' => 'Evolves Vulpix.',
@@ -55,6 +57,7 @@ it('loads the inventory page with expected structure', function () {
             ]])
             ->where('tms', [[
                 'id'          => $tmStack->id,
+                'slug'        => 'ice-beam',
                 'name'        => 'TM 395 Ice Beam',
                 'sprite'      => 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tm-ice.png',
                 'description' => 'Teaches Ice Beam, an Ice-type move with 90 power.',
@@ -62,6 +65,7 @@ it('loads the inventory page with expected structure', function () {
             ]])
             ->where('boostStones', [[
                 'id'          => $boostStoneStack->id,
+                'slug'        => 'boost-stone',
                 'name'        => 'Boost Stone',
                 'sprite'      => null,
                 'description' => 'May raise a boost.',
@@ -69,11 +73,13 @@ it('loads the inventory page with expected structure', function () {
             ]])
             ->where('keyItems', [[
                 'id'          => $xpShareStack->id,
+                'slug'        => 'xp-share',
                 'name'        => 'XP Share',
                 'sprite'      => 'https://example.com/exp-share.png',
                 'description' => 'Shares XP.',
                 'quantity'    => 1,
             ]])
+            ->where('isXpShareEnabled', true)
         );
 });
 
@@ -87,6 +93,7 @@ it('has empty groups for a player without items', function () {
             ->where('tms', [])
             ->where('boostStones', [])
             ->where('keyItems', [])
+            ->where('isXpShareEnabled', false)
         );
 });
 

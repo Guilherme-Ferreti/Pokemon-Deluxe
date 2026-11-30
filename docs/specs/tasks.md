@@ -1994,7 +1994,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.10 XP Share
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the XP Share key item works.
 
@@ -2011,6 +2011,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** switch on and off; refused without the item; XP with and without it; nothing extra in a Battle Tower battle.
 
 **Done when:** tests pass.
+
+- As built: `SetXpShareAction` needs an owned `xp-share` stack for switching either way. `EarnedExperienceCalculator::sharedByCombatant()` gives each player combatant that never entered the field `floor(xp_share_ratio x` the formula summed over the knocked-out opponents, without the knockout bonus`)`, and nothing in Battle Tower battles. `EndBattleAction` pays it only when the player's `is_xp_share_enabled` is on, skips shares of 0 and Pokémon that no longer exist, adds the gains after the fighters' (`isFromExperienceShare: true`), and logs them as "Eevee gained 375 XP via XP Share!". The Inventory page gets `isXpShareEnabled` and a `slug` on every item; the XP Share tile shows an "On" (green) or "Off" badge instead of its quantity, and its dialog shows a "Key item" badge and `XpShareSwitch` (a shadcn-vue `Switch` in a `Field`) instead of "You own 1". Toasts: "XP Share on" / "XP Share off". `UserFactory` sets `is_xp_share_enabled` to false.
 
 ### 5.11 Missions page: daily missions
 

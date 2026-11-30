@@ -1,5 +1,6 @@
 export type OwnedItem = {
   id: string;
+  slug: string;
   name: string;
   sprite: string | null;
   description: string;
@@ -12,4 +13,5 @@ export type InventoryIndexPageProps = {
   tms: OwnedItem[];
   boostStones: OwnedItem[];
   keyItems: OwnedItem[];
+  isXpShareEnabled: boolean;
 };

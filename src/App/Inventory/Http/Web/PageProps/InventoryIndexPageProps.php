@@ -22,16 +22,17 @@ final class InventoryIndexPageProps implements ProvidesInertiaProperties
     public function toInertiaProperties(RenderContext $context): array
     {
         return [
-            'pokeballs'      => fn () => $this->getItemsProp(InventoryItemType::POKEBALL),
-            'evolutionItems' => fn () => $this->getItemsProp(InventoryItemType::EVOLUTION_ITEM),
-            'tms'            => fn () => $this->getItemsProp(InventoryItemType::TM),
-            'boostStones'    => fn () => $this->getSpecialItemsProp(SpecialItemCategory::BOOST_STONE),
-            'keyItems'       => fn () => $this->getSpecialItemsProp(SpecialItemCategory::KEY_ITEM),
+            'pokeballs'        => fn () => $this->getItemsProp(InventoryItemType::POKEBALL),
+            'evolutionItems'   => fn () => $this->getItemsProp(InventoryItemType::EVOLUTION_ITEM),
+            'tms'              => fn () => $this->getItemsProp(InventoryItemType::TM),
+            'boostStones'      => fn () => $this->getSpecialItemsProp(SpecialItemCategory::BOOST_STONE),
+            'keyItems'         => fn () => $this->getSpecialItemsProp(SpecialItemCategory::KEY_ITEM),
+            'isXpShareEnabled' => fn () => currentUser()->is_xp_share_enabled,
         ];
     }
 
     /**
-     * @return array<int, array{id: string, name: string, sprite: string|null, description: string, quantity: int}>
+     * @return array<int, array{id: string, slug: string, name: string, sprite: string|null, description: string, quantity: int}>
      */
     private function getItemsProp(InventoryItemType $itemType): array
     {
@@ -41,7 +42,7 @@ final class InventoryIndexPageProps implements ProvidesInertiaProperties
     }
 
     /**
-     * @return array<int, array{id: string, name: string, sprite: string|null, description: string, quantity: int}>
+     * @return array<int, array{id: string, slug: string, name: string, sprite: string|null, description: string, quantity: int}>
      */
     private function getSpecialItemsProp(SpecialItemCategory $category): array
     {
@@ -52,7 +53,7 @@ final class InventoryIndexPageProps implements ProvidesInertiaProperties
 
     /**
      * @param  Collection<int, InventoryItem>  $inventoryItems
-     * @return array<int, array{id: string, name: string, sprite: string|null, description: string, quantity: int}>
+     * @return array<int, array{id: string, slug: string, name: string, sprite: string|null, description: string, quantity: int}>
      */
     private function toItemsProp(Collection $inventoryItems): array
     {
@@ -60,6 +61,7 @@ final class InventoryIndexPageProps implements ProvidesInertiaProperties
             ->sortBy(fn (InventoryItem $inventoryItem) => $inventoryItem->item instanceof Move ? $inventoryItem->item->tm_code : $inventoryItem->item->name)
             ->map(fn (InventoryItem $inventoryItem) => [
                 'id'          => $inventoryItem->id,
+                'slug'        => $inventoryItem->item->slug,
                 'name'        => ItemHelper::name($inventoryItem->item),
                 'sprite'      => $inventoryItem->item instanceof Move ? $inventoryItem->item->tmSprite() : $inventoryItem->item->sprite,
                 'description' => $inventoryItem->item instanceof Move ? $inventoryItem->item->tmDescription() : $inventoryItem->item->description,

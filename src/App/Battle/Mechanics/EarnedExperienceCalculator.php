@@ -30,7 +30,31 @@ final class EarnedExperienceCalculator
         return $earnedByCombatant;
     }
 
-    private function earnedBy(int $combatantIndex, Combatant $combatant, BattleState $state, BattleType $battleType, BattleStatus $status): int
+    /**
+     * @return array<int, int>
+     */
+    public function sharedByCombatant(BattleState $state, BattleType $battleType, BattleStatus $status): array
+    {
+        if ($battleType === BattleType::BATTLE_TOWER) {
+            return [];
+        }
+
+        $sharedByCombatant = [];
+
+        foreach ($state->playerSide->combatants as $combatantIndex => $combatant) {
+            if ($combatant->hasEnteredField) {
+                continue;
+            }
+
+            $earned = $this->earnedBy($combatantIndex, $combatant, $state, $battleType, $status, countsKnockout: false);
+
+            $sharedByCombatant[$combatantIndex] = (int) floor($earned * $this->xpShareRatio());
+        }
+
+        return $sharedByCombatant;
+    }
+
+    private function earnedBy(int $combatantIndex, Combatant $combatant, BattleState $state, BattleType $battleType, BattleStatus $status, bool $countsKnockout = true): int
     {
         $earned = 0;
 
@@ -47,10 +71,15 @@ final class EarnedExperienceCalculator
                 opponentLevel: $opponent->level,
                 pokemonLevel: $combatant->level,
                 battleType: $battleType,
-                isKnockout: $knockedOutBy === $combatantIndex,
+                isKnockout: $countsKnockout && $knockedOutBy === $combatantIndex,
             );
         }
 
         return $earned;
+    }
+
+    private function xpShareRatio(): float
+    {
+        return (float) config('game.experience.xp_share_ratio');
     }
 }

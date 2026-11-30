@@ -26,6 +26,7 @@ type RouteParameters = {
     area: string | number;
   };
   'inventory.web.index': never;
+  'inventory.web.xp-share': never;
   'pokemon.web.party': never;
   'pokemon.web.party.reorder': never;
   'pokemon.web.box.index': never;
@@ -132,6 +133,7 @@ const routes = {
   'exploration.web.battle': 'explore/battle',
   'exploration.web.explore': 'explore/{area}',
   'inventory.web.index': 'inventory',
+  'inventory.web.xp-share': 'inventory/xp-share',
   'pokemon.web.party': 'your-pokemon/party',
   'pokemon.web.party.reorder': 'your-pokemon/party/order',
   'pokemon.web.box.index': 'your-pokemon/box',

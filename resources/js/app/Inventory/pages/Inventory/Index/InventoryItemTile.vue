@@ -5,6 +5,19 @@
     :data-test="`inventory-item-${item.id}-tile`"
   >
     <Badge
+      v-if="isXpShare"
+      variant="secondary"
+      class="absolute top-2 right-2"
+      :class="
+        page.props.isXpShareEnabled &&
+        'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300'
+      "
+      :data-test="`inventory-item-${item.id}-tile__xp-share-indicator`"
+    >
+      {{ page.props.isXpShareEnabled ? 'On' : 'Off' }}
+    </Badge>
+    <Badge
+      v-else
       variant="secondary"
       class="absolute top-2 right-2 tabular-nums"
     >
@@ -20,11 +33,20 @@
 </template>
 
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import ItemSprite from '@/shared/components/game/ItemSprite.vue';
 import { Badge } from '@/shared/components/ui/badge';
-import type { OwnedItem } from '../../../types/page-props/InventoryIndexPageProps';
+import type {
+  InventoryIndexPageProps,
+  OwnedItem,
+} from '../../../types/page-props/InventoryIndexPageProps';
 
-defineProps<{
+const props = defineProps<{
   item: OwnedItem;
 }>();
+
+const page = usePage<InventoryIndexPageProps>();
+
+const isXpShare = computed(() => props.item.slug === 'xp-share');
 </script>

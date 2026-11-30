@@ -34,6 +34,7 @@ final class UserFactory extends Factory
             'remember_token'              => Str::random(10),
             'purchased_incubator_indexes' => Arr::take(AppHelper::allIncubatorIndexes(), fake()->numberBetween(1, config('game.user.max_incubators'))),
             'money'                       => 0,
+            'is_xp_share_enabled'         => false,
         ];
     }
 
