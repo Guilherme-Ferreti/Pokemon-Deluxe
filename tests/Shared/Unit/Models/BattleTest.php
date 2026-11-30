@@ -130,5 +130,5 @@ it('prunes only battles that ended more than 7 days ago', function () {
 it('schedules model pruning daily', function () {
     Artisan::call('schedule:list');
 
-    expect(Artisan::output())->toMatch('/0 0 \* \* \*\s+php artisan model:prune/');
+    expect(Artisan::output())->toMatch('/0\s+0\s+\*\s+\*\s+\*\s+php artisan model:prune/');
 });

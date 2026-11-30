@@ -2537,7 +2537,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.7 Cancel and expire listings
 
-- [ ] Done
+- [x] Done
 
 **Goal:** listings end without a trade.
 
@@ -2549,6 +2549,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** cancel keeps the fee; expire refunds it; offers declined in both; the command expires only past-due listings.
 
 **Done when:** tests pass.
+
+- As built: both actions lock the listing row (the same lock `AcceptOfferAction` and `MakeOfferAction` take), refuse a listing that isn't open with `ListingNotOpenException`, take the listed Pokémon off hold (it stays in the Box with the seller) and decline every pending offer through `DeclineOfferAction`, so each offerer gets the usual "declined your offer" notification. `ExpireListingAction` also refuses a listing whose `expires_at` is still in the future (`LogicException`) and notifies the seller after the commit. "Seller only" for cancelling is the controller's job in 7.11. Past-due listings come from `App\Trading\Queries\ExpiredOpenListingsQuery` (open and `expires_at` at or before now). The command is `Shared\Console\Commands\ExpireListingsCommand`, scheduled `everyFiveMinutes()->withoutOverlapping()`; it goes through the listings with `lazyById`, keeps going when one is refused (a warning per listing, and a failure exit code at the end) and reports how many it expired. The model-pruning schedule test now allows padded cron columns, since `schedule:list` aligns them once there are two schedules.
 
 ### 7.8 Pokémon details dialog
 
