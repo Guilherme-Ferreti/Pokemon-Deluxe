@@ -183,6 +183,11 @@ return [
         'history_size'           => 50,  // Finished listings and offers shown under My trades → History.
     ],
 
+    'social' => [
+        'notable_level'   => 60, // Lowest catch level that makes a capture notable for the feed.
+        'latest_captures' => 20, // Captures listed in the latest captures feed.
+    ],
+
     'notifications' => [
         'list_size' => 20, // Most recent notifications the bell lists.
     ],

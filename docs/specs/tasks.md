@@ -2697,7 +2697,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 ### 8.2 Latest captures feed
 
-- [ ] Done
+- [x] Done
 
 **Goal:** record notable catches and hatches as they happen.
 
@@ -2710,6 +2710,8 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 **Tests:** shiny, legendary, mythical and level 60 are recorded; ordinary ones are not; the entry keeps the catch level after a level-up; the newest come first.
 
 **Done when:** tests pass.
+
+- As built: `source` reuses `Shared\Enums\CatchSource` (`wild`, `egg`), and the table has only `created_at` (indexed; the model sets `UPDATED_AT = null`). `CaptureFeedEntryFactory` added. `RecordCaptureOnPokemonCaught` loads the species, asks `NotableCaptureChecker` and stores the event's level, so later level-ups don't change the entry; releasing the Pokémon only nulls `pokemon_id`. `LatestCapturesQuery` follows `.ai/rules/queries.md`: `handle(): Builder` (newest first, with `user:id,name` and `species`), so callers add `->limit(config('game.social.latest_captures'))` (20; the Dashboard in 8.6 takes 10) instead of calling `get(int $limit = 20)`. Config: `game.social.notable_level` = 60 and `game.social.latest_captures` = 20.
 
 ### 8.3 Profile data
 
@@ -2780,7 +2782,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 **Mock-up:** `docs/mockups/dashboard.html` (all states)
 
 **Build:**
-- `DashboardPageProps` (replacing the empty Dashboard): "waiting for you" items (eggs ready to hatch or catch, rewards to claim with their count, new offers on the player's listings, an ongoing battle, an active Tower run), today's daily missions in short form with the reset time and streak, the latest captures (`LatestCapturesQuery`, 10), recent trades (5), and the shortcuts.
+- `DashboardPageProps` (replacing the empty Dashboard): "waiting for you" items (eggs ready to hatch or catch, rewards to claim with their count, new offers on the player's listings, an ongoing battle, an active Tower run), today's daily missions in short form with the reset time and streak, the latest captures (`LatestCapturesQuery()->handle()->limit(10)`), recent trades (5), and the shortcuts.
 - Load captures and trades as deferred props so the page shows fast; skeletons meanwhile.
 
 **UI suggestions** (ideas, not requirements):
