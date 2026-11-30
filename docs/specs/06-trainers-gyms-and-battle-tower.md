@@ -22,7 +22,7 @@ All three reuse the Spec 1 battle engine: trainers are the main source of money,
 ## Gyms, Elite Four and Champion
 
 - 8 gyms per region, as in the main games, plus each region's Elite Four and Champion.
-- All regions are at about the same level. Leaders use their main-game teams, at levels suited to this game.
+- All regions are at about the same level. Gym leaders, Elite Four members and Champions are an original cast made for this game (their own names and badges, one type per gym, 8 different types per region), with teams built from the game's species, leaning on the region's generation.
 - Gyms can be beaten in any order. All 8 badges of a region are needed to challenge its Elite Four and Champion.
 - Gym leaders bring 2 to 6 Pokémon, depending on the leader. Gyms are plain battles with one rule: the player picks **from the party** up to as many Pokémon as the leader has, never more (a leader with 3 Pokémon means up to 3 of yours). Bringing fewer is allowed after a confirmation, including when the party is smaller than the leader's team.
 - Elite Four and Champion: the player uses their party in party order (Spec 4, Party page), and the team is fully healed after each battle.

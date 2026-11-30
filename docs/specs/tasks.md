@@ -2129,13 +2129,15 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.2 Trainer content (data, no code)
 
-- [ ] Done
+- [x] Done
 
 **Goal:** fill `trainers.json`.
 
-**Build:** about 30 hand-made trainers (Lv 5–100, payouts ₽ 500–20,000; shinies only on the hardest), then for each of the 9 regions its 8 gym leaders (2 to 6 Pokémon each, depending on the leader), Elite Four and Champion with their main-game teams, at the levels and boosts in Spec 6's "Details" section. Moves: each Pokémon's base moves unless the main-game team suggests better ones that exist as moves here.
+**Build:** about 30 hand-made trainers (Lv 5–100, payouts ₽ 500–20,000; shinies only on the hardest), then for each of the 9 regions its 8 gym leaders (2 to 6 Pokémon each, depending on the leader), Elite Four and Champion (an original cast, decided 30 Nov 2026), at the levels and boosts in Spec 6's "Details" section. Moves: each Pokémon's base moves.
 
 **Done when:** `migrate:fresh --seed` loads every trainer; a seeder test checks each region has 8 gym leaders, 4 Elite Four members and 1 Champion.
+
+- As built: 147 trainers. **30 hand-made trainers** (Hiker Bob and Ace Trainer Liz from task 6.1 plus 28 more), about five per category, Lv 5–100, 1 to 6 Pokémon each. Payouts scale with the team's average level from ₽ 500 (Youngster Tim, Lv 5–7) to ₽ 20,000 (Ace Trainer Sol, Lv 95–100). Boost is +10 from Lv 60 and +20 from Lv 85, and only Liz, Veteran Maude and Sol have a shiny (their strongest Pokémon). **Per region:** an original cast of 8 gym leaders, 4 Elite Four members and 1 Champion (117 in all). The 18 types are rotated so each region gets 8 different gym types, every badge name is unique, and no badge or name is taken from the main games. Gym team sizes are 2, 2, 3, 3, 4, 4, 5, 6 for gyms 1 to 8, with levels spread across the gym's range; gyms 6 to 8 use fully evolved Pokémon only. Gym payouts are ₽ 1,000 × (gym number + 1), from ₽ 2,000 to ₽ 9,000. Each Elite Four member has one type and 5 Pokémon, with member *n* at Lv 61+*n* to 64+*n* (within 62–68) and +10 boost. The Champion has 6 Pokémon of mixed types at Lv 70–75 with +20 boost. Elite Four members and Champions pay 0. **Team picks** come from the region's generation first, then any generation. A species only appears from a level where it could have evolved, and not long after it would have evolved again. Its wild minimum level is a floor, and strong single-stage Pokémon (catch rate 50 or lower) wait until Lv 30, or Lv 50 at catch rate 10 or lower. Legendaries, mythicals, Ultra Beasts, babies, Megas, Gigantamax forms and alternate battle forms are left out, and a Pokédex number appears at most once per team and once per region's gyms. `TrainerSeederTest` checks each region's 8 gym leaders (positions 1–8, 8 types, a badge each, levels inside the gym's range), 4 Elite Four members, 1 Champion, and the boosts and payouts of the Elite Four and Champion.
 
 ### 6.3 Payout
 
