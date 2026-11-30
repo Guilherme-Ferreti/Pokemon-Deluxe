@@ -2,14 +2,14 @@
   <Card data-test="opponent-team-rail">
     <CardHeader>
       <CardTitle class="flex items-center gap-1.5">
-        Opponent's team
+        {{ teamTitle }}
         <Tooltip>
           <TooltipTrigger as-child>
             <button
               type="button"
               class="rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none"
-              aria-label="About the opponent's team"
               data-test="opponent-team-rail__info-button"
+              :aria-label="`About ${teamTitle}: ${hint}`"
             >
               <IconInfoCircle
                 class="size-4"
@@ -97,6 +97,12 @@ import TeamRailGroup from './TeamRailGroup.vue';
 import TeamRailMemberBody from './TeamRailMemberBody.vue';
 
 const page = usePage<BattleShowPageProps>();
+
+const teamTitle = computed(() =>
+  page.props.trainer
+    ? `${page.props.trainer.shortName}'s team`
+    : "Opponent's team",
+);
 
 const hint = computed(() =>
   [BattleType.GYM, BattleType.ELITE_FOUR].includes(page.props.battle.type)

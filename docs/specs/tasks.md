@@ -2389,7 +2389,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.14 Battle page: trainer battles
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the battle page shows trainer battles properly.
 
@@ -2409,6 +2409,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 **Tests:** feature test: trainer battle props (no balls, trainer name, team); browser tests: the win screen shows the money and XP; the forfeit wording per battle type; quitting the Elite Four from the end screen.
 
 **Done when:** trainer, gym, Elite Four and Tower battles all look right on the page.
+
+- As built: `BattleShowPageProps` gains `trainer` (`name`, `shortName`, `sprite`, `description`; null in wild battles) and `towerRun` (the battle's floor, whether the run is still active, the cleared floor's points and checkpoint, the run's floors and points so far, the next floor and checkpoint, `isNewBest`, and the XP paid per member once the run is over). `eliteFourRun` is now also given while an Elite Four battle is ongoing, with `steps` (name, beaten, current) for the header. `result` gains `money` (`amount` and `fullAmount`, for won trainer and gym battles) and `badge` (name, region badge count of its gym count, `isNew` when the first win came from this battle). The short name is the leader's name for gyms and the Elite Four, the name after "Tower Trainer" (`TowerOpponentRoller::TRAINER_CLASS`) in the Tower, and the full name ("Hiker Bob") otherwise. Gyms have no city name stored, so the gym description is "{Region} Gym {position} · {Type}" ("Kanto Gym 1 · Rock") instead of the mock-up's "Pewter City Gym · Rock". The money reward uses the new `TrainerPayoutCalculator::battlePayout(BattleState)`, which `PayOutOnBattleEnded` now uses too. `EarlierTowerRunsQuery` decides "New best floor!" here and on the Tower page. Components: `BattleHeader` shows `TrainerAvatar` (moved to `shared/components/game/`) and `EliteFourSteps`; `OpponentTeamRail` is titled "{shortName}'s team"; `BattleForfeitButton` words the confirmation per battle type; `BattleResultCard` has per-type headings, the new `BattleResultRewards` (badge, money, Champion prize, Battle Points; its test IDs are `battle-result-rewards__{badge|money|champion-prize|battle-points}-indicator`) and per-type actions: "Back to Trainers" / "Back to Gyms" with "Back to Dashboard"; "Next floor" and "Back to the Tower" after a cleared floor; "Back to the Tower" alone after a run ends. A trainer battle with no XP says "No XP this time: none of Hiker Bob's Pokémon were knocked out." A repeat gym win still shows the badge row, saying it was already earned.
 
 ---
 

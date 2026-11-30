@@ -9,6 +9,8 @@ use Shared\Helpers\RandomHelper;
 
 final class TowerOpponentRoller
 {
+    public const string TRAINER_CLASS = 'Tower Trainer';
+
     /**
      * @param  list<string>  $names
      */
@@ -16,6 +18,6 @@ final class TowerOpponentRoller
     {
         throw_if($names === [], InvalidArgumentException::class, 'A Tower trainer needs at least one name to pick from.');
 
-        return 'Tower Trainer ' . RandomHelper::pick($names);
+        return self::TRAINER_CLASS . ' ' . RandomHelper::pick($names);
     }
 }

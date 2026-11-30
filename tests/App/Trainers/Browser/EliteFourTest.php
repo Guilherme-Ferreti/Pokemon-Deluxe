@@ -101,7 +101,7 @@ it('shows the Champion prize on the end screen', function () {
     visit(route('battle.web.show'))
         ->assertSeeIn('@battle-result-card__title', "You're the Kanto Champion!")
         ->assertSeeIn('@battle-result-card__title-badge-indicator', 'Kanto Champion ✓')
-        ->assertSeeIn('@battle-result-card__champion-prize-indicator', '+ ₽ 30,000')
+        ->assertSeeIn('@battle-result-rewards__champion-prize-indicator', '+ ₽ 30,000')
         ->assertPresent('@battle-result-card__back-to-gyms-link')
         ->assertNoJavascriptErrors();
 });

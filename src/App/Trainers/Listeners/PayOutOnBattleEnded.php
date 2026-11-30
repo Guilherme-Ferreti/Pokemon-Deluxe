@@ -19,8 +19,6 @@ use Shared\Models\Battle;
 use Shared\Models\Trainer;
 use Shared\Models\User;
 use Shared\ValueObjects\BattleLogEntry;
-use Shared\ValueObjects\BattleSide;
-use Shared\ValueObjects\Combatant;
 
 final class PayOutOnBattleEnded
 {
@@ -35,11 +33,7 @@ final class PayOutOnBattleEnded
         $newBadgeLeader = DB::transaction(function () use ($event, $user): ?Trainer {
             $battle = Battle::query()->whereKey($event->battleId)->lockForUpdate()->firstOrFail();
 
-            $payout = new TrainerPayoutCalculator()->payout(
-                fullPayout: $battle->state->trainerPayout,
-                trainerAverageLevel: $this->averageLevel($battle->state->opponentSide->combatants),
-                fieldAverageLevel: $this->averageLevel($this->fieldCombatants($battle->state->playerSide)),
-            );
+            $payout = new TrainerPayoutCalculator()->battlePayout($battle->state);
 
             if ($payout > 0) {
                 new AddMoneyAction()->handle($user, $payout);
@@ -62,26 +56,6 @@ final class PayOutOnBattleEnded
         if ($newBadgeLeader !== null) {
             $this->dispatchBadgeEarned($user, $newBadgeLeader);
         }
-    }
-
-    /**
-     * @return list<Combatant>
-     */
-    private function fieldCombatants(BattleSide $playerSide): array
-    {
-        return array_values(array_filter($playerSide->combatants, fn (Combatant $combatant) => $combatant->hasEnteredField));
-    }
-
-    /**
-     * @param  list<Combatant>  $combatants
-     */
-    private function averageLevel(array $combatants): float
-    {
-        if ($combatants === []) {
-            return 0.0;
-        }
-
-        return array_sum(array_map(fn (Combatant $combatant) => $combatant->level, $combatants)) / count($combatants);
     }
 
     private function dispatchBadgeEarned(User $user, Trainer $leader): void

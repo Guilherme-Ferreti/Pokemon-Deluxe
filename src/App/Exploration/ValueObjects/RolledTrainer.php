@@ -26,6 +26,7 @@ final readonly class RolledTrainer implements ValueObject
         if (! $other instanceof self || $this->trainerClass !== $other->trainerClass || $this->name !== $other->name || count($this->team) !== count($other->team)) {
             return false;
         }
-        return array_all($this->team, fn($pokemon, $index) => $pokemon->equals($other->team[$index]));
+
+        return array_all($this->team, fn ($pokemon, $index) => $pokemon->equals($other->team[$index]));
     }
 }

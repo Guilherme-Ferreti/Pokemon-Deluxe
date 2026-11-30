@@ -172,6 +172,9 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Tower hold | `PokemonInTowerRunException`, `pokemon.isInTowerRun` | A Pokémon in an active run can't be released, evolved or traded. |
 | Tower trainer | `TowerOpponentRoller::rollTrainerName()` | "Tower Trainer {name}". |
 | Battle Tower page | `battle-tower.web.index`, `BattleTowerController`, `BattleTowerIndexPageProps` (`activeRun`, `endedRun`, `boxPokemon`), `TowerLobbyCard`, `TowerTeamPickerDialog`, `TowerRunCard`, `TowerRunSummaryCard`, `TowerQuitButton`, `useTowerTeamReorder` | Lobby, run screen and run-over summary. |
+| Trainer battle display | `BattleShowPageProps` `trainer` (`shortName`, `description`), `towerRun`, `eliteFourRun.steps`, `result.money`, `result.badge`, `EliteFourSteps`, `BattleResultRewards`, `TrainerAvatar` | How the battle page shows trainer, gym, Elite Four and Tower battles. |
+| Battle payout | `TrainerPayoutCalculator::battlePayout()` | The money a won trainer or gym battle pays, from its state. |
+| Earlier Tower runs | `EarlierTowerRunsQuery` | Runs a player started before a given run; decides "New best floor!". |
 | Run-over summary | `endedRun`, `TowerTeamMember::$paidFromLevel` / `$paidToLevel`, `game.battle_tower.run_summary_minutes` | XP and level-ups paid when the run ended. |
 | Checkpoint | `TowerFloorCalculator::isCheckpoint()`, `nextCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |
 | Tower floor rules | `TowerFloorCalculator` (`opponentLevel()`, `opponentBoost()`, `teamSize()`, `battlePoints()`, `allowsLegendaries()`), `game.battle_tower.*` | Opponent strength, team size and Battle Points for a floor. |

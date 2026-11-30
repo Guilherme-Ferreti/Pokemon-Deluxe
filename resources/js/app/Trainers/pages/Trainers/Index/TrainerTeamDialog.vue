@@ -73,6 +73,7 @@
 import { IconEye } from '@tabler/icons-vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
 import SpeciesPortrait from '@/shared/components/game/SpeciesPortrait.vue';
+import TrainerAvatar from '@/shared/components/game/TrainerAvatar.vue';
 import { Button } from '@/shared/components/ui/button';
 import {
   Dialog,
@@ -85,7 +86,6 @@ import {
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
 import { cn } from '@/shared/lib/utils';
-import TrainerAvatar from '../../../components/TrainerAvatar.vue';
 import type { TrainerListItem } from '../../../types/page-props/TrainersIndexPageProps';
 import TrainerChallengeButton from './TrainerChallengeButton.vue';
 

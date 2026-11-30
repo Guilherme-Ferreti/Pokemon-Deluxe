@@ -120,6 +120,14 @@ export type BattleShowPageProps = {
       pokeballName: string;
       isInParty: boolean;
     } | null;
+    money: { amount: number; fullAmount: number } | null;
+    badge: {
+      name: string;
+      regionLabel: string;
+      regionBadgeCount: number;
+      regionGymCount: number;
+      isNew: boolean;
+    } | null;
   } | null;
   eliteFourRun: {
     regionLabel: string;
@@ -130,5 +138,32 @@ export type BattleShowPageProps = {
     nextOpponentName: string | null;
     firstMemberName: string | null;
     championPrize: number;
+    steps: { name: string | null; isBeaten: boolean; isCurrent: boolean }[];
+  } | null;
+  trainer: {
+    name: string;
+    shortName: string;
+    sprite: string | null;
+    description: string;
+  } | null;
+  towerRun: {
+    floor: number;
+    isRunActive: boolean;
+    isCheckpointCleared: boolean;
+    floorBattlePoints: number;
+    floorsClimbed: number;
+    battlePointsEarned: number;
+    nextFloor: number;
+    nextCheckpoint: number;
+    topFloor: number;
+    isNewBest: boolean;
+    paidExperience: {
+      name: string;
+      portrait: string | null;
+      gender: Pokemon['gender'];
+      earnedExperience: number;
+      levelBefore: number | null;
+      levelAfter: number | null;
+    }[];
   } | null;
 };

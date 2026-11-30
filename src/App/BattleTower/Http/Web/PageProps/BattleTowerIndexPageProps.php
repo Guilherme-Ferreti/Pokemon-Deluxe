@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\BattleTower\Http\Web\PageProps;
 
 use App\BattleTower\Mechanics\TowerFloorCalculator;
+use App\BattleTower\Queries\EarlierTowerRunsQuery;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Request;
@@ -108,7 +109,7 @@ final readonly class BattleTowerIndexPageProps implements ProvidesInertiaPropert
             'floor'              => $run->floor,
             'floorsClimbed'      => $floorsClimbed,
             'battlePointsEarned' => $run->battle_points_earned,
-            'isNewBest'          => $floorsClimbed > 0 && $floorsClimbed > $this->bestFloorBefore($run),
+            'isNewBest'          => $floorsClimbed > 0 && $floorsClimbed >= (int) new EarlierTowerRunsQuery()->handle($run)->max('floor'),
             'team'               => array_map(fn (TowerTeamMember $member) => [
                 ...$this->toMemberIdentityProp($member, $species),
                 'experienceEarned' => $member->savedExperience,
@@ -146,16 +147,6 @@ final readonly class BattleTowerIndexPageProps implements ProvidesInertiaPropert
     private function activeRun(): ?TowerRun
     {
         return once(fn () => currentUser()->towerRuns()->active()->with('battle')->first());
-    }
-
-    private function bestFloorBefore(TowerRun $run): int
-    {
-        $highestFloor = currentUser()->towerRuns()
-            ->whereKeyNot($run->id)
-            ->where('created_at', '<', $run->created_at)
-            ->max('floor');
-
-        return max(0, (int) $highestFloor - 1);
     }
 
     /**

@@ -891,6 +891,13 @@ it('shows the Elite Four run after one of its battles ends', function (int $stag
         'nextOpponentName' => 'Agatha',
         'firstMemberName'  => 'Lorelei',
         'championPrize'    => 0,
+        'steps'            => [
+            ['name' => 'Lorelei', 'isBeaten' => true, 'isCurrent' => false],
+            ['name' => 'Bruno', 'isBeaten' => true, 'isCurrent' => false],
+            ['name' => 'Agatha', 'isBeaten' => false, 'isCurrent' => true],
+            ['name' => null, 'isBeaten' => false, 'isCurrent' => false],
+            ['name' => 'Blue', 'isBeaten' => false, 'isCurrent' => false],
+        ],
     ]],
     'the Champion beaten' => [5, EliteFourRunStatus::WON, 30_000, [
         'regionLabel'      => 'Kanto',
@@ -901,5 +908,12 @@ it('shows the Elite Four run after one of its battles ends', function (int $stag
         'nextOpponentName' => null,
         'firstMemberName'  => 'Lorelei',
         'championPrize'    => 30_000,
+        'steps'            => [
+            ['name' => 'Lorelei', 'isBeaten' => true, 'isCurrent' => false],
+            ['name' => 'Bruno', 'isBeaten' => true, 'isCurrent' => false],
+            ['name' => 'Agatha', 'isBeaten' => true, 'isCurrent' => false],
+            ['name' => null, 'isBeaten' => true, 'isCurrent' => false],
+            ['name' => 'Blue', 'isBeaten' => true, 'isCurrent' => false],
+        ],
     ]],
 ]);

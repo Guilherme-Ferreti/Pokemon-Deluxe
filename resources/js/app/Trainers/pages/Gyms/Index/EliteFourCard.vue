@@ -132,6 +132,7 @@ import { router, usePage } from '@inertiajs/vue3';
 import { IconLock } from '@tabler/icons-vue';
 import { computed } from 'vue';
 import EliteFourQuitButton from '@/shared/components/game/EliteFourQuitButton.vue';
+import TrainerAvatar from '@/shared/components/game/TrainerAvatar.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
@@ -140,7 +141,6 @@ import { cn } from '@/shared/lib/utils';
 import { TrainerRole } from '@/shared/types/enums';
 import type { Region } from '@/shared/types/enums';
 import { route } from '@/shared/types/helpers/route';
-import TrainerAvatar from '../../../components/TrainerAvatar.vue';
 import type { GymsIndexPageProps } from '../../../types/page-props/GymsIndexPageProps';
 
 const page = usePage<GymsIndexPageProps>();
