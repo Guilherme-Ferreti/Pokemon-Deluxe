@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Testing\AssertableInertia as Assert;
 use Shared\Enums\Generation;
@@ -129,4 +130,43 @@ it('throttles repeated registration attempts', function () {
         ->assertRedirectBackWithoutErrors()
         ->assertInertiaFlash('toast.type', 'warning')
         ->assertInertiaFlash('toast.title', 'Too many attempts');
+});
+
+it('rejects a name another player has in any upper or lower case', function (string $name) {
+    User::factory()->create(['name' => 'Ash Ketchum']);
+
+    post(route('auth.web.registration.store'), StoreRegistrationRequestFactory::new()->create(['name' => $name]))
+        ->assertRedirectBackWithErrors(['name' => 'That name is taken.']);
+
+    assertDatabaseCount(User::class, 1);
+})->with(['Ash Ketchum', 'ash ketchum', 'ASH KETCHUM']);
+
+it('rejects a name with the wrong length or characters', function (string $name) {
+    post(route('auth.web.registration.store'), StoreRegistrationRequestFactory::new()->create(['name' => $name]))
+        ->assertRedirectBackWithErrors('name');
+
+    assertDatabaseCount(User::class, 0);
+})->with([
+    'too short'   => ['Al'],
+    'too long'    => [str_repeat('a', 21)],
+    'punctuation' => ['Ash!'],
+    'apostrophe'  => ["O'Brien"],
+    'non-latin'   => ['Sátoshi'],
+]);
+
+it('accepts letters, numbers, spaces, dashes and underscores', function () {
+    Species::factory()->create(['slug' => 'bulbasaur']);
+    Pokeball::factory()->create(['slug' => 'poke-ball']);
+    Pokeball::factory()->create(['slug' => 'great-ball']);
+
+    post(route('auth.web.registration.store'), StoreRegistrationRequestFactory::new()->withStarter('bulbasaur')->create(['name' => 'Red_2 the-Champ']))
+        ->assertRedirectToRoute('dashboard.web.home');
+
+    assertDatabaseHas(User::class, ['name' => 'Red_2 the-Champ']);
+});
+
+it('refuses a second name differing only in case at the database level', function () {
+    User::factory()->create(['name' => 'Misty']);
+
+    expect(fn () => User::factory()->create(['name' => 'MISTY']))->toThrow(UniqueConstraintViolationException::class);
 });

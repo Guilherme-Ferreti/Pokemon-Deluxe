@@ -2680,7 +2680,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 ### 8.1 Unique player names
 
-- [ ] Done
+- [x] Done
 
 **Goal:** every name is unique and usable on a profile.
 
@@ -2692,6 +2692,8 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 **Tests:** registration refuses a taken name in any case; refuses bad characters and lengths.
 
 **Done when:** tests pass.
+
+- As built: SQLite can index an expression, so `009_create_users_table.php` adds `users_name_lower_unique` on `lower(name)` with `DB::statement` (no extra column). `StoreRegistrationRequest`: `name` is `min:3`, `max:20`, `regex:/^[A-Za-z0-9 _-]+$/` ("Use only letters, numbers, spaces, - and _.") and a private `ensureNameIsFree` check (`lower(name)`, "That name is taken."). Letters are ASCII only (A–Z), because SQLite's `lower()` only folds ASCII letters: with accented letters, "É" and "é" could both be registered. `UserFactory` names look like `Brock482` (`regexify('[A-Z][a-z]{3,9}[0-9]{3}')`, unique). Rebuild local databases with `php artisan migrate:fresh --seed`.
 
 ### 8.2 Latest captures feed
 
