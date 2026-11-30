@@ -43,6 +43,8 @@ use Shared\ValueObjects\IncubatorIndex;
  * @property-read EloquentCollection<int, Battle> $battles
  * @property-read EloquentCollection<int, EliteFourRun> $eliteFourRuns
  * @property-read EloquentCollection<int, TowerRun> $towerRuns
+ * @property-read EloquentCollection<int, TradeListing> $tradeListings
+ * @property-read EloquentCollection<int, TradeOffer> $tradeOffers
  * @property-read Encounter|null $encounter
  * @property-read EloquentCollection<int, UserMission> $missions
  */
@@ -119,6 +121,22 @@ final class User extends Authenticatable
     public function towerRuns(): HasMany
     {
         return $this->hasMany(TowerRun::class);
+    }
+
+    /**
+     * @return HasMany<TradeListing, $this>
+     */
+    public function tradeListings(): HasMany
+    {
+        return $this->hasMany(TradeListing::class);
+    }
+
+    /**
+     * @return HasMany<TradeOffer, $this>
+     */
+    public function tradeOffers(): HasMany
+    {
+        return $this->hasMany(TradeOffer::class);
     }
 
     /**

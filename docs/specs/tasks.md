@@ -2420,7 +2420,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.1 Trade data
 
-- [ ] Done
+- [x] Done
 
 **Goal:** store listings and offers.
 
@@ -2436,6 +2436,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** relations and the tradeable scope.
 
 **Done when:** tables and models exist; tests pass.
+
+- As built: `trade_offer_items` also has a `uuid id` (every model has one) and no timestamps (`#[WithoutTimestamps]`); its `item_type` / `item_id` work like `inventory_items` (`InventoryItemType`, morph `item()`), and it is unique per offer and item. `trade_offer_pokemon` is a plain pivot, unique per offer and Pokémon. Relations: `TradeListing` → `user` (seller), `pokemon`, `offers`; `TradeOffer` → `listing`, `user` (offerer), `pokemon` (belongs-to-many through `trade_offer_pokemon`), `items`; `TradeOfferItem` → `offer`, `item`; `User` → `tradeListings`, `tradeOffers`. Scopes: `TradeListing::open()`, `TradeOffer::pending()`, `Pokemon::tradeable()` (not locked, not on hold; the owner is filtered by the caller). Factories: `TradeListingFactory` (`withStatus()`, `expiringAt()`; the listed Pokémon is created on hold for the seller), `TradeOfferFactory` (`withStatus()`), `TradeOfferItemFactory` (`forItem()`), and `PokemonFactory::onTradeHold()` (also out of the party). TS copies of `ListingStatus` and `OfferStatus`. Indexes on `[user_id, status]` for listings and offers and `[trade_listing_id, status]` for offers help the "My trades" and listing pages.
 
 ### 7.2 Trade holds everywhere
 

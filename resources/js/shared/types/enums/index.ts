@@ -15,3 +15,5 @@ export * from '@/shared/types/enums/EncounterKind';
 export * from '@/shared/types/enums/Region';
 export * from '@/shared/types/enums/TrainerRole';
 export * from '@/shared/types/enums/EliteFourRunStatus';
+export * from '@/shared/types/enums/ListingStatus';
+export * from '@/shared/types/enums/OfferStatus';

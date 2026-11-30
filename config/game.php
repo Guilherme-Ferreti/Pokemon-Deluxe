@@ -170,4 +170,12 @@ return [
         'run_summary_minutes'          => 60,   // Minutes after a run ends that the Battle Tower page still shows its summary.
         'box_picker_size'              => 30,   // Most Box Pokémon the team picker lists at once; search to find others.
     ],
+
+    'trading' => [
+        'listing_fee'            => 500, // Pokédollars to list a Pokémon; refunded if the listing expires without a trade.
+        'listing_days'           => 7,   // Days a listing stays open before it expires.
+        'max_offer_pokemon'      => 6,   // Most Pokémon one offer can hold.
+        'max_offer_items'        => 10,  // Most different items one offer can hold.
+        'looking_for_max_length' => 200, // Most characters in a listing's "Looking for" text.
+    ],
 ];

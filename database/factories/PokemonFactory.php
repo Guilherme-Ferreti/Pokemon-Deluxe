@@ -32,6 +32,8 @@ final class PokemonFactory extends Factory
             'boost'            => fake()->numberBetween(0, (int) config('game.pokemon.max_boost')),
             'in_party'         => fake()->boolean(),
             'is_shiny'         => fake()->boolean(10),
+            'is_locked'        => false,
+            'is_on_trade_hold' => false,
             'gender'           => fn (array $attributes) => $this->findSpecies((string) $attributes['species_id'])->getRandomGender(),
             'pokeball_id'      => Pokeball::factory(),
             'caught_at'        => fake()->dateTimeBetween('-1 year', 'now'),
@@ -84,6 +86,11 @@ final class PokemonFactory extends Factory
     public function locked(): static
     {
         return $this->state(['is_locked' => true]);
+    }
+
+    public function onTradeHold(): static
+    {
+        return $this->state(['is_on_trade_hold' => true, 'in_party' => false, 'party_position' => null]);
     }
 
     public function genderless(): static

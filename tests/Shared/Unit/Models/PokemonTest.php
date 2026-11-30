@@ -104,3 +104,13 @@ describe('stats', function () {
         expect($pokemon->getStats())->toEqual(new PokemonStats(hp: 1000, attack: 110 / 77 * 2 * 1.25, defense: 0.75 / 2));
     });
 });
+
+describe('tradeable', function () {
+    it('keeps only pokemon that are neither locked nor on trade hold', function () {
+        $tradeable = Pokemon::factory()->create();
+        Pokemon::factory()->locked()->create();
+        Pokemon::factory()->onTradeHold()->create();
+
+        expect(Pokemon::query()->tradeable()->pluck('id')->all())->toBe([$tradeable->id]);
+    });
+});

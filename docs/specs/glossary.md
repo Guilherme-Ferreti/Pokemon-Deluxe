@@ -180,12 +180,12 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Tower floor rules | `TowerFloorCalculator` (`opponentLevel()`, `opponentBoost()`, `teamSize()`, `battlePoints()`, `allowsLegendaries()`), `game.battle_tower.*` | Opponent strength, team size and Battle Points for a floor. |
 | Battle Points | `battle_points` | Earned in the Tower. |
 | Best floor | `best_tower_floor` | Highest floor won. |
-| Listing | `TradeListing`, `ListingStatus` | A Pokémon put on the trade market. |
+| Listing | `TradeListing` (`open()`), `ListingStatus`, `User::tradeListings()` | A Pokémon put on the trade market. |
 | Seller / offerer | `user_id` on the listing / on the offer | |
-| Offer | `TradeOffer`, `OfferStatus` | Pokémon and items offered for a listing. |
+| Offer | `TradeOffer` (`pending()`, `pokemon()`, `items()`), `TradeOfferItem`, `OfferStatus`, `User::tradeOffers()` | Pokémon and items offered for a listing. |
 | Looking for | `looking_for` | The seller's free-text wish, up to 200 characters. |
 | Listing fee | `fee`, `game.trading.listing_fee` | ₽ 500, refunded on expiry. |
-| On trade hold | `is_on_trade_hold` | The Pokémon is in a listing or offer and can't be used. |
+| On trade hold | `is_on_trade_hold`, `Pokemon::tradeable()`, `PokemonFactory::onTradeHold()` | The Pokémon is in a listing or offer and can't be used. |
 | Accept / decline / withdraw / cancel / expire | `AcceptOfferAction`, `DeclineOfferAction`, `WithdrawOfferAction`, `CancelListingAction`, `ExpireListingAction` | |
 | Notification | Laravel database notifications | Shown under the bell. |
 | Player / profile | `User`, `PlayerProfileQuery`, `/players/{user}` | Another person playing. Not an NPC trainer. |

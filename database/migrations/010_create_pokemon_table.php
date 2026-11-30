@@ -30,6 +30,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('party_position')->nullable();
             $table->boolean('is_shiny')->default(false);
             $table->boolean('is_locked')->default(false);
+            $table->boolean('is_on_trade_hold')->default(false);
 
             $table->enum('gender', Arr::pluck(PokemonGender::cases(), 'value'));
 

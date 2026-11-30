@@ -33,6 +33,7 @@ use Shared\ValueObjects\PokemonStats;
  * @property int|null $party_position
  * @property bool $is_shiny
  * @property bool $is_locked
+ * @property bool $is_on_trade_hold
  * @property PokemonGender $gender
  * @property string $pokeball_id
  * @property Carbon $caught_at
@@ -55,15 +56,16 @@ final class Pokemon extends Model
     protected function casts(): array
     {
         return [
-            'level'          => 'integer',
-            'experience'     => 'integer',
-            'boost'          => 'integer',
-            'in_party'       => 'boolean',
-            'party_position' => 'integer',
-            'is_shiny'       => 'boolean',
-            'is_locked'      => 'boolean',
-            'gender'         => PokemonGender::class,
-            'caught_at'      => 'datetime',
+            'level'            => 'integer',
+            'experience'       => 'integer',
+            'boost'            => 'integer',
+            'in_party'         => 'boolean',
+            'party_position'   => 'integer',
+            'is_shiny'         => 'boolean',
+            'is_locked'        => 'boolean',
+            'is_on_trade_hold' => 'boolean',
+            'gender'           => PokemonGender::class,
+            'caught_at'        => 'datetime',
         ];
     }
 
@@ -115,6 +117,15 @@ final class Pokemon extends Model
         return $this->knownMoves()
             ->wherePivotNotNull('slot')
             ->orderByPivot('slot');
+    }
+
+    /**
+     * @param  Builder<$this>  $query
+     */
+    #[Scope]
+    protected function tradeable(Builder $query): void
+    {
+        $query->where('is_locked', false)->where('is_on_trade_hold', false);
     }
 
     /**
