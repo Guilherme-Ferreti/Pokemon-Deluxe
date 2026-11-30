@@ -6,6 +6,7 @@
     <PokemonEvolveDialog />
     <PokemonBoostDialog />
     <PokemonStatsDialog />
+    <PokemonTradeButton />
     <PokemonRemoveFromPartyButton v-if="page.props.pokemon.inParty" />
     <PokemonAddToPartyButton v-else />
     <PokemonLockDialog />
@@ -23,6 +24,7 @@ import PokemonLockDialog from './PokemonLockDialog.vue';
 import PokemonReleaseDialog from './PokemonReleaseDialog.vue';
 import PokemonRemoveFromPartyButton from './PokemonRemoveFromPartyButton.vue';
 import PokemonStatsDialog from './PokemonStatsDialog.vue';
+import PokemonTradeButton from './PokemonTradeButton.vue';
 
 const page = usePage<BoxShowPageProps>();
 </script>

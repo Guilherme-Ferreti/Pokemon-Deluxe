@@ -3,7 +3,7 @@ import type {
   PokemonGender,
   PokemonType,
 } from '@/shared/types/enums';
-import type { Species } from '@/shared/types/response';
+import type { ListingRules, Species } from '@/shared/types/response';
 import type { PartyMember } from '../PartyMember';
 
 export type PokemonMove = {
@@ -88,4 +88,9 @@ export type BoxShowPageProps = {
   };
   party: PartyMember[];
   maxPartySize: number;
+  listing: {
+    openListingId: string | null;
+    unlistableReason: string | null;
+    rules: ListingRules;
+  };
 };

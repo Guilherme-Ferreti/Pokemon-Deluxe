@@ -7,3 +7,4 @@ export * from '@/shared/types/response/AppNotification';
 export * from '@/shared/types/response/PokemonDetails';
 export * from '@/shared/types/response/TradeListingCard';
 export * from '@/shared/types/response/RecentTrade';
+export * from '@/shared/types/response/PokemonToList';

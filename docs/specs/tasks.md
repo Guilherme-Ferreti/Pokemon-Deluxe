@@ -2810,7 +2810,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 ### 8.7 Pokémon page: Trade action
 
-- [ ] Done
+- [x] Done
 
 **Goal:** list a Pokémon from its own page (task 7.10).
 
@@ -2821,3 +2821,5 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 **Tests:** browser test: list a Pokémon from its page.
 
 **Done when:** a Pokémon can be listed from its page.
+
+- As built: `BoxShowPageProps` gained `listing` from the new `App\Trading\Support\ListingAvailabilityDescriber::describe(User, Pokemon)`: {`openListingId`, `unlistableReason`, `rules`}. The reason is `UntradeableReason::reason()` (locked, on trade hold, in a battle, in a Battle Tower run) or "It is your last party Pokémon". `describeRules()` also feeds the market's `listingRules`. `PokemonTradeButton` sits after Stats: "View listing" (link to the listing page) when the Pokémon is in an open listing, a disabled "Trade" with the reason in a tooltip, or "Trade" opening `TradeListingDetailsDialog` without the back step. The dialog moved to `shared/components/game` (it now takes `testIdBlock`), and `PokemonToList` and `ListingRules` moved to `shared/types/response`. A Pokémon on trade hold because of an offer shows the disabled reason. After listing, the player lands on the trade market (the create endpoint's existing redirect).

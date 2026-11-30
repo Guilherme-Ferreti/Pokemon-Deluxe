@@ -9,6 +9,7 @@ use App\Pokemon\Mechanics\BoostStoneCalculator;
 use App\Pokemon\Mechanics\EvolutionRequirementChecker;
 use App\Pokemon\Mechanics\ExperienceCalculator;
 use App\Pokemon\Mechanics\StatsCalculator;
+use App\Trading\Support\ListingAvailabilityDescriber;
 use Illuminate\Database\Eloquent\Collection;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
@@ -37,6 +38,7 @@ final readonly class BoxShowPageProps implements ProvidesInertiaProperties
             'boostStones'      => $this->getBoostStonesProp(...),
             'party'            => $this->getPartyProp(...),
             'maxPartySize'     => (int) config('game.user.max_party_size'),
+            'listing'          => fn () => new ListingAvailabilityDescriber()->describe(currentUser(), $this->pokemon),
         ];
     }
 

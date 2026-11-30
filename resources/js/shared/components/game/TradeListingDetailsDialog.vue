@@ -2,7 +2,7 @@
   <Dialog v-model:open="isOpen">
     <DialogContent
       class="sm:max-w-lg"
-      data-test="trade-listing-details-dialog"
+      :data-test="testIdBlock"
     >
       <DialogHeader>
         <DialogTitle>New listing · details</DialogTitle>
@@ -24,7 +24,7 @@
           <div class="flex flex-col gap-1">
             <PokemonDisplayName
               class="font-semibold"
-              data-test="trade-listing-details-dialog__name"
+              :data-test="`${testIdBlock}__name`"
               :name="pokemon.name"
               :gender="pokemon.gender"
             />
@@ -55,7 +55,7 @@
             v-model="form.lookingFor"
             name="lookingFor"
             placeholder="Shiny Dragon types or boost stones"
-            data-test="trade-listing-details-dialog__looking-for-input"
+            :data-test="`${testIdBlock}__looking-for-input`"
             :maxlength="rules.lookingForMaxLength"
             :aria-invalid="!!form.errors.lookingFor"
           />
@@ -81,7 +81,7 @@
         <p
           v-if="!canAffordFee"
           class="text-sm text-destructive"
-          data-test="trade-listing-details-dialog__not-enough-money-message"
+          :data-test="`${testIdBlock}__not-enough-money-message`"
         >
           You need {{ formatMoney(rules.fee) }} to list a Pokémon.
         </p>
@@ -91,7 +91,7 @@
           v-if="hasBackStep"
           type="button"
           variant="outline"
-          data-test="trade-listing-details-dialog__back-button"
+          :data-test="`${testIdBlock}__back-button`"
           @click="$emit('back')"
         >
           Back
@@ -110,7 +110,7 @@
         <Button
           type="submit"
           form="trade-listing-details-form"
-          data-test="trade-listing-details-dialog__list-button"
+          :data-test="`${testIdBlock}__list-button`"
           :disabled="!canAffordFee || isRequestRunning"
         >
           List for {{ formatMoney(rules.fee) }}
@@ -142,12 +142,13 @@ import { Textarea } from '@/shared/components/ui/textarea';
 import { useIsRequestRunning } from '@/shared/composables/useIsRequestRunning';
 import { formatMoney } from '@/shared/lib/utils';
 import { route } from '@/shared/types/helpers/route';
-import type { ListingRules, PokemonToList } from '../types/PokemonToList';
+import type { ListingRules, PokemonToList } from '@/shared/types/response';
 
 const props = withDefaults(
   defineProps<{
     pokemon: PokemonToList;
     rules: ListingRules;
+    testIdBlock: string;
     hasBackStep?: boolean;
   }>(),
   { hasBackStep: false },

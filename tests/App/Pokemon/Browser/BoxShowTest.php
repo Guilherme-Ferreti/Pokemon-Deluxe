@@ -13,6 +13,7 @@ use Shared\Models\Pokemon;
 use Shared\Models\SpecialItem;
 use Shared\Models\Species;
 use Shared\Models\SpeciesEvolution;
+use Shared\Models\TradeListing;
 use Shared\Models\User;
 
 use function Pest\Laravel\actingAs;
@@ -435,4 +436,33 @@ it('uses boost stones and shows the result', function () {
         ->assertNoJavascriptErrors();
 
     expect($pokemon->fresh()->boost)->toBe(13);
+});
+
+it('lists a pokemon from its page', function () {
+    $user = User::factory()->create(['money' => 1_000]);
+    Pokemon::factory()->for($user)->inParty()->create(['party_position' => 1]);
+    $gible = Pokemon::factory()->for($user)->for(Species::factory()->create(['name' => 'Gible']))->regular()->inBox()->create(['is_locked' => false, 'is_on_trade_hold' => false]);
+
+    actingAs($user);
+
+    visit(route('pokemon.web.box.show', $gible))
+        ->click('@pokemon-trade-button')
+        ->wait(1)
+        ->assertSeeIn('@pokemon-trade-listing-details-dialog__name', 'Gible')
+        ->assertMissing('@pokemon-trade-listing-details-dialog__back-button')
+        ->type('@pokemon-trade-listing-details-dialog__looking-for-input', 'Boost stones')
+        ->click('@pokemon-trade-listing-details-dialog__list-button')
+        ->wait(1)
+        ->assertSee('Gible is on the trade market.')
+        ->assertNoJavascriptErrors();
+
+    $listing = TradeListing::query()->sole();
+
+    expect($listing->pokemon_id)->toBe($gible->id)
+        ->and($listing->looking_for)->toBe('Boost stones');
+
+    visit(route('pokemon.web.box.show', $gible))
+        ->click('@pokemon-trade-button__view-listing-link')
+        ->wait(1)
+        ->assertPathIs("/trading/listings/{$listing->id}");
 });

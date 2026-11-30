@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Inertia\Testing\AssertableInertia as Assert;
+use Shared\Enums\ListingStatus;
 use Shared\Enums\MoveCategory;
 use Shared\Enums\PokemonGender;
 use Shared\Enums\PokemonType;
@@ -15,6 +16,7 @@ use Shared\Models\SpecialItem;
 use Shared\Models\Species;
 use Shared\Models\SpeciesEvolution;
 use Shared\Models\TowerRun;
+use Shared\Models\TradeListing;
 use Shared\Models\User;
 
 use function Pest\Laravel\actingAs;
@@ -169,6 +171,56 @@ it('says when the pokemon is in an active Battle Tower run', function () {
         ->get(route('pokemon.web.box.show', $team[2]))
         ->assertInertia(fn (Assert $page) => $page->where('pokemon.isInTowerRun', true));
 });
+
+it('lets a box pokemon be listed with the listing rules', function () {
+    $user = User::factory()->create();
+    Pokemon::factory()->for($user)->inParty()->create(['party_position' => 1]);
+    $pokemon = Pokemon::factory()->for($user)->inBox()->create(['is_locked' => false, 'is_on_trade_hold' => false]);
+
+    actingAs($user)
+        ->get(route('pokemon.web.box.show', $pokemon))
+        ->assertInertia(fn (Assert $page) => $page->where('listing', [
+            'openListingId'    => null,
+            'unlistableReason' => null,
+            'rules'            => [
+                'fee'                 => (int) config('game.trading.listing_fee'),
+                'days'                => (int) config('game.trading.listing_days'),
+                'lookingForMaxLength' => (int) config('game.trading.looking_for_max_length'),
+            ],
+        ]));
+});
+
+it('gives the open listing of a listed pokemon', function () {
+    $user    = User::factory()->create();
+    $listing = TradeListing::factory()->for($user)->create();
+    TradeListing::factory()->for($user)->for($listing->pokemon)->withStatus(ListingStatus::CANCELLED)->create();
+
+    actingAs($user)
+        ->get(route('pokemon.web.box.show', $listing->pokemon))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('listing.openListingId', $listing->id)
+            ->where('listing.unlistableReason', null));
+});
+
+it('says why a pokemon cannot be listed', function (Closure $makePokemon, string $reason) {
+    $user = User::factory()->create();
+
+    actingAs($user)
+        ->get(route('pokemon.web.box.show', $makePokemon($user)))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('listing.openListingId', null)
+            ->where('listing.unlistableReason', $reason));
+})->with([
+    'locked'         => [fn (User $user) => Pokemon::factory()->for($user)->inBox()->create(['is_locked' => true]), 'It is locked. Unlock it first'],
+    'in an offer'    => [fn (User $user) => Pokemon::factory()->for($user)->inBox()->onTradeHold()->create(['is_locked' => false]), 'It is already in a listing or an offer'],
+    'last in party'  => [fn (User $user) => Pokemon::factory()->for($user)->inParty()->create(['party_position' => 1, 'is_locked' => false, 'is_on_trade_hold' => false]), 'It is your last party Pokémon'],
+    'in a tower run' => [function (User $user) {
+        $team = Pokemon::factory()->for($user)->withActiveMoves()->inBox()->count(6)->create(['is_locked' => false, 'is_on_trade_hold' => false]);
+        TowerRun::factory()->for($user)->withTeam($team)->create();
+
+        return $team[0];
+    }, 'It is in a Battle Tower run. Quit the run first'],
+]);
 
 it("gives 404 for another player's pokemon", function () {
     actingAs(User::factory()->create())

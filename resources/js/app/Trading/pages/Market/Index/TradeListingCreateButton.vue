@@ -16,6 +16,7 @@
       v-if="pickedPokemon"
       v-model:open="isDetailsOpen"
       has-back-step
+      test-id-block="trade-listing-details-dialog"
       :pokemon="pickedPokemon"
       :rules="page.props.listingRules"
       @back="backToPicker"
@@ -27,8 +28,8 @@
 import { usePage } from '@inertiajs/vue3';
 import { IconPlus } from '@tabler/icons-vue';
 import { ref } from 'vue';
+import TradeListingDetailsDialog from '@/shared/components/game/TradeListingDetailsDialog.vue';
 import { Button } from '@/shared/components/ui/button';
-import TradeListingDetailsDialog from '../../../components/TradeListingDetailsDialog.vue';
 import type {
   ListablePokemon,
   TradeMarketIndexPageProps,

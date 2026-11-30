@@ -7,6 +7,7 @@ namespace App\Trading\Http\Web\PageProps;
 use App\Trading\Filters\SearchTradeListingsFilters;
 use App\Trading\Queries\RecentTradesQuery;
 use App\Trading\Queries\SearchTradeListingsQuery;
+use App\Trading\Support\ListingAvailabilityDescriber;
 use App\Trading\Support\RecentTradeDescriber;
 use App\Trading\Support\TradeCandidateDescriber;
 use App\Trading\Support\TradeListingCardDescriber;
@@ -32,12 +33,8 @@ final readonly class TradeMarketIndexPageProps implements ProvidesInertiaPropert
             'listings'        => fn () => $this->getListingsProp($filters),
             'recentTrades'    => $this->getRecentTradesProp(...),
             'listablePokemon' => Inertia::optional(fn () => new TradeCandidateDescriber()->describePokemon(currentUser(), $this->listableSearch($context->request))),
-            'listingRules'    => [
-                'fee'                 => (int) config('game.trading.listing_fee'),
-                'days'                => (int) config('game.trading.listing_days'),
-                'lookingForMaxLength' => (int) config('game.trading.looking_for_max_length'),
-            ],
-            'filters' => [
+            'listingRules'    => new ListingAvailabilityDescriber()->describeRules(),
+            'filters'         => [
                 'options' => SearchTradeListingsFilters::filterOptions(...),
                 'active'  => fn () => $filters,
             ],
