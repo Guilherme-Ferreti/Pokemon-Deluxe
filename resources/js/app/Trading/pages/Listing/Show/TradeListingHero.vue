@@ -11,13 +11,8 @@
     <div class="flex min-w-0 flex-1 flex-col gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <h1
-          class="text-2xl font-bold"
+          class="text-2xl font-bold text-foreground"
           data-test="trade-listing-hero__name"
-          :class="
-            pokemon.isShiny
-              ? 'text-amber-700 dark:text-amber-300'
-              : 'text-foreground'
-          "
         >
           <PokemonDisplayName
             :name="pokemon.name"

@@ -17,7 +17,6 @@
           <DialogTitle
             class="text-xl"
             data-test="pokemon-details-dialog__name"
-            :class="pokemon.isShiny && 'text-amber-700 dark:text-amber-300'"
           >
             <PokemonDisplayName
               :name="pokemon.name"

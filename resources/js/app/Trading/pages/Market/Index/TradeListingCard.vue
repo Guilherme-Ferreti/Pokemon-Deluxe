@@ -9,12 +9,7 @@
       :name="listing.pokemon.name"
     />
     <p
-      class="font-semibold"
-      :class="
-        listing.pokemon.isShiny
-          ? 'text-amber-700 dark:text-amber-300'
-          : 'text-foreground'
-      "
+      class="font-semibold text-foreground"
       :data-test="`trade-listing-${listing.id}-card__name`"
     >
       <Link

@@ -44,7 +44,7 @@ How pages look and behave. Follow it for every new page or component; tasks in `
 - The theme supports dark mode. Every colour added must have a `dark:` variant, as `PokemonTypeBadges` does.
 - Colour carries meaning, never decoration:
   - Type colours: only from `PokemonTypeBadges`' palette.
-  - Gold (`amber`/`yellow`): shiny and rare things (shiny, legendary, mythical). Shiny Pokémon never get a gold ring or border on their portrait, sprite, card or hero; a "Shiny" badge or gold text marks them.
+  - Gold (`amber`/`yellow`): shiny and rare things (shiny, legendary, mythical). Shiny Pokémon never get a gold ring or border on their portrait, sprite, card or hero; a "Shiny" badge marks them, and the name stays in the normal text colour.
   - Green: success and "good" (HP above 50%, boosted ball, mission complete).
   - Yellow: warning (HP 20–50%, high boost-stone failure chance).
   - Red (`destructive`): danger and loss (HP below 20%, destructive buttons, errors).
