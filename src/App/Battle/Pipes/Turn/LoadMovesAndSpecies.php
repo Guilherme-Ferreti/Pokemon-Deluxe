@@ -28,7 +28,7 @@ final class LoadMovesAndSpecies
         $turn->species = Species::query()
             ->whereKey([
                 ...array_map(fn (Combatant $combatant) => $combatant->speciesId, $turn->state->playerSide->combatants),
-                $opponentCombatant->speciesId,
+                ...array_map(fn (Combatant $combatant) => $combatant->speciesId, $turn->state->opponentSide->combatants),
             ])
             ->get(['id', 'name', 'is_gmax'])
             ->keyBy('id');

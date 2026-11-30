@@ -149,6 +149,7 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | XP Share | `xp-share` (key item), `is_xp_share_enabled`, `SetXpShareAction`, `inventory.web.xp-share`, `EarnedExperienceCalculator::sharedByCombatant()`, `XpShareSwitch` | Party Pokémon that never came out get half the formula's XP, without the knockout bonus; never in the Battle Tower. |
 | Trainer (NPC) | `Trainer`, `TrainerRole`, `TrainerSeeder`, `trainers.json` | Hand-made trainers, gym leaders, Elite Four, Champions. Not the player ("original trainer" is a player). |
 | Trainer's team | `team()`, `TrainerPokemon` (`trainer_pokemon` table) | A trainer's Pokémon in order (`position` 1–6), with `level`, `boost`, `is_shiny`, `gender` and `move_slugs`. |
+| Trainer battle | `StartTrainerBattleAction`, `OpponentPokemon`, `SendOutNextOpponent`, `BattleState::$trainerId` / `$trainerName` / `$healsAfter`, `BattleEnded::$trainerId` | A battle against an NPC team (trainer, gym, Elite Four, Battle Tower); the opponent sends out its next Pokémon in team order after a faint. |
 | Trainer category | `TrainerCategory` | Townsfolk, Outdoors, Water, Fighters, Mystics, Experts; the Trainers page tabs. Only for the `TRAINER` role. |
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
 | Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |

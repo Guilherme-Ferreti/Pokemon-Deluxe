@@ -46,6 +46,7 @@ final class EndBattleAction
             $this->battle->type,
             $this->status,
             in_array($this->status, [BattleStatus::WON, BattleStatus::CAUGHT], true),
+            $this->battle->state->trainerId,
         );
 
         return $this->battle;

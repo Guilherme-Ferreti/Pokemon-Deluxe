@@ -1495,3 +1495,93 @@ describe('fainting and ending', function () {
         'none left: lost'                 => [false, BattleStatus::LOST, false, 1],
     ]);
 });
+
+describe('trainer battles', function () {
+    beforeEach(function () {
+        Event::fake([BattleEnded::class]);
+
+        $this->pikachu      = Species::factory()->create(['name' => 'Pikachu', 'types' => [PokemonType::ELECTRIC]]);
+        $this->pidgey       = Species::factory()->create(['name' => 'Pidgey', 'types' => [PokemonType::NORMAL, PokemonType::FLYING]]);
+        $this->spearow      = Species::factory()->create(['name' => 'Spearow', 'types' => [PokemonType::NORMAL, PokemonType::FLYING]]);
+        $this->thunderShock = Move::factory()->plainDamage()->create(['name' => 'Thunder Shock', 'type' => PokemonType::ELECTRIC, 'power' => 40]);
+        $this->tackle       = Move::factory()->plainDamage()->create(['name' => 'Tackle', 'type' => PokemonType::NORMAL, 'power' => 40]);
+
+        $this->combatant = fn (string $speciesId, string $moveId, int $currentHp, bool $hasEnteredField, ?string $pokemonId = null) => new Combatant(
+            pokemonId: $pokemonId,
+            speciesId: $speciesId,
+            level: 50,
+            boost: 0,
+            isShiny: false,
+            gender: PokemonGender::FEMALE,
+            types: [PokemonType::NORMAL],
+            moveIds: [$moveId],
+            maxHp: 218,
+            currentHp: $currentHp,
+            ailment: null,
+            ailmentTurnsLeft: 0,
+            confusionTurnsLeft: 0,
+            hasEnteredField: $hasEnteredField,
+            usedOncePerBattleMoveIds: [],
+        );
+
+        $this->trainerBattle = fn (int $opponentActiveIndex, Combatant ...$opponents) => Battle::factory()->create([
+            'type'   => BattleType::TRAINER,
+            'status' => BattleStatus::ONGOING,
+            'state'  => new BattleState(
+                turn: 1,
+                playerSide: new BattleSide(combatants: [($this->combatant)($this->pikachu->id, $this->thunderShock->id, 218, true, 'pokemon-1')], activeIndex: 0),
+                opponentSide: new BattleSide(combatants: array_values($opponents), activeIndex: $opponentActiveIndex),
+                isAwaitingSendOut: false,
+                log: [],
+                trainerId: 'trainer-1',
+                trainerName: 'Hiker Bob',
+            ),
+        ]);
+    });
+
+    it('sends out the trainer\'s next pokemon after a faint and keeps the battle going', function () {
+        $battle = ($this->trainerBattle)(
+            0,
+            ($this->combatant)($this->pidgey->id, $this->tackle->id, 10, true),
+            ($this->combatant)($this->spearow->id, $this->tackle->id, 218, false),
+        );
+
+        RandomHelper::fake([$this->tackle->id, true, true, false, 1.0]);
+
+        $battle = new TakeTurnAction()->handle($battle, moveSlot: 1)->fresh();
+        $state  = $battle?->state;
+
+        expect($battle?->status)->toBe(BattleStatus::ONGOING)
+            ->and($state?->opponentSide->activeIndex)->toBe(1)
+            ->and($state?->opponentSide->activeCombatant()->hasEnteredField)->toBeTrue()
+            ->and($state?->opponentSide->combatants[0]->knockedOutBy)->toBe(0)
+            ->and($state?->opponentSide->activeCombatant()->currentHp)->toBe(218)
+            ->and(array_slice($state->log ?? [], -2))->toEqual([
+                new BattleLogEntry(1, BattleLogKind::EVENT, 'Pidgey fainted!'),
+                new BattleLogEntry(1, BattleLogKind::EVENT, 'Hiker Bob sent out Spearow!'),
+            ]);
+
+        Event::assertNotDispatched(BattleEnded::class);
+    });
+
+    it('wins only once the whole trainer team has fainted, and names the trainer in the end event', function () {
+        $battle = ($this->trainerBattle)(
+            1,
+            ($this->combatant)($this->pidgey->id, $this->tackle->id, 0, true),
+            ($this->combatant)($this->spearow->id, $this->tackle->id, 10, true),
+        );
+
+        RandomHelper::fake([$this->tackle->id, true, true, false, 1.0]);
+
+        $battle = new TakeTurnAction()->handle($battle, moveSlot: 1)->fresh();
+
+        expect($battle?->status)->toBe(BattleStatus::WON)
+            ->and($battle?->state->opponentSide->activeIndex)->toBe(1)
+            ->and(array_slice($battle->state->log ?? [], -2))->toEqual([
+                new BattleLogEntry(1, BattleLogKind::EVENT, 'Spearow fainted!'),
+                new BattleLogEntry(2, BattleLogKind::RESULT, 'You won!'),
+            ]);
+
+        Event::assertDispatched(BattleEnded::class, fn (BattleEnded $event) => $event->type === BattleType::TRAINER && $event->trainerId === 'trainer-1' && $event->isWin);
+    });
+});

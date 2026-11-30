@@ -13,6 +13,7 @@ use App\Battle\Pipes\Turn\EnsurePlayerMoveIsUsable;
 use App\Battle\Pipes\Turn\LoadMovesAndSpecies;
 use App\Battle\Pipes\Turn\RollTurnOrder;
 use App\Battle\Pipes\Turn\SaveTurn;
+use App\Battle\Pipes\Turn\SendOutNextOpponent;
 use App\Battle\Pipes\Turn\TakeActions;
 use App\Battle\Support\LockKeys;
 use Illuminate\Support\Facades\Cache;
@@ -52,6 +53,7 @@ final class TakeTurnAction
                 TakeActions::class,
                 ApplyEndOfTurnDamage::class,
                 CreditOpponentKnockout::class,
+                SendOutNextOpponent::class,
                 SaveTurn::class,
             ])
             ->thenReturn();

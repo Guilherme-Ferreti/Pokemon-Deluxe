@@ -12,6 +12,7 @@ use App\Battle\Pipes\Turn\EnsureBattleIsReadyForTurn;
 use App\Battle\Pipes\Turn\EnsureSwitchIsAllowed;
 use App\Battle\Pipes\Turn\LoadMovesAndSpecies;
 use App\Battle\Pipes\Turn\SaveTurn;
+use App\Battle\Pipes\Turn\SendOutNextOpponent;
 use App\Battle\Pipes\Turn\SwitchPlayerPokemon;
 use App\Battle\Pipes\Turn\TakeActions;
 use App\Battle\Support\LockKeys;
@@ -52,6 +53,7 @@ final class SwitchPokemonAction
                 TakeActions::class,
                 ApplyEndOfTurnDamage::class,
                 CreditOpponentKnockout::class,
+                SendOutNextOpponent::class,
                 SaveTurn::class,
             ])
             ->thenReturn();

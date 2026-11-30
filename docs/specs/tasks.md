@@ -2155,7 +2155,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.4 Battles against trainers
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the battle engine handles NPC teams.
 
@@ -2170,6 +2170,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 **Tests:** opponent sends out the next Pokémon; win only when the whole opponent team faints; trainer name in the log.
 
 **Done when:** tests pass.
+
+- As built: `BattleState` gains `trainerId`, `trainerName` and `healsAfter` (stored as `trainer_id`, `trainer_name`, `heals_after`; older saved states read as null, null, true). `BattleEnded` gains `?string $trainerId`. `StartTrainerBattleAction::handle()` also takes `bool $healsAfter = true` (the Tower passes false) and accepts `array<int, TrainerPokemon|OpponentPokemon>`. `App\Battle\ValueObjects\OpponentPokemon` is a `NewPokemon` plus `boost` and `moveIds`, for generated teams (tasks 6.7, 6.12); `TrainerPokemon` rows are turned into one, their `move_slugs` becoming move ids. The trainer name is "{trainer_class} {name}" ("Hiker Bob"), or "Your opponent" without a trainer. The battle opens with "Hiker Bob wants to battle!", "Hiker Bob sent out Geodude!", "Go! Pikachu!". A `WILD` type, an empty opponent team, or a player Pokémon id the player doesn't own is refused. Each turn (moves and switches), the new `SendOutNextOpponent` step runs after the knockout is credited: when the opponent's active Pokémon has fainted and the team has Pokémon left, the first one that hasn't fainted comes out (marked as entered for XP) and the log reads "Hiker Bob sent out Spearow!". `LoadMovesAndSpecies` now loads every opponent's species. A trainer's Pokémon is named without "the wild" ("Pidgey fainted!").
 
 ### 6.5 Fight a trainer from the list
 

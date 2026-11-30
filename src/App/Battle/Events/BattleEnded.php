@@ -19,5 +19,6 @@ final readonly class BattleEnded implements ShouldDispatchAfterCommit
         public BattleType $type,
         public BattleStatus $status,
         public bool $isWin,
+        public ?string $trainerId = null,
     ) {}
 }

@@ -13,7 +13,7 @@ use Shared\Interfaces\ValueObject;
  * @phpstan-import-type BattleSideArray from BattleSide
  * @phpstan-import-type ExperienceGainArray from ExperienceGain
  *
- * @phpstan-type BattleStateArray array{turn: int, player_side: BattleSideArray, opponent_side: BattleSideArray, is_awaiting_send_out: bool, log: list<BattleLogEntryArray>, experience_gains: list<ExperienceGainArray>, area?: string|null, caught_pokemon_id?: string|null}
+ * @phpstan-type BattleStateArray array{turn: int, player_side: BattleSideArray, opponent_side: BattleSideArray, is_awaiting_send_out: bool, log: list<BattleLogEntryArray>, experience_gains: list<ExperienceGainArray>, area?: string|null, caught_pokemon_id?: string|null, trainer_id?: string|null, trainer_name?: string|null, heals_after?: bool}
  */
 final readonly class BattleState implements ValueObject
 {
@@ -30,6 +30,9 @@ final readonly class BattleState implements ValueObject
         public array $experienceGains = [],
         public ?Area $area = null,
         public ?string $caughtPokemonId = null,
+        public ?string $trainerId = null,
+        public ?string $trainerName = null,
+        public bool $healsAfter = true,
     ) {
         throw_if($turn < 1, InvalidArgumentException::class, "The turn must be at least 1, [{$turn}] given.");
     }
@@ -102,6 +105,9 @@ final readonly class BattleState implements ValueObject
             experienceGains: array_map(ExperienceGain::fromArray(...), $data['experience_gains']),
             area: isset($data['area']) ? Area::from($data['area']) : null,
             caughtPokemonId: $data['caught_pokemon_id'] ?? null,
+            trainerId: $data['trainer_id'] ?? null,
+            trainerName: $data['trainer_name'] ?? null,
+            healsAfter: $data['heals_after'] ?? true,
         );
     }
 
@@ -119,6 +125,9 @@ final readonly class BattleState implements ValueObject
             'experience_gains'     => array_map(fn (ExperienceGain $gain) => $gain->toArray(), $this->experienceGains),
             'area'                 => $this->area?->value,
             'caught_pokemon_id'    => $this->caughtPokemonId,
+            'trainer_id'           => $this->trainerId,
+            'trainer_name'         => $this->trainerName,
+            'heals_after'          => $this->healsAfter,
         ];
     }
 
