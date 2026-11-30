@@ -73,6 +73,26 @@ it('blocks releasing a locked pokemon and removing the last party pokemon', func
         ->assertButtonDisabled('@pokemon-remove-from-party-button');
 });
 
+it('shows a pokemon on trade hold with its actions and moves disabled', function () {
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->onTradeHold()->withActiveMoves()->create(['level' => 50]);
+
+    Pokemon::factory()->for($user)->inParty()->create();
+
+    actingAs($user);
+
+    visit(route('pokemon.web.box.show', $pokemon))
+        ->assertNoSmoke()
+        ->assertSeeIn('@pokemon-hero__trade-hold-indicator', 'On trade')
+        ->assertButtonDisabled('@pokemon-evolve-dialog__open-button')
+        ->assertButtonDisabled('@pokemon-boost-dialog__open-button')
+        ->assertButtonDisabled('@pokemon-add-to-party-button')
+        ->assertButtonDisabled('@pokemon-release-dialog__open-button')
+        ->assertButtonDisabled('@pokemon-teach-tm-dialog__open-button')
+        ->assertSeeIn('@pokemon-moves-card__trade-hold-message', "On trade hold: its moves can't change until the trade is over.")
+        ->assertNoJavascriptErrors();
+});
+
 it('releases the pokemon after typing its name', function () {
     $user    = User::factory()->create();
     $pokemon = Pokemon::factory()->for($user)->for(Species::factory()->create(['name' => 'Charmeleon']))->inBox()->shiny()->boosted(14)->create();

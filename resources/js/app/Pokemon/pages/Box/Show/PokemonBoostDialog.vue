@@ -1,5 +1,12 @@
 <template>
-  <Tooltip v-if="isAtMaxBoost && !isOpen">
+  <PokemonTradeHoldButton
+    v-if="page.props.pokemon.isOnTradeHold"
+    test-id="pokemon-boost-dialog__open-button"
+  >
+    <IconArrowUp />
+    Boost
+  </PokemonTradeHoldButton>
+  <Tooltip v-else-if="isAtMaxBoost && !isOpen">
     <TooltipTrigger as-child>
       <span tabindex="-1">
         <Button
@@ -190,6 +197,7 @@ import {
 import { route } from '@/shared/types/helpers/route';
 import type { BoxShowPageProps } from '../../../types/page-props/BoxShowPageProps';
 import PokemonBoostResult from './PokemonBoostResult.vue';
+import PokemonTradeHoldButton from './PokemonTradeHoldButton.vue';
 
 const DEFAULT_STONE_COUNT = 20;
 

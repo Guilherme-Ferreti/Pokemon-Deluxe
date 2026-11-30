@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Pokemon\Actions\SetActiveMoveAction;
 use App\Pokemon\Exceptions\MoveNotKnownException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Shared\Models\Move;
 use Shared\Models\Pokemon;
 
@@ -135,3 +136,15 @@ it('rejects a slot outside 1 to 4', function (int $slot) {
     'slot 0' => 0,
     'slot 5' => 5,
 ]);
+
+it('refuses a pokemon on trade hold', function () {
+    $pokemon = Pokemon::factory()->onTradeHold()->create();
+    $tackle  = Move::factory()->create();
+    $growl   = Move::factory()->create();
+
+    $pokemon->knownMoves()->attach([$tackle->id => ['slot' => 1], $growl->id => ['slot' => null]]);
+
+    expect(fn () => new SetActiveMoveAction()->handle($pokemon, $growl, 1))->toThrow(PokemonOnTradeHoldException::class);
+
+    assertDatabaseHas('pokemon_move', ['pokemon_id' => $pokemon->id, 'move_id' => $tackle->id, 'slot' => 1]);
+});

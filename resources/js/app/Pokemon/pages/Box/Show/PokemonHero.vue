@@ -63,6 +63,22 @@
                 Can't be released or traded until it's unlocked.
               </TooltipContent>
             </Tooltip>
+            <Tooltip v-if="pokemon.isOnTradeHold">
+              <TooltipTrigger as-child>
+                <Badge
+                  variant="outline"
+                  tabindex="0"
+                  data-test="pokemon-hero__trade-hold-indicator"
+                >
+                  <IconArrowsExchange />
+                  On trade
+                </Badge>
+              </TooltipTrigger>
+              <TooltipContent>
+                It's in a listing or an offer, so it can't battle, join the
+                party, evolve, be released or use items until the trade is over.
+              </TooltipContent>
+            </Tooltip>
             <Tooltip v-if="pokemon.isInTowerRun">
               <TooltipTrigger as-child>
                 <Badge
@@ -129,6 +145,7 @@
 import { usePage } from '@inertiajs/vue3';
 import {
   IconBuildingCastle,
+  IconArrowsExchange,
   IconLock,
   IconStarFilled,
 } from '@tabler/icons-vue';

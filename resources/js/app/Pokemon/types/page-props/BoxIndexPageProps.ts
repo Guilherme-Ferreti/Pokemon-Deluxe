@@ -18,6 +18,7 @@ export type BoxIndexPageProps = {
     level: Pokemon['level'];
     experience: Pokemon['experience'];
     inParty: boolean;
+    isOnTradeHold: boolean;
     species: {
       types: Species['types'];
       slug: Species['slug'];

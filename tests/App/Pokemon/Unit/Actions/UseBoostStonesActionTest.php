@@ -6,6 +6,7 @@ use App\Inventory\Exceptions\InsufficientInventoryException;
 use App\Pokemon\Actions\UseBoostStonesAction;
 use App\Pokemon\Events\PokemonBoosted;
 use App\Pokemon\Exceptions\MaxBoostReachedException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\ValueObjects\BoostResult;
 use Illuminate\Support\Facades\Event;
 use Shared\Helpers\RandomHelper;
@@ -170,4 +171,14 @@ it('announces nothing when every stone fails', function () {
     new UseBoostStonesAction()->handle($pokemon, 2);
 
     Event::assertNotDispatched(PokemonBoosted::class);
+});
+
+it('refuses a pokemon on trade hold', function () {
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->onTradeHold()->boosted(10)->create();
+    $stack   = InventoryItem::factory()->for($user)->specialItem(SpecialItem::factory()->boostStone()->create())->create(['quantity' => 10]);
+
+    expect(fn () => new UseBoostStonesAction()->handle($pokemon, 1))->toThrow(PokemonOnTradeHoldException::class)
+        ->and($pokemon->fresh()->boost)->toBe(10)
+        ->and($stack->fresh()->quantity)->toBe(10);
 });

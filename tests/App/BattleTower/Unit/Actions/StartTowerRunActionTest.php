@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\BattleTower\Actions\StartTowerRunAction;
 use App\BattleTower\Exceptions\TowerRunAlreadyActiveException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Shared\Enums\TowerRunStatus;
 use Shared\Models\Pokemon;
 use Shared\Models\TowerRun;
@@ -61,3 +62,15 @@ it('refuses a second active run', function () {
         assertDatabaseCount(TowerRun::class, 1);
     }
 })->throws(TowerRunAlreadyActiveException::class);
+
+it('refuses a team with a pokemon on trade hold', function () {
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->withActiveMoves()->count(5)->create();
+    $held    = Pokemon::factory()->for($user)->withActiveMoves()->onTradeHold()->create();
+
+    try {
+        new StartTowerRunAction()->handle($user, [...$pokemon->modelKeys(), $held->id]);
+    } finally {
+        assertDatabaseCount(TowerRun::class, 0);
+    }
+})->throws(PokemonOnTradeHoldException::class);

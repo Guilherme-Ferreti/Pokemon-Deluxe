@@ -3,13 +3,23 @@
     <CardHeader class="flex flex-wrap items-start justify-between gap-2">
       <div class="flex flex-col gap-1">
         <CardTitle>Active moves</CardTitle>
-        <CardDescription>
+        <CardDescription
+          v-if="page.props.pokemon.isOnTradeHold"
+          data-test="pokemon-moves-card__trade-hold-message"
+        >
+          On trade hold: its moves can't change until the trade is over.
+        </CardDescription>
+        <CardDescription v-else>
           The order is the order of the move buttons in battle.
         </CardDescription>
       </div>
       <PokemonTeachTmDialog />
     </CardHeader>
-    <CardContent class="flex flex-col gap-4">
+    <CardContent
+      class="flex flex-col gap-4"
+      :class="page.props.pokemon.isOnTradeHold && 'opacity-60'"
+      :inert="page.props.pokemon.isOnTradeHold"
+    >
       <ol
         class="flex flex-col gap-1.5"
         data-test="pokemon-moves-card__slot-list"

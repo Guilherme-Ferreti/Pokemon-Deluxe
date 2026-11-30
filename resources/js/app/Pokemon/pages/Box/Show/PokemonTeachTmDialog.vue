@@ -1,5 +1,12 @@
 <template>
+  <PokemonTradeHoldButton
+    v-if="page.props.pokemon.isOnTradeHold"
+    test-id="pokemon-teach-tm-dialog__open-button"
+  >
+    Teach TM
+  </PokemonTradeHoldButton>
   <Dialog
+    v-else
     v-model:open="isOpen"
     @update:open="resetDialog"
   >
@@ -136,6 +143,7 @@ import { toPokemonTypeOptions } from '@/shared/lib/utils';
 import type { PokemonType } from '@/shared/types/enums';
 import { route } from '@/shared/types/helpers/route';
 import type { BoxShowPageProps } from '../../../types/page-props/BoxShowPageProps';
+import PokemonTradeHoldButton from './PokemonTradeHoldButton.vue';
 
 type OwnedTm = BoxShowPageProps['tms'][number];
 

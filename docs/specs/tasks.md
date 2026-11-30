@@ -2441,7 +2441,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.2 Trade holds everywhere
 
-- [ ] Done
+- [x] Done
 
 **Goal:** a Pokémon on hold can't be used.
 
@@ -2453,6 +2453,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** one test per action that a held Pokémon is refused.
 
 **Done when:** tests pass.
+
+- As built: every listed action checks `is_on_trade_hold` with an `ensurePokemonIsNotOnTradeHold()` guard (`ensureJoiningIsNotOnTradeHold()` in the swap, `ensureNoPokemonIsOnTradeHold()` for the Tower team) and throws `PokemonOnTradeHoldException` ("{name} is on trade hold. Cancel its listing or withdraw its offer first."). Gym, Elite Four and Battle Tower teams are checked once, in `StartTrainerBattleAction` when Pokémon are chosen by ID; a held Pokémon can't be in the party, so party battles need no extra check. The Tower team picker leaves held Box Pokémon out. Pages: `isOnTradeHold` on the Pokémon page and Box props; the hero shows an "On trade" badge (`pokemon-hero__trade-hold-indicator`) and the Box card one (`pokemon-{id}-card__trade-hold-indicator`), with "Add to party" disabled in its menu. On the Pokémon page, Evolve, Boost, Add to party, Release and Teach TM become a disabled `PokemonTradeHoldButton` (same test IDs) with the reason in a tooltip, and the moves card is greyed out and inert with the message "On trade hold: its moves can't change until the trade is over."
 
 ### 7.3 Notifications
 

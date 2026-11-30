@@ -40,14 +40,15 @@ final readonly class BoxIndexPageProps implements ProvidesInertiaProperties
         $pokemonList = new SearchBoxQuery()->handle(currentUser(), $searchBoxFilters)->paginate(12)->withQueryString();
 
         return AppHelper::paginatorToArray($pokemonList, fn (Pokemon $pokemon) => [
-            'id'          => $pokemon->id,
-            'name'        => $pokemon->getDisplayName(),
-            'gender'      => $pokemon->gender,
-            'frontSprite' => $pokemon->getDisplayFrontSprite(),
-            'level'       => $pokemon->level,
-            'experience'  => $pokemon->experience,
-            'inParty'     => $pokemon->in_party,
-            'species'     => [
+            'id'            => $pokemon->id,
+            'name'          => $pokemon->getDisplayName(),
+            'gender'        => $pokemon->gender,
+            'frontSprite'   => $pokemon->getDisplayFrontSprite(),
+            'level'         => $pokemon->level,
+            'experience'    => $pokemon->experience,
+            'inParty'       => $pokemon->in_party,
+            'isOnTradeHold' => $pokemon->is_on_trade_hold,
+            'species'       => [
                 'types' => $pokemon->species->types,
                 'slug'  => $pokemon->species->slug,
             ],

@@ -7,6 +7,7 @@ use App\Pokemon\Actions\EvolvePokemonAction;
 use App\Pokemon\Events\PokemonEvolved;
 use App\Pokemon\Exceptions\EvolutionNotAllowedException;
 use App\Pokemon\Exceptions\EvolutionNotOfSpeciesException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Illuminate\Support\Facades\Event;
 use Shared\Models\EvolutionItem;
 use Shared\Models\InventoryItem;
@@ -143,4 +144,19 @@ it('refuses an evolution of another species', function () {
 
     expect(fn () => new EvolvePokemonAction()->handle($pokemon, $evolution))
         ->toThrow(EvolutionNotOfSpeciesException::class);
+});
+
+it('refuses a pokemon on trade hold', function () {
+    $from      = Species::factory()->create();
+    $pokemon   = Pokemon::factory()->onTradeHold()->create(['species_id' => $from->id, 'level' => 100]);
+    $evolution = SpeciesEvolution::factory()->create([
+        'from_species_id'   => $from->id,
+        'into_species_id'   => Species::factory(),
+        'evolution_item_id' => null,
+        'min_level'         => 100,
+        'gender'            => null,
+    ]);
+
+    expect(fn () => new EvolvePokemonAction()->handle($pokemon, $evolution))->toThrow(PokemonOnTradeHoldException::class)
+        ->and($pokemon->fresh()->species_id)->toBe($from->id);
 });

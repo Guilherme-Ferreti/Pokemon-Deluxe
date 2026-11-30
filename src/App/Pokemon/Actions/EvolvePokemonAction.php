@@ -11,6 +11,7 @@ use App\Pokemon\Enums\EvolutionRequirement;
 use App\Pokemon\Events\PokemonEvolved;
 use App\Pokemon\Exceptions\EvolutionNotAllowedException;
 use App\Pokemon\Exceptions\EvolutionNotOfSpeciesException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Mechanics\EvolutionRequirementChecker;
 use App\Pokemon\Support\LockKeys;
 use Illuminate\Support\Facades\Cache;
@@ -49,6 +50,7 @@ final class EvolvePokemonAction
         $this->loadOwnedEvolutionItemIds();
 
         $this->ensureEvolutionIsOfSpecies();
+        $this->ensurePokemonIsNotOnTradeHold();
         $this->ensurePokemonIsNotInATowerRun();
         $this->ensureRequirementsAreMet();
 
@@ -89,6 +91,11 @@ final class EvolvePokemonAction
         if ($this->evolution->from_species_id !== $this->pokemon->species_id) {
             throw new EvolutionNotOfSpeciesException($this->pokemon, $this->evolution);
         }
+    }
+
+    private function ensurePokemonIsNotOnTradeHold(): void
+    {
+        throw_if($this->pokemon->is_on_trade_hold, fn () => new PokemonOnTradeHoldException($this->pokemon->getDisplayName()));
     }
 
     private function ensurePokemonIsNotInATowerRun(): void

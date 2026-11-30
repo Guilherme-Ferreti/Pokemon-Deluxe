@@ -8,6 +8,7 @@ use App\Inventory\Actions\RemoveInventoryItemAction;
 use App\Inventory\Exceptions\InsufficientInventoryException;
 use App\Pokemon\Events\PokemonBoosted;
 use App\Pokemon\Exceptions\MaxBoostReachedException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Mechanics\BoostStoneRoller;
 use App\Pokemon\Support\LockKeys;
 use App\Pokemon\ValueObjects\BoostResult;
@@ -58,6 +59,7 @@ final class UseBoostStonesAction
         $this->loadBoostStone();
         $this->loadOwnedStones();
 
+        $this->ensurePokemonIsNotOnTradeHold();
         $this->ensureBoostIsBelowMax();
         $this->ensureStonesAreOwned();
 
@@ -114,6 +116,11 @@ final class UseBoostStonesAction
             ->where('user_id', $this->pokemon->user_id)
             ->forItem($this->boostStone)
             ->value('quantity');
+    }
+
+    private function ensurePokemonIsNotOnTradeHold(): void
+    {
+        throw_if($this->pokemon->is_on_trade_hold, fn () => new PokemonOnTradeHoldException($this->pokemon->getDisplayName()));
     }
 
     private function ensureBoostIsBelowMax(): void

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Pokemon\Actions\ReorderActiveMovesAction;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Shared\Models\Move;
 use Shared\Models\Pokemon;
 
@@ -53,3 +54,15 @@ it('refuses a list that is not exactly the active moves', function (Closure $mak
     'an extra move'   => [fn (Move $tackle, Move $ember, Move $scratch) => [$ember->id, $tackle->id, $scratch->id]],
     'a repeated move' => [fn (Move $tackle, Move $ember, Move $scratch) => [$ember->id, $ember->id]],
 ]);
+
+it('refuses a pokemon on trade hold', function () {
+    $pokemon = Pokemon::factory()->onTradeHold()->create();
+    $tackle  = Move::factory()->create();
+    $ember   = Move::factory()->create();
+
+    $pokemon->knownMoves()->attach([$tackle->id => ['slot' => 1], $ember->id => ['slot' => 2]]);
+
+    expect(fn () => new ReorderActiveMovesAction()->handle($pokemon, [$ember->id, $tackle->id]))->toThrow(PokemonOnTradeHoldException::class);
+
+    assertDatabaseHas('pokemon_move', ['pokemon_id' => $pokemon->id, 'move_id' => $tackle->id, 'slot' => 1]);
+});

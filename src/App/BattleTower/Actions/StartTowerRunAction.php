@@ -6,6 +6,7 @@ namespace App\BattleTower\Actions;
 
 use App\BattleTower\Exceptions\TowerRunAlreadyActiveException;
 use App\BattleTower\Queries\ActiveTowerRunQuery;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -45,6 +46,8 @@ final class StartTowerRunAction
 
             $this->ensurePlayerOwnsEveryPokemon();
 
+            $this->ensureNoPokemonIsOnTradeHold();
+
             return TowerRun::query()->create([
                 'user_id'              => $this->user->id,
                 'status'               => TowerRunStatus::ACTIVE,
@@ -78,6 +81,13 @@ final class StartTowerRunAction
             ->get()
             ->sortBy(fn (Pokemon $pokemon) => array_search($pokemon->id, $pokemonIds, true))
             ->values();
+    }
+
+    private function ensureNoPokemonIsOnTradeHold(): void
+    {
+        $heldPokemon = $this->teamPokemon->first(fn (Pokemon $pokemon) => $pokemon->is_on_trade_hold);
+
+        throw_if($heldPokemon !== null, fn () => new PokemonOnTradeHoldException($heldPokemon->getDisplayName()));
     }
 
     private function ensurePlayerOwnsEveryPokemon(): void

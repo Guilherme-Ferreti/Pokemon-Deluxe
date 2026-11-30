@@ -67,10 +67,11 @@ final readonly class BoxShowPageProps implements ProvidesInertiaProperties
                 'name'   => $this->pokemon->pokeball->name,
                 'sprite' => $this->pokemon->pokeball->sprite,
             ],
-            'caughtAt'     => $this->pokemon->caught_at->toIso8601String(),
-            'isLocked'     => $this->pokemon->is_locked,
-            'inParty'      => $this->pokemon->in_party,
-            'isInTowerRun' => new ActiveTowerRunQuery()->handle(currentUser())->first()?->team->contains($this->pokemon->id) ?? false,
+            'caughtAt'      => $this->pokemon->caught_at->toIso8601String(),
+            'isLocked'      => $this->pokemon->is_locked,
+            'isOnTradeHold' => $this->pokemon->is_on_trade_hold,
+            'inParty'       => $this->pokemon->in_party,
+            'isInTowerRun'  => new ActiveTowerRunQuery()->handle(currentUser())->first()?->team->contains($this->pokemon->id) ?? false,
         ];
     }
 

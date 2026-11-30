@@ -7,6 +7,7 @@ namespace App\Pokemon\Actions;
 use App\Inventory\Actions\RemoveInventoryItemAction;
 use App\Pokemon\Events\TmTaught;
 use App\Pokemon\Exceptions\MoveAlreadyKnownException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Exceptions\TmRequirementNotMetException;
 use App\Pokemon\Support\LockKeys;
 use Illuminate\Support\Facades\Cache;
@@ -35,6 +36,7 @@ final class TeachTmAction
     {
         $this->pokemon->refresh();
 
+        $this->ensurePokemonIsNotOnTradeHold();
         $this->ensureMoveIsNotKnown();
         $this->ensureTmRequirementIsMet();
 
@@ -45,6 +47,11 @@ final class TeachTmAction
         });
 
         TmTaught::dispatch($this->pokemon->id, $this->pokemon->user_id, $this->move->id);
+    }
+
+    private function ensurePokemonIsNotOnTradeHold(): void
+    {
+        throw_if($this->pokemon->is_on_trade_hold, fn () => new PokemonOnTradeHoldException($this->pokemon->getDisplayName()));
     }
 
     private function ensureMoveIsNotKnown(): void

@@ -9,6 +9,7 @@ use App\BattleTower\Exceptions\PokemonInTowerRunException;
 use App\BattleTower\Queries\ActiveTowerRunQuery;
 use App\Pokemon\Exceptions\PartyCannotBeEmptyException;
 use App\Pokemon\Exceptions\PokemonLockedException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Illuminate\Support\Facades\DB;
 use Shared\Models\Pokemon;
 use Shared\Models\User;
@@ -31,6 +32,8 @@ final class ReleasePokemonAction
             $this->ensureNoBattleIsOngoing();
 
             $this->ensurePokemonIsNotLocked();
+
+            $this->ensurePokemonIsNotOnTradeHold();
 
             $this->ensurePokemonIsNotInATowerRun();
 
@@ -64,6 +67,11 @@ final class ReleasePokemonAction
     private function ensurePokemonIsNotLocked(): void
     {
         throw_if($this->pokemon->is_locked, fn () => new PokemonLockedException($this->pokemon->getDisplayName()));
+    }
+
+    private function ensurePokemonIsNotOnTradeHold(): void
+    {
+        throw_if($this->pokemon->is_on_trade_hold, fn () => new PokemonOnTradeHoldException($this->pokemon->getDisplayName()));
     }
 
     private function ensurePokemonIsNotInATowerRun(): void

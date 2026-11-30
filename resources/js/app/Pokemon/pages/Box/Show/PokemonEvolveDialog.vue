@@ -1,5 +1,12 @@
 <template>
-  <Tooltip v-if="!hasEvolutions">
+  <PokemonTradeHoldButton
+    v-if="page.props.pokemon.isOnTradeHold"
+    test-id="pokemon-evolve-dialog__open-button"
+  >
+    <IconSparkles />
+    Evolve
+  </PokemonTradeHoldButton>
+  <Tooltip v-else-if="!hasEvolutions">
     <TooltipTrigger as-child>
       <span tabindex="-1">
         <Button
@@ -142,6 +149,7 @@ import type {
   PokemonEvolutionOption,
 } from '../../../types/page-props/BoxShowPageProps';
 import PokemonEvolveConfirmation from './PokemonEvolveConfirmation.vue';
+import PokemonTradeHoldButton from './PokemonTradeHoldButton.vue';
 
 const page = usePage<BoxShowPageProps>();
 

@@ -7,6 +7,7 @@ namespace App\Pokemon\Actions;
 use App\Battle\Exceptions\BattleAlreadyInProgressException;
 use App\Pokemon\Exceptions\PartyFullException;
 use App\Pokemon\Exceptions\PokemonAlreadyInPartyException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Illuminate\Support\Facades\DB;
 use Shared\Models\Pokemon;
 use Shared\Models\User;
@@ -27,6 +28,8 @@ final class AddToPartyAction
             $this->pokemon->refresh();
 
             $this->ensureNoBattleIsOngoing();
+
+            $this->ensurePokemonIsNotOnTradeHold();
 
             $this->ensurePokemonIsNotInParty();
 
@@ -49,6 +52,11 @@ final class AddToPartyAction
     private function ensureNoBattleIsOngoing(): void
     {
         throw_if($this->owner->battles()->ongoing()->exists(), BattleAlreadyInProgressException::class);
+    }
+
+    private function ensurePokemonIsNotOnTradeHold(): void
+    {
+        throw_if($this->pokemon->is_on_trade_hold, fn () => new PokemonOnTradeHoldException($this->pokemon->getDisplayName()));
     }
 
     private function ensurePokemonIsNotInParty(): void

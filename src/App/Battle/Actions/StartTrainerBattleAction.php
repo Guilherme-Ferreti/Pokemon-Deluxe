@@ -8,6 +8,7 @@ use App\Battle\Exceptions\BattleAlreadyInProgressException;
 use App\Battle\Exceptions\EmptyPartyException;
 use App\Battle\Support\LockKeys;
 use App\Battle\ValueObjects\OpponentPokemon;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Mechanics\StatsCalculator;
 use App\Pokemon\ValueObjects\NewPokemon;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -159,6 +160,10 @@ final class StartTrainerBattleAction
         $missingPokemonIds = array_diff($playerPokemonIds, $playerPokemon->modelKeys());
 
         throw_if($missingPokemonIds !== [], InvalidArgumentException::class, sprintf('Pokémon [%s] do not belong to the player.', implode(', ', $missingPokemonIds)));
+
+        $heldPokemon = $playerPokemon->first(fn (Pokemon $pokemon) => $pokemon->is_on_trade_hold);
+
+        throw_if($heldPokemon !== null, fn () => new PokemonOnTradeHoldException($heldPokemon->getDisplayName()));
 
         return $playerPokemon;
     }

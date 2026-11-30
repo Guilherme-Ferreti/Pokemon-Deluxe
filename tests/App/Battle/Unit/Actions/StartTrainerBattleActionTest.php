@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Battle\Actions\StartTrainerBattleAction;
 use App\Battle\Exceptions\BattleAlreadyInProgressException;
 use App\Battle\ValueObjects\OpponentPokemon;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Mechanics\StatsCalculator;
 use App\Pokemon\ValueObjects\NewPokemon;
 use Shared\Enums\BattleLogKind;
@@ -122,3 +123,16 @@ it('refuses to start while another battle is ongoing', function () {
         assertDatabaseCount(Battle::class, 1);
     }
 })->throws(BattleAlreadyInProgressException::class);
+
+it('refuses a chosen pokemon on trade hold', function () {
+    $user    = User::factory()->create();
+    $trainer = Trainer::factory()->create();
+    $team    = TrainerPokemon::factory()->for($trainer)->count(1)->create(['move_slugs' => [Move::factory()->create()->slug]]);
+    $held    = Pokemon::factory()->for($user)->withActiveMoves()->onTradeHold()->create();
+
+    try {
+        new StartTrainerBattleAction()->handle($user, BattleType::TRAINER, $team->all(), $trainer, playerPokemonIds: [$held->id]);
+    } finally {
+        assertDatabaseCount(Battle::class, 0);
+    }
+})->throws(PokemonOnTradeHoldException::class);

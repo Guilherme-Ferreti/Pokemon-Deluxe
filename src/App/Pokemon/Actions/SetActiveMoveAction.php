@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Pokemon\Actions;
 
 use App\Pokemon\Exceptions\MoveNotKnownException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Support\LockKeys;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -36,6 +37,10 @@ final class SetActiveMoveAction
 
     private function setActiveMove(): void
     {
+        $this->pokemon->refresh();
+
+        $this->ensurePokemonIsNotOnTradeHold();
+
         $this->loadKnownMove();
 
         $this->ensureSlotExists();
@@ -65,6 +70,11 @@ final class SetActiveMoveAction
     private function loadKnownMove(): void
     {
         $this->knownMove = $this->pokemon->knownMoves()->whereKey($this->move->id)->first();
+    }
+
+    private function ensurePokemonIsNotOnTradeHold(): void
+    {
+        throw_if($this->pokemon->is_on_trade_hold, fn () => new PokemonOnTradeHoldException($this->pokemon->getDisplayName()));
     }
 
     private function ensureSlotExists(): void

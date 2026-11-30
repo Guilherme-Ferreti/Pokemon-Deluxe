@@ -6,6 +6,7 @@ use App\Inventory\Exceptions\InsufficientInventoryException;
 use App\Pokemon\Actions\TeachTmAction;
 use App\Pokemon\Events\TmTaught;
 use App\Pokemon\Exceptions\MoveAlreadyKnownException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Exceptions\TmRequirementNotMetException;
 use Illuminate\Support\Facades\Event;
 use Shared\Models\InventoryItem;
@@ -104,4 +105,16 @@ it('announces the taught tm', function () {
         TmTaught::class,
         fn (TmTaught $event) => $event->pokemonId === $pokemon->id && $event->userId === $user->id && $event->moveId === $tm->id,
     );
+});
+
+it('refuses a pokemon on trade hold and keeps the tm', function () {
+    $user    = User::factory()->create();
+    $pokemon = Pokemon::factory()->for($user)->onTradeHold()->create(['level' => 30]);
+    $tm      = Move::factory()->plainDamage()->create();
+    $stack   = InventoryItem::factory()->for($user)->tm($tm)->create(['quantity' => 1]);
+
+    expect(fn () => new TeachTmAction()->handle($pokemon, $tm))->toThrow(PokemonOnTradeHoldException::class)
+        ->and($stack->fresh()->quantity)->toBe(1);
+
+    assertDatabaseCount('pokemon_move', 0);
 });

@@ -46,7 +46,7 @@ it('shows the lobby with the stats and the party to pick from', function () {
             ->missing('boxPokemon'));
 });
 
-it('loads the Box pokemon for the picker on request, highest level first, filtered by name', function () {
+it('loads the Box pokemon for the picker on request, highest level first, filtered by name, without pokemon on trade hold', function () {
     $user    = User::factory()->create();
     $pikachu = Species::factory()->create(['name' => 'Pikachu']);
     $eevee   = Species::factory()->create(['name' => 'Eevee']);
@@ -55,6 +55,7 @@ it('loads the Box pokemon for the picker on request, highest level first, filter
     Pokemon::factory()->for($user)->for($eevee)->inBox()->create();
     Pokemon::factory()->for($user)->for($pikachu)->inParty()->create(['party_position' => 1]);
     Pokemon::factory()->for($pikachu)->inBox()->create();
+    Pokemon::factory()->for($user)->for($pikachu)->onTradeHold()->create();
 
     actingAs($user)
         ->get(route('battle-tower.web.index', ['boxSearch' => 'pika']))

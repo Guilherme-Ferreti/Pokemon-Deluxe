@@ -136,6 +136,7 @@ final readonly class BattleTowerIndexPageProps implements ProvidesInertiaPropert
 
         return $this->toPickablePokemonProps(currentUser()->pokemon()
             ->inBox()
+            ->where('is_on_trade_hold', false)
             ->when($search !== '', fn (Builder $query) => $query->whereRelation('species', 'name', 'like', "%{$search}%"))
             ->with('species')
             ->orderByDesc('level')

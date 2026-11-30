@@ -38,7 +38,7 @@ final class SearchBoxQuery
         return Pokemon::query()
             ->whereBelongsTo($user)
             ->with('species:id,slug,name,types,sprites', 'activeMoves:id,name')
-            ->select('pokemon.id', 'pokemon.is_shiny', 'pokemon.gender', 'pokemon.level', 'pokemon.experience', 'pokemon.in_party', 'pokemon.species_id');
+            ->select('pokemon.id', 'pokemon.is_shiny', 'pokemon.gender', 'pokemon.level', 'pokemon.experience', 'pokemon.in_party', 'pokemon.is_on_trade_hold', 'pokemon.species_id');
     }
 
     /**

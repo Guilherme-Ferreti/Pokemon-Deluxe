@@ -7,6 +7,7 @@ use App\BattleTower\Exceptions\PokemonInTowerRunException;
 use App\Pokemon\Actions\ReleasePokemonAction;
 use App\Pokemon\Exceptions\PartyCannotBeEmptyException;
 use App\Pokemon\Exceptions\PokemonLockedException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Shared\Enums\TowerRunStatus;
 use Shared\Models\Battle;
 use Shared\Models\Pokemon;
@@ -91,6 +92,14 @@ it('refuses during a battle', function () {
     Battle::factory()->for($user)->create();
 
     expect(fn () => new ReleasePokemonAction()->handle($pokemon))->toThrow(BattleAlreadyInProgressException::class);
+
+    assertModelExists($pokemon);
+});
+
+it('refuses a pokemon on trade hold', function () {
+    $pokemon = Pokemon::factory()->onTradeHold()->create();
+
+    expect(fn () => new ReleasePokemonAction()->handle($pokemon))->toThrow(PokemonOnTradeHoldException::class);
 
     assertModelExists($pokemon);
 });

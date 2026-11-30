@@ -6,6 +6,7 @@ use App\Battle\Exceptions\BattleAlreadyInProgressException;
 use App\Pokemon\Actions\AddToPartyAction;
 use App\Pokemon\Exceptions\PartyFullException;
 use App\Pokemon\Exceptions\PokemonAlreadyInPartyException;
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use Shared\Models\Battle;
 use Shared\Models\Pokemon;
 use Shared\Models\User;
@@ -45,5 +46,12 @@ it('refuses during a battle', function () {
     Battle::factory()->for($user)->create();
 
     expect(fn () => new AddToPartyAction()->handle($pokemon))->toThrow(BattleAlreadyInProgressException::class)
+        ->and($pokemon->fresh()->in_party)->toBeFalse();
+});
+
+it('refuses a pokemon on trade hold', function () {
+    $pokemon = Pokemon::factory()->onTradeHold()->create();
+
+    expect(fn () => new AddToPartyAction()->handle($pokemon))->toThrow(PokemonOnTradeHoldException::class)
         ->and($pokemon->fresh()->in_party)->toBeFalse();
 });

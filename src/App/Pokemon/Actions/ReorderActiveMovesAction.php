@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Pokemon\Actions;
 
+use App\Pokemon\Exceptions\PokemonOnTradeHoldException;
 use App\Pokemon\Support\LockKeys;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -40,6 +41,10 @@ final class ReorderActiveMovesAction
 
     private function reorderActiveMoves(): void
     {
+        $this->pokemon->refresh();
+
+        $this->ensurePokemonIsNotOnTradeHold();
+
         $this->loadActiveMoveIds();
 
         $this->ensureMoveIdsAreTheActiveMoves();
@@ -61,6 +66,11 @@ final class ReorderActiveMovesAction
             strval(...),
             $this->pokemon->knownMoves()->wherePivotNotNull('slot')->pluck('moves.id')->all(),
         ));
+    }
+
+    private function ensurePokemonIsNotOnTradeHold(): void
+    {
+        throw_if($this->pokemon->is_on_trade_hold, fn () => new PokemonOnTradeHoldException($this->pokemon->getDisplayName()));
     }
 
     private function ensureMoveIdsAreTheActiveMoves(): void

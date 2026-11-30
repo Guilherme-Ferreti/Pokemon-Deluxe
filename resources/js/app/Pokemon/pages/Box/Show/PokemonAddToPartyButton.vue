@@ -1,6 +1,13 @@
 <template>
   <div class="contents">
+    <PokemonTradeHoldButton
+      v-if="page.props.pokemon.isOnTradeHold"
+      test-id="pokemon-add-to-party-button"
+    >
+      Add to party
+    </PokemonTradeHoldButton>
     <Button
+      v-else
       type="button"
       variant="outline"
       data-test="pokemon-add-to-party-button"
@@ -24,6 +31,7 @@ import { useIsRequestRunning } from '@/shared/composables/useIsRequestRunning';
 import PartySwapDialog from '../../../components/PartySwapDialog.vue';
 import { useAddToParty } from '../../../composables/useAddToParty';
 import type { BoxShowPageProps } from '../../../types/page-props/BoxShowPageProps';
+import PokemonTradeHoldButton from './PokemonTradeHoldButton.vue';
 
 const page = usePage<BoxShowPageProps>();
 

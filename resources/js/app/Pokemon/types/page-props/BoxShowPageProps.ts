@@ -64,6 +64,7 @@ export type BoxShowPageProps = {
     pokeball: { name: string; sprite: string | null };
     caughtAt: string;
     isLocked: boolean;
+    isOnTradeHold: boolean;
     isInTowerRun: boolean;
     inParty: boolean;
   };

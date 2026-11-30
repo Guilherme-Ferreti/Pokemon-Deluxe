@@ -1,5 +1,12 @@
 <template>
-  <Tooltip v-if="page.props.pokemon.isLocked">
+  <PokemonTradeHoldButton
+    v-if="page.props.pokemon.isOnTradeHold"
+    class="@xl/hero:ml-auto"
+    test-id="pokemon-release-dialog__open-button"
+  >
+    Release
+  </PokemonTradeHoldButton>
+  <Tooltip v-else-if="page.props.pokemon.isLocked">
     <TooltipTrigger as-child>
       <span
         class="@xl/hero:ml-auto"
@@ -105,6 +112,7 @@ import {
 import { useIsRequestRunning } from '@/shared/composables/useIsRequestRunning';
 import { route } from '@/shared/types/helpers/route';
 import type { BoxShowPageProps } from '../../../types/page-props/BoxShowPageProps';
+import PokemonTradeHoldButton from './PokemonTradeHoldButton.vue';
 
 const releaseButtonClass =
   'border-destructive/50 text-destructive hover:bg-destructive/10 hover:text-destructive dark:border-destructive/60';

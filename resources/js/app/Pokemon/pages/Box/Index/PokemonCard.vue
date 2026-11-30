@@ -11,6 +11,15 @@
     >
       In party
     </Badge>
+    <Badge
+      v-else-if="pokemon.isOnTradeHold"
+      variant="outline"
+      class="absolute -top-2 -right-2 bg-background shadow-sm"
+      :data-test="`pokemon-${pokemon.id}-card__trade-hold-indicator`"
+    >
+      <IconArrowsExchange />
+      On trade
+    </Badge>
     <div class="grid grid-cols-[auto_1fr] gap-2">
       <SpeciesSprite
         :url="pokemon.frontSprite"
@@ -79,11 +88,19 @@
               <DropdownMenuItem
                 v-else
                 :data-test="`pokemon-${pokemon.id}-card__add-to-party-button`"
-                :disabled="isRequestRunning"
+                :disabled="pokemon.isOnTradeHold || isRequestRunning"
                 @select="addToParty"
               >
                 <IconCirclePlus />
-                Add to party
+                <span class="flex flex-col">
+                  Add to party
+                  <span
+                    v-if="pokemon.isOnTradeHold"
+                    class="text-xs text-muted-foreground"
+                  >
+                    On trade hold until the trade is over
+                  </span>
+                </span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -158,6 +175,7 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 import {
+  IconArrowsExchange,
   IconBook,
   IconCircleMinus,
   IconCirclePlus,
