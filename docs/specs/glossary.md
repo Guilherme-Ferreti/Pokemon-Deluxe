@@ -153,7 +153,7 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
 | Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |
 | Badge | a `TrainerVictory` against a gym leader, `badge_name` | |
-| Payout | `payout`, `TrainerPayoutCalculator` | Full money for beating a trainer; reduced when the player outlevels it. |
+| Payout | `payout`, `TrainerPayoutCalculator::payout()`, `game.trainers.min_payout_ratio` | Full money for beating a trainer; reduced when the player outlevels it, never below 10%. |
 | Elite Four run | `EliteFourRun`, `stage` 1–5 | Stage 5 is the Champion. |
 | Battle Tower run | `TowerRun`, `floor` | `floor` is the next floor to fight. |
 | Checkpoint | `TowerFloorCalculator::isCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |

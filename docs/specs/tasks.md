@@ -2141,7 +2141,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.3 Payout
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the money formula.
 
@@ -2150,6 +2150,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 **Tests:** every row of the Spec 6 table, plus the 10% floor.
 
 **Done when:** tests pass.
+
+- As built: the ratio is trainer average ÷ field average, kept between `game.trainers.min_payout_ratio` and 1, and the result is rounded down (₽ 1,000 at Lv 20 vs Lv 30 pays ₽ 666). A field average of 0 or less pays in full. The new `trainers` block in `config/game.php` holds only `min_payout_ratio` for now; `champion_prize` and `explore_payout_per_level` come with their tasks. This is the first class of the new `App\Trainers` domain.
 
 ### 6.4 Battles against trainers
 

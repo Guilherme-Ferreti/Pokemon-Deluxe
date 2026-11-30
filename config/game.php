@@ -146,4 +146,8 @@ return [
             'items' => [['item_type' => 'special-item', 'slug' => 'boost-stone', 'quantity' => 1]],
         ],
     ],
+
+    'trainers' => [
+        'min_payout_ratio' => 0.1, // Least share of a trainer's full payout a win pays, however much the player outlevels it (0.1 = 10%).
+    ],
 ];
