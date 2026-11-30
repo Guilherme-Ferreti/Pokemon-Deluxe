@@ -8,6 +8,7 @@ use App\Trading\Filters\SearchTradeListingsFilters;
 use App\Trading\Queries\RecentTradesQuery;
 use App\Trading\Queries\SearchTradeListingsQuery;
 use App\Trading\Support\TradeCandidateDescriber;
+use App\Trading\Support\TradeListingCardDescriber;
 use App\Trading\Support\TradeOfferDescriber;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
@@ -15,7 +16,6 @@ use Inertia\Inertia;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
 use Shared\Helpers\AppHelper;
-use Shared\Helpers\PokemonDetailsHelper;
 use Shared\Models\Pokemon;
 use Shared\Models\TradeListing;
 
@@ -58,13 +58,7 @@ final readonly class TradeMarketIndexPageProps implements ProvidesInertiaPropert
             ->paginate((int) config('game.trading.market_page_size'))
             ->withQueryString();
 
-        return AppHelper::paginatorToArray($listings, fn (TradeListing $listing) => [
-            'id'         => $listing->id,
-            'pokemon'    => PokemonDetailsHelper::toProp($listing->pokemon),
-            'sellerName' => $listing->user->name,
-            'offerCount' => $listing->pending_offers_count ?? 0,
-            'timeLeft'   => now()->diffForHumans($listing->expires_at, CarbonInterface::DIFF_ABSOLUTE),
-        ]);
+        return AppHelper::paginatorToArray($listings, new TradeListingCardDescriber()->describe(...));
     }
 
     private function listableSearch(Request $request): ?string

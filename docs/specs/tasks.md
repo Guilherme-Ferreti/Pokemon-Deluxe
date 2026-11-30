@@ -2715,17 +2715,19 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 ### 8.3 Profile data
 
-- [ ] Done
+- [x] Done
 
 **Goal:** what a profile shows.
 
 **Build:**
-- `App\Social\Queries\PlayerProfileQuery::get(User $user)`: name, join date, Pokédex count (distinct species owned now) and total species (every species row, Megas, G-Max and forms included: 1,330 today), shiny count (owned now), best Battle Tower floor, badges per region with Elite Four and Champion status (Spec 6's `TrainerVictory`), and open trade listings (Spec 7).
+- `App\Social\Queries\PlayerProfileQuery::get(User $user)` (built as `PlayerProfileDescriber`, see As built): name, join date, Pokédex count (distinct species owned now) and total species (every species row, Megas, G-Max and forms included: 1,330 today), shiny count (owned now), best Battle Tower floor, badges per region with Elite Four and Champion status (Spec 6's `TrainerVictory`), and open trade listings (Spec 7).
 - Badges, Tower and listings show as empty until those specs are built.
 
 **Tests:** each number for a seeded player; a traded-away Pokémon no longer counts.
 
 **Done when:** tests pass.
+
+- As built: Query classes must return a `Builder` (`.ai/rules/queries.md`) and a profile is a bundle of numbers and lists, so it is `App\Social\Support\PlayerProfileDescriber::describe(User): array` (like `MissionRewardDescriber`) instead of `PlayerProfileQuery::get()`. It returns `id`, `name`, `joinedAt`, `pokedexCount` (distinct `species_id` owned now), `speciesCount` (every `species` row), `shinyCount` (owned now), `bestTowerFloor` (`users.best_tower_floor`), `regions` (every `Region`, each with `badges` in gym order as `{name: badge_name, isEarned}`, `hasBeatenEliteFour` (every Elite Four member of the region beaten) and `isChampion` (the region's champion beaten), all from `TrainerVictory`) and `listings` (the player's open, unexpired listings as market card props). Specs 6 and 7 are built, so badges, Tower and listings already hold real data. The market's listing card mapping moved to `App\Trading\Support\TradeListingCardDescriber` so both pages share it.
 
 ### 8.4 Profile page
 
@@ -2736,7 +2738,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 **Mock-up:** `docs/mockups/profile.html` (all states)
 
 **Build:**
-- Route `GET /players/{user}` named `social.web.players.show` → `PlayerController@show` with `PlayerShowPageProps` from `PlayerProfileQuery`. Visible to every logged-in player.
+- Route `GET /players/{user}` named `social.web.players.show` → `PlayerController@show` with `PlayerShowPageProps` from `PlayerProfileDescriber`. Visible to every logged-in player.
 - Every player name in the app (captures feed, recent trades, listings, offers, notifications) links here.
 - The sidebar user menu gets "My profile".
 
