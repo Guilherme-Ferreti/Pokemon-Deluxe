@@ -189,6 +189,7 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Tradeable check | `TradeabilityChecker`, `UntradeableReason`, `PokemonNotTradeableException` | Whether a Pokémon can be listed or offered, and why not. |
 | Make an offer | `MakeOfferAction`, `OfferedItem` | Puts the offered Pokémon on hold and sets the items aside. |
 | Release an offer | `ReleaseOfferAction`, `WithdrawOfferAction`, `DeclineOfferAction` | Gives an offer's Pokémon and items back and closes it. |
+| Accept an offer | `AcceptOfferAction`, `TradeCompleted`, `TradeBoxFullException`, `AdvanceMissionsOnTradeCompleted` | Swaps the Pokémon, moves the items and declines the other offers. |
 | On trade hold | `is_on_trade_hold`, `isOnTradeHold`, `Pokemon::tradeable()`, `PokemonFactory::onTradeHold()`, `PokemonOnTradeHoldException`, `ensurePokemonIsNotOnTradeHold()`, `PokemonTradeHoldButton` | The Pokémon is in a listing or offer and can't be used. |
 | Accept / decline / withdraw / cancel / expire | `AcceptOfferAction`, `DeclineOfferAction`, `WithdrawOfferAction`, `CancelListingAction`, `ExpireListingAction` | |
 | Notification | Laravel database notifications, `Shared\Base\GameNotification`, `App\Trading\Notifications\*` (`OfferReceived`, `OfferAccepted`, `OfferDeclined`, `ListingTraded`, `ListingExpired`), `NotificationBell`, `notifications.unreadCount`, `MarkAllNotificationsAsReadAction` | Shown under the bell. |

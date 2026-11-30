@@ -2518,7 +2518,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.6 Accept an offer
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the trade happens.
 
@@ -2532,6 +2532,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** owners swapped and everything kept; items moved; other offers declined and returned; Box full refused for each side; second accept refused; event and notifications.
 
 **Done when:** tests pass.
+
+- As built: the action locks the listing row, then the offer row, then both players' rows (in ID order). Box room counts what each player owns after the swap (the seller gives 1 and gets the offer's Pokémon; the offerer gives the offer's Pokémon and gets 1), so only an items-only offer can fill the offerer's Box. `TradeBoxFullException` reads "Your Box is full, so this trade can't happen." for the seller (who accepts) and "Misty's Box is full, so this trade can't happen." for the offerer. Both sides' Pokémon change `user_id` only, keep `original_user_id`, moves, level, boost and shine, and land in the Box off hold; items go to the seller through `AddInventoryItemAction` (a full stack refuses the whole trade). Other pending offers go through `DeclineOfferAction`, which notifies each of their offerers. `App\Trading\Events\TradeCompleted` (`listingId`, `offerId`, `sellerId`, `offererId`) is heard by `App\Missions\Listeners\AdvanceMissionsOnTradeCompleted`, which advances `MAKE_TRADES` for both players. "Seller only" is enforced by the controller in 7.11, like withdraw and decline. The seller gets no notification, since they accepted it themselves; `ListingTraded` (7.3) stays unused for now.
 
 ### 7.7 Cancel and expire listings
 
