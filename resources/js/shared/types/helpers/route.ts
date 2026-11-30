@@ -39,6 +39,8 @@ type RouteParameters = {
   'missions.web.reroll': {
     userMission: string | number;
   };
+  'notifications.web.index': never;
+  'notifications.web.read': never;
   'pokemon.web.party': never;
   'pokemon.web.party.reorder': never;
   'pokemon.web.box.index': never;
@@ -167,6 +169,8 @@ const routes = {
   'missions.web.index': 'missions',
   'missions.web.claim': 'missions/{userMission}/claim',
   'missions.web.reroll': 'missions/{userMission}/reroll',
+  'notifications.web.index': 'notifications',
+  'notifications.web.read': 'notifications/read',
   'pokemon.web.party': 'your-pokemon/party',
   'pokemon.web.party.reorder': 'your-pokemon/party/order',
   'pokemon.web.box.index': 'your-pokemon/box',

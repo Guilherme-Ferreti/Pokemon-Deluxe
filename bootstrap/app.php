@@ -32,6 +32,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
                 Route::name('missions.web.')->group(base_path('src/App/Missions/Http/Web/routes.php'));
 
+                Route::name('notifications.web.')->group(base_path('src/App/Notifications/Http/Web/routes.php'));
+
                 Route::name('pokemon.web.')->group(base_path('src/App/Pokemon/Http/Web/routes.php'));
 
                 Route::name('public.web.')->group(base_path('src/App/Public/Http/Web/routes.php'));

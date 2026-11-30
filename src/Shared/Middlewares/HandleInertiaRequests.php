@@ -55,6 +55,9 @@ final class HandleInertiaRequests extends Middleware
             'missions' => fn (): ?array => $request->user() === null ? null : [
                 'claimableCount' => new ClaimableMissionsQuery()->handle($request->user())->count(),
             ],
+            'notifications' => fn (): ?array => $request->user() === null ? null : [
+                'unreadCount' => $request->user()->unreadNotifications()->count(),
+            ],
         ];
     }
 

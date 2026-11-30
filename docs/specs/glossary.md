@@ -187,7 +187,7 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Listing fee | `fee`, `game.trading.listing_fee` | ₽ 500, refunded on expiry. |
 | On trade hold | `is_on_trade_hold`, `isOnTradeHold`, `Pokemon::tradeable()`, `PokemonFactory::onTradeHold()`, `PokemonOnTradeHoldException`, `ensurePokemonIsNotOnTradeHold()`, `PokemonTradeHoldButton` | The Pokémon is in a listing or offer and can't be used. |
 | Accept / decline / withdraw / cancel / expire | `AcceptOfferAction`, `DeclineOfferAction`, `WithdrawOfferAction`, `CancelListingAction`, `ExpireListingAction` | |
-| Notification | Laravel database notifications | Shown under the bell. |
+| Notification | Laravel database notifications, `Shared\Base\GameNotification`, `App\Trading\Notifications\*` (`OfferReceived`, `OfferAccepted`, `OfferDeclined`, `ListingTraded`, `ListingExpired`), `NotificationBell`, `notifications.unreadCount`, `MarkAllNotificationsAsReadAction` | Shown under the bell. |
 | Player / profile | `User`, `PlayerProfileQuery`, `/players/{user}` | Another person playing. Not an NPC trainer. |
 | Latest captures | `CaptureFeedEntry`, `LatestCapturesQuery` | Notable catches and hatches, recorded at catch time. |
 | Notable capture | `NotableCaptureChecker` | Shiny, legendary, mythical or level 60+. |

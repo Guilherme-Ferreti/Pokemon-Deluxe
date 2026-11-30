@@ -2458,7 +2458,7 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 
 ### 7.3 Notifications
 
-- [ ] Done
+- [x] Done
 
 **Goal:** a reusable notification bell.
 
@@ -2478,6 +2478,8 @@ Read [07-trading.md](07-trading.md) first, including its "Details" section. Trad
 **Tests:** feature tests for the shared count and both routes.
 
 **Done when:** the bell works with a test notification.
+
+- As built: every notification extends the new abstract `Shared\Base\GameNotification` (database channel; `message()`, `routeName()`, `routeParameters()`), so missions and other features can reuse it; an `arch()` rule keeps `App\*\Notifications` final and extending it. The link is stored as a route name and parameters, not a URL, and `GET /notifications` turns it into a `url` (null while the route doesn't exist yet: the trading pages come in 7.11 and 7.12). Messages: "Misty made an offer on your Shiny Gible" (→ `trading.web.listings.show`), "Erika accepted your offer for Shiny Gible", "Erika declined your offer for Shiny Gible", "Your Shiny Gible was traded to Misty" (`ListingTraded` takes the accepted offer), "Your Shiny Gible listing expired. ₽ 500 refunded." (→ `trading.web.mine?tab=history`). The routes live in a new `Notifications` domain: `NotificationsController@index` returns JSON (`id`, `message`, `url`, `isRead`, `timeAgo` such as "just now", "2 hours ago", "yesterday"), the latest `game.notifications.list_size` (20); `MarkNotificationsAsReadController` runs `MarkAllNotificationsAsReadAction` and redirects back. The migration uses `uuidMorphs` (users have UUIDs). `NotificationBell` (in `shared/components/layout/`) sits at the top right of `AuthenticatedLayout`, on the breadcrumbs row: a ghost bell button with the unread count (hidden at 0, "99+" above 99), and a `Popover` on every screen size (as in the mock-up, no `Sheet`) that loads the list when opened with a skeleton, shows unread dots, "Mark all as read" while any are unread, and "No notifications yet".
 
 ### 7.4 List a Pokémon
 

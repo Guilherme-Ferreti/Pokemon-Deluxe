@@ -14,6 +14,7 @@ use Illuminate\Support\ServiceProvider;
 use Inertia\ProvidesInertiaProperties;
 use Shared\Base\Controller;
 use Shared\Base\DomainException;
+use Shared\Base\GameNotification;
 use Shared\Helpers\RandomHelper;
 use Shared\Interfaces\Filter;
 use Shared\Interfaces\ValueObject;
@@ -125,6 +126,12 @@ arch('Events')
     ->toExtendNothing()
     ->toUseTrait(Dispatchable::class)
     ->toImplement(ShouldDispatchAfterCommit::class);
+
+arch('Notifications')
+    ->expect('App\*\Notifications')
+    ->toBeClasses()
+    ->toBeFinal()
+    ->toExtend(GameNotification::class);
 
 arch('Listeners')
     ->expect('App\*\Listeners')

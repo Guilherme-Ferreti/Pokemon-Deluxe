@@ -43,6 +43,9 @@ declare module '@inertiajs/core' {
       missions: {
         claimableCount: number;
       } | null;
+      notifications: {
+        unreadCount: number;
+      } | null;
       [key: string]: unknown;
     };
     flashDataType: {

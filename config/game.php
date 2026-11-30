@@ -178,4 +178,8 @@ return [
         'max_offer_items'        => 10,  // Most different items one offer can hold.
         'looking_for_max_length' => 200, // Most characters in a listing's "Looking for" text.
     ],
+
+    'notifications' => [
+        'list_size' => 20, // Most recent notifications the bell lists.
+    ],
 ];
