@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 use App\Battle\Events\BattleEnded;
 use App\Pokemon\Mechanics\StatsCalculator;
+use App\Trainers\Events\BadgeEarned;
 use App\Trainers\Listeners\PayOutOnBattleEnded;
+use Illuminate\Support\Facades\Event;
 use Shared\Enums\BattleLogKind;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\BattleType;
 use Shared\Enums\PokemonGender;
 use Shared\Enums\PokemonType;
+use Shared\Enums\Region;
 use Shared\Enums\TrainerRole;
 use Shared\Models\Battle;
 use Shared\Models\Trainer;
@@ -171,3 +174,50 @@ it('pays nothing and records nothing for a loss, a run or an Elite Four battle',
     'run'        => [BattleType::TRAINER, BattleStatus::FORFEITED],
     'elite four' => [BattleType::ELITE_FOUR, BattleStatus::WON],
 ]);
+
+it('gives the badge on the first gym win and counts the region badges', function () {
+    Event::fake([BadgeEarned::class]);
+
+    $user         = User::factory()->withMoney(0)->create();
+    $beatenLeader = Trainer::factory()->gymLeader(Region::JOHTO, position: 1)->create();
+    $leader       = Trainer::factory()->gymLeader(Region::JOHTO, position: 2)->create(['payout' => 3_000]);
+    $otherRegion  = Trainer::factory()->gymLeader(Region::KANTO, position: 1)->create();
+    TrainerVictory::factory()->for($user)->for($beatenLeader)->create();
+    TrainerVictory::factory()->for($user)->for($otherRegion)->create();
+
+    new PayOutOnBattleEnded()->handle(($this->endedBattle)($user, $leader, BattleType::GYM, BattleStatus::WON, new BattleSide([
+        ($this->combatant)(30, hasEnteredField: true, pokemonId: 'pokemon-1'),
+    ], 0), new BattleSide([
+        ($this->combatant)(30, hasEnteredField: true),
+    ], 0)));
+
+    assertDatabaseCount(TrainerVictory::class, 3);
+
+    expect($user->fresh()?->money)->toBe(3_000);
+
+    Event::assertDispatchedTimes(BadgeEarned::class, 1);
+    Event::assertDispatched(BadgeEarned::class, fn (BadgeEarned $event) => $event->userId === $user->id
+        && $event->leaderId === $leader->id
+        && $event->region === Region::JOHTO
+        && $event->regionBadgeCount === 2);
+});
+
+it('pays a gym rematch without a new badge', function () {
+    Event::fake([BadgeEarned::class]);
+
+    $user   = User::factory()->withMoney(0)->create();
+    $leader = Trainer::factory()->gymLeader()->create(['payout' => 2_000]);
+    TrainerVictory::factory()->for($user)->for($leader)->create(['wins' => 1]);
+
+    new PayOutOnBattleEnded()->handle(($this->endedBattle)($user, $leader, BattleType::GYM, BattleStatus::WON, new BattleSide([
+        ($this->combatant)(30, hasEnteredField: true, pokemonId: 'pokemon-1'),
+    ], 0), new BattleSide([
+        ($this->combatant)(30, hasEnteredField: true),
+    ], 0)));
+
+    assertDatabaseCount(TrainerVictory::class, 1);
+
+    expect($user->fresh()?->money)->toBe(2_000);
+
+    Event::assertNotDispatched(BadgeEarned::class);
+});

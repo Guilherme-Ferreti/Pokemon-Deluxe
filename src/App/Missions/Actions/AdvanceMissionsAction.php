@@ -141,6 +141,6 @@ final class AdvanceMissionsAction
 
     private function isReachGoal(): bool
     {
-        return in_array($this->goal, [MissionGoal::REACH_LEVEL, MissionGoal::REACH_BOOST], true);
+        return in_array($this->goal, [MissionGoal::REACH_LEVEL, MissionGoal::REACH_BOOST, MissionGoal::EARN_REGION_BADGES], true);
     }
 }

@@ -2245,18 +2245,20 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.8 Gyms and badges
 
-- [ ] Done
+- [x] Done
 
 **Goal:** challenge gym leaders and earn badges.
 
 **Build:**
 - `App\Trainers\Actions\ChallengeGymAction::handle(User $user, Trainer $leader, array $pokemonIds): Battle`: only `GYM_LEADER`; `$pokemonIds` must be 1 to as many party Pokémon as the leader has, never more (`App\Trainers\Exceptions\GymTeamSizeException`), in the chosen order. Fewer is allowed (the page confirms it first); starts a `GYM` battle.
-- A badge is a `TrainerVictory` against a gym leader. `App\Trainers\Queries\BadgesQuery::forRegion(User $user, Region $region)`.
+- A badge is a `TrainerVictory` against a gym leader. `App\Trainers\Queries\BadgesQuery::handle(User $user, Region $region)`.
 - A won gym battle (`BattleEnded`): pays (task 6.5) and, on the first win, dispatches `BadgeEarned` (region, leader) for missions (`BEAT_GYM`, `EARN_REGION_BADGES`).
 
 **Tests:** more Pokémon than the leader refused; fewer allowed; none refused; non-party Pokémon refused; first win gives the badge and the event once; rematch pays but no new badge.
 
 **Done when:** tests pass.
+
+- As built: `ChallengeGymAction` refuses other roles with `NotAGymLeaderException`, 0 or more Pokémon than the leader's team with `GymTeamSizeException` ("Choose 1 to 3 Pokémon for this gym.") and Pokémon outside the party with `GymPokemonNotInPartyException`; the same Pokémon twice is an `InvalidArgumentException` (the request validates `distinct` in task 6.9). It starts the battle through `StartTrainerBattleAction` with `playerPokemonIds` in the chosen order. `BadgesQuery::handle()` (Query classes use `handle()`) returns the player's `TrainerVictory` rows against the region's gym leaders. `PayOutOnBattleEnded` records the victory as before and, when it is the first win against a gym leader, dispatches `App\Trainers\Events\BadgeEarned` (`userId`, `leaderId`, `region`, `regionBadgeCount`) after its transaction. `App\Missions\Listeners\AdvanceMissionsOnBadgeEarned` adds 1 to `BEAT_GYM` and sets `EARN_REGION_BADGES` to `regionBadgeCount`, which `AdvanceMissionsAction` now treats like the reach goals (progress is the best region's count, not a sum).
 
 ### 6.9 Gyms page
 

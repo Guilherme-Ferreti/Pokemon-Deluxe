@@ -6,10 +6,14 @@ namespace App\Trainers\Listeners;
 
 use App\Battle\Events\BattleEnded;
 use App\Economy\Actions\AddMoneyAction;
+use App\Trainers\Events\BadgeEarned;
 use App\Trainers\Mechanics\TrainerPayoutCalculator;
+use App\Trainers\Queries\BadgesQuery;
 use Illuminate\Support\Facades\DB;
+use LogicException;
 use Shared\Enums\BattleLogKind;
 use Shared\Enums\BattleType;
+use Shared\Enums\TrainerRole;
 use Shared\Models\Battle;
 use Shared\Models\Trainer;
 use Shared\Models\TrainerVictory;
@@ -26,9 +30,10 @@ final class PayOutOnBattleEnded
             return;
         }
 
-        DB::transaction(function () use ($event): void {
+        $user = User::query()->findOrFail($event->userId);
+
+        $newBadgeLeader = DB::transaction(function () use ($event, $user): ?Trainer {
             $battle = Battle::query()->whereKey($event->battleId)->lockForUpdate()->firstOrFail();
-            $user   = User::query()->findOrFail($event->userId);
 
             $payout = new TrainerPayoutCalculator()->payout(
                 fullPayout: $battle->state->trainerPayout,
@@ -44,10 +49,19 @@ final class PayOutOnBattleEnded
                 ])]);
             }
 
-            if ($event->trainerId !== null) {
-                $this->recordVictory($user, Trainer::query()->findOrFail($event->trainerId));
+            if ($event->trainerId === null) {
+                return null;
             }
+
+            $trainer    = Trainer::query()->findOrFail($event->trainerId);
+            $isFirstWin = $this->recordVictory($user, $trainer);
+
+            return $isFirstWin && $trainer->role === TrainerRole::GYM_LEADER ? $trainer : null;
         });
+
+        if ($newBadgeLeader !== null) {
+            $this->dispatchBadgeEarned($user, $newBadgeLeader);
+        }
     }
 
     /**
@@ -70,7 +84,7 @@ final class PayOutOnBattleEnded
         return array_sum(array_map(fn (Combatant $combatant) => $combatant->level, $combatants)) / count($combatants);
     }
 
-    private function recordVictory(User $user, Trainer $trainer): void
+    private function recordVictory(User $user, Trainer $trainer): bool
     {
         $victory = TrainerVictory::query()->firstOrCreate(
             ['user_id' => $user->id, 'trainer_id' => $trainer->id],
@@ -78,5 +92,14 @@ final class PayOutOnBattleEnded
         );
 
         $victory->increment('wins');
+
+        return $victory->wasRecentlyCreated;
+    }
+
+    private function dispatchBadgeEarned(User $user, Trainer $leader): void
+    {
+        $region = $leader->region ?? throw new LogicException("Gym leader [{$leader->id}] has no region.");
+
+        BadgeEarned::dispatch($user->id, $leader->id, $region, new BadgesQuery()->handle($user, $region)->count());
     }
 }

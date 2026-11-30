@@ -159,7 +159,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Battle in progress notice | `BattleInProgressNotice` (`description`) | The card that links back to an ongoing battle on pages that start one. |
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
 | Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |
-| Badge | a `TrainerVictory` against a gym leader, `badge_name` | |
+| Badge | a `TrainerVictory` against a gym leader, `badge_name`, `BadgesQuery`, `BadgeEarned` (`regionBadgeCount`), `AdvanceMissionsOnBadgeEarned` | Earned on the first win against a leader; rematches pay but give no new badge. |
+| Challenge a gym | `ChallengeGymAction`, `NotAGymLeaderException`, `GymTeamSizeException`, `GymPokemonNotInPartyException` | A `GYM` battle with 1 to as many party Pokémon as the leader brings, in the chosen order. |
 | Payout | `payout`, `TrainerPayoutCalculator::payout()`, `fullExplorePayout()`, `BattleState::$trainerPayout`, `game.trainers.min_payout_ratio`, `explore_payout_per_level` | Full money for beating a trainer; reduced when the player outlevels it, never below 10%. A trainer met while exploring pays ₽ 100 per level of its team's average level. |
 | Trainer team roll | `TrainerTeamRoller::roll()` | A random NPC team from given species, levels and boost, with base moves (Battle Tower). |
 | Elite Four run | `EliteFourRun`, `stage` 1–5 | Stage 5 is the Champion. |
