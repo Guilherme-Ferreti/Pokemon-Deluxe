@@ -38,8 +38,8 @@
           <button
             type="button"
             class="flex h-full w-full flex-col items-center gap-1 rounded-lg border bg-card p-3 text-center text-sm transition-colors not-disabled:hover:bg-muted disabled:opacity-50"
-            :disabled="pokemon.unlistableReason !== null"
-            :title="pokemon.unlistableReason ?? undefined"
+            :disabled="pokemon.untradeableReason !== null"
+            :title="pokemon.untradeableReason ?? undefined"
             :data-test="`trade-listing-picker-dialog__pokemon-${pokemon.id}-button`"
             @click="$emit('pick', pokemon)"
           >
@@ -61,7 +61,7 @@
               :data-test="`trade-listing-picker-dialog__pokemon-${pokemon.id}-status`"
             >
               {{
-                pokemon.unlistableReason ??
+                pokemon.untradeableReason ??
                 `Lv ${pokemon.level} · +${pokemon.boost}`
               }}
             </span>

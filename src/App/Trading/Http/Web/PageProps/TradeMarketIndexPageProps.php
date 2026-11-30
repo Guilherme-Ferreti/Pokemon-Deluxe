@@ -4,32 +4,24 @@ declare(strict_types=1);
 
 namespace App\Trading\Http\Web\PageProps;
 
-use App\BattleTower\Queries\ActiveTowerRunQuery;
-use App\Trading\Enums\UntradeableReason;
 use App\Trading\Filters\SearchTradeListingsFilters;
-use App\Trading\Mechanics\TradeabilityChecker;
-use App\Trading\Queries\ListablePokemonQuery;
 use App\Trading\Queries\RecentTradesQuery;
 use App\Trading\Queries\SearchTradeListingsQuery;
+use App\Trading\Support\TradeCandidateDescriber;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
-use Shared\Enums\PokemonGender;
-use Shared\Enums\PokemonType;
 use Shared\Helpers\AppHelper;
 use Shared\Helpers\ItemHelper;
 use Shared\Helpers\PokemonDetailsHelper;
-use Shared\Models\Battle;
 use Shared\Models\Pokemon;
-use Shared\Models\TowerRun;
 use Shared\Models\TradeListing;
 use Shared\Models\TradeOfferItem;
 
 /**
  * @phpstan-type TradedPokemonProp array{name: string, level: int, boost: int, isShiny: bool}
- * @phpstan-type ListablePokemonProp array{id: string, name: string, gender: PokemonGender, portrait: string|null, isShiny: bool, level: int, boost: int, types: list<PokemonType>, unlistableReason: string|null}
  * @phpstan-type RecentTradeProp array{id: string, sellerName: string, buyerName: string|null, listedPokemon: TradedPokemonProp, offeredPokemon: list<TradedPokemonProp>, offeredItems: list<string>, tradedAgo: string}
  */
 final readonly class TradeMarketIndexPageProps implements ProvidesInertiaProperties
@@ -44,7 +36,7 @@ final readonly class TradeMarketIndexPageProps implements ProvidesInertiaPropert
         return [
             'listings'        => fn () => $this->getListingsProp($filters),
             'recentTrades'    => $this->getRecentTradesProp(...),
-            'listablePokemon' => Inertia::optional(fn () => $this->getListablePokemonProp($context->request)),
+            'listablePokemon' => Inertia::optional(fn () => new TradeCandidateDescriber()->describePokemon(currentUser(), $this->listableSearch($context->request))),
             'listingRules'    => [
                 'fee'                 => (int) config('game.trading.listing_fee'),
                 'days'                => (int) config('game.trading.listing_days'),
@@ -76,45 +68,11 @@ final readonly class TradeMarketIndexPageProps implements ProvidesInertiaPropert
         ]);
     }
 
-    /**
-     * @return list<ListablePokemonProp>
-     */
-    private function getListablePokemonProp(Request $request): array
+    private function listableSearch(Request $request): ?string
     {
-        $user   = currentUser();
         $search = $request->string('listableSearch')->trim()->value();
 
-        $ongoingBattle    = $user->battles()->ongoing()->first();
-        $activeTowerRun   = new ActiveTowerRunQuery()->handle($user)->first();
-        $isPartyAtMinimum = $user->pokemon()->inParty()->count() <= 1;
-
-        return array_values(new ListablePokemonQuery()
-            ->handle($user, $search === '' ? null : $search)
-            ->limit((int) config('game.trading.listing_picker_size'))
-            ->get()
-            ->map(fn (Pokemon $pokemon) => [
-                'id'               => $pokemon->id,
-                'name'             => $pokemon->getDisplayName(),
-                'gender'           => $pokemon->gender,
-                'portrait'         => $pokemon->getDisplayPortrait(),
-                'isShiny'          => $pokemon->is_shiny,
-                'level'            => $pokemon->level,
-                'boost'            => $pokemon->boost,
-                'types'            => array_values($pokemon->species->types->all()),
-                'unlistableReason' => $this->unlistableReason($pokemon, $ongoingBattle, $activeTowerRun, $isPartyAtMinimum),
-            ])
-            ->all());
-    }
-
-    private function unlistableReason(Pokemon $pokemon, ?Battle $ongoingBattle, ?TowerRun $activeTowerRun, bool $isPartyAtMinimum): ?string
-    {
-        $untradeableReason = new TradeabilityChecker()->check($pokemon, $ongoingBattle, $activeTowerRun);
-
-        if ($untradeableReason instanceof UntradeableReason) {
-            return $untradeableReason->label();
-        }
-
-        return $pokemon->in_party && $isPartyAtMinimum ? 'Last in party' : null;
+        return $search === '' ? null : $search;
     }
 
     /**

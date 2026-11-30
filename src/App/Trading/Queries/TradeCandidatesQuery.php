@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Shared\Models\Pokemon;
 use Shared\Models\User;
 
-final class ListablePokemonQuery
+final class TradeCandidatesQuery
 {
     /**
      * @return Builder<Pokemon>

@@ -16,3 +16,7 @@ export type ListingRules = {
   days: number;
   lookingForMaxLength: number;
 };
+
+export type TradeCandidatePokemon = PokemonToList & {
+  untradeableReason: string | null;
+};

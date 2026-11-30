@@ -108,6 +108,24 @@ type RouteParameters = {
   };
   'trading.web.index': never;
   'trading.web.listings.store': never;
+  'trading.web.listings.show': {
+    listing: string | number;
+  };
+  'trading.web.listings.destroy': {
+    listing: string | number;
+  };
+  'trading.web.offers.store': {
+    listing: string | number;
+  };
+  'trading.web.offers.destroy': {
+    offer: string | number;
+  };
+  'trading.web.offers.accept': {
+    offer: string | number;
+  };
+  'trading.web.offers.decline': {
+    offer: string | number;
+  };
   'storage.local.upload': {
     path: string | number;
   };
@@ -209,5 +227,11 @@ const routes = {
   'trainers.web.gyms.challenge': 'gyms/{trainer}/challenge',
   'trading.web.index': 'trading',
   'trading.web.listings.store': 'trading/listings',
+  'trading.web.listings.show': 'trading/listings/{listing}',
+  'trading.web.listings.destroy': 'trading/listings/{listing}',
+  'trading.web.offers.store': 'trading/listings/{listing}/offers',
+  'trading.web.offers.destroy': 'trading/offers/{offer}',
+  'trading.web.offers.accept': 'trading/offers/{offer}/accept',
+  'trading.web.offers.decline': 'trading/offers/{offer}/decline',
   'storage.local.upload': 'storage/{path}',
 };

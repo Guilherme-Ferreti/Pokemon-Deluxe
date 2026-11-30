@@ -20,10 +20,15 @@
       "
       :data-test="`trade-listing-${listing.id}-card__name`"
     >
-      <PokemonDisplayName
-        :name="listing.pokemon.name"
-        :gender="listing.pokemon.gender"
-      />
+      <Link
+        class="hover:underline"
+        :href="listingUrl"
+      >
+        <PokemonDisplayName
+          :name="listing.pokemon.name"
+          :gender="listing.pokemon.gender"
+        />
+      </Link>
     </p>
     <div class="flex flex-wrap justify-center gap-1">
       <Badge
@@ -56,21 +61,36 @@
       </span>
       <span>{{ listing.timeLeft }} left</span>
     </div>
-    <PokemonDetailsDialog :pokemon="listing.pokemon">
+    <div class="mt-auto grid w-full grid-cols-2 gap-2">
+      <PokemonDetailsDialog :pokemon="listing.pokemon">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          :data-test="`trade-listing-${listing.id}-card__details-button`"
+        >
+          Details
+        </Button>
+      </PokemonDetailsDialog>
       <Button
-        type="button"
-        variant="ghost"
+        variant="outline"
         size="sm"
-        class="mt-auto w-full"
-        :data-test="`trade-listing-${listing.id}-card__details-button`"
+        as-child
       >
-        Details
+        <Link
+          :href="listingUrl"
+          :data-test="`trade-listing-${listing.id}-card__view-link`"
+        >
+          View
+        </Link>
       </Button>
-    </PokemonDetailsDialog>
+    </div>
   </Card>
 </template>
 
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import PokemonDetailsDialog from '@/shared/components/game/PokemonDetailsDialog.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
@@ -78,9 +98,14 @@ import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
+import { route } from '@/shared/types/helpers/route';
 import type { TradeListingSummary } from '../../../types/page-props/TradeMarketIndexPageProps';
 
-defineProps<{
+const props = defineProps<{
   listing: TradeListingSummary;
 }>();
+
+const listingUrl = computed(() =>
+  route('trading.web.listings.show', { listing: props.listing.id }),
+);
 </script>

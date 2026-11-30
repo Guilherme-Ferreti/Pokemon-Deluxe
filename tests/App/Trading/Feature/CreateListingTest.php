@@ -86,13 +86,13 @@ it('lists the pokemon a player can choose from with the reason the others cannot
             ->reloadOnly('listablePokemon', fn (Assert $reload) => $reload
                 ->has('listablePokemon', 4)
                 ->where('listablePokemon.0.id', $leader->id)
-                ->where('listablePokemon.0.unlistableReason', 'Last in party')
+                ->where('listablePokemon.0.untradeableReason', 'Last in party')
                 ->where('listablePokemon.1.id', $locked->id)
-                ->where('listablePokemon.1.unlistableReason', 'Locked')
+                ->where('listablePokemon.1.untradeableReason', 'Locked')
                 ->where('listablePokemon.2.id', $onHold->id)
-                ->where('listablePokemon.2.unlistableReason', 'In a trade')
+                ->where('listablePokemon.2.untradeableReason', 'In a trade')
                 ->where('listablePokemon.3.id', $this->pokemon->id)
-                ->where('listablePokemon.3.unlistableReason', null)));
+                ->where('listablePokemon.3.untradeableReason', null)));
 });
 
 it('searches the pokemon a player can choose from', function () {
