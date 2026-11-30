@@ -138,6 +138,7 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Progress / target | `progress`, `target` | "3 / 5". |
 | Advance progress | `AdvanceMissionsAction`, `MissionGoalChecker`, `AdvanceMissionsOn{Event}` listeners | An event adds to every open mission whose goal and parameters fit; reach goals keep the highest value. |
 | Catch source | `CatchSource` (`WILD`, `EGG`) on `PokemonCaught` | Wild catches count for "Catch" goals, egg catches for "Hatch eggs". |
+| Missions page | `missions.web.index`, `MissionsController`, `MissionsIndexPageProps`, `MissionCard`, `MissionRewardList`, `MissionStreakCard`, `MissionsAllDoneCard`, `MissionResetCountdown` | Today's dailies, any unclaimed streak bonus, the streak and the time until the reset. |
 | Claim | `ClaimMissionAction`, `claimed_at`, `MissionNotClaimableException` | Pressing Claim gives the reward. |
 | Reroll | `RerollDailyMissionAction`, `last_reroll_on`, `DailyMissionRoller::rollReplacement()`, `RerollAlreadyUsedException`, `MissionNotRerollableException` | One per day. |
 | Streak | `mission_streak`, `streak_last_completed_on`, `MissionStreakCalculator`, `game.missions.streak_bonus_every` | Days in a row with all 3 dailies done. |

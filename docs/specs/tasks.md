@@ -2016,7 +2016,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.11 Missions page: daily missions
 
-- [ ] Done
+- [x] Done
 
 **Goal:** see today's missions.
 
@@ -2036,6 +2036,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** feature test for the props.
 
 **Done when:** the page shows today's missions.
+
+- As built: `MissionsController@index` calls `EnsureDailyMissionsAction` (so the first visit of the day creates the dailies) and passes them to `MissionsIndexPageProps`: `dailies` and `streakBonuses` (every unclaimed `STREAK_BONUS`, any day), each with `id`, `difficulty` (null for a bonus), `description`, `progress`, `target`, `isCompleted`, `isClaimed` and `reward` (`money`, and `items` as `name` and `sprite`: "3 Great Balls", or "a random TM" with no sprite for a random pool); `resetsAt` (next midnight, server time, ISO 8601), `streak` (`MissionStreakCalculator::shownStreak()`), `streakBonusEvery` and `isRerollUsed`. The page has no tabs yet: the Daily / Achievements tabs and `?tab=` come with task 5.13, with the achievements list. The header shows "New daily missions in 07:42:10" (`MissionResetCountdown`, a text countdown that reloads the page at midnight; `AppCountdown` draws a progress bar, which the mock-up does not have). Components: `MissionCard` (difficulty badge via `MissionDifficultyBadge`, green border when finished, dimmed with "Claimed ✓" when claimed, gold border and a "Streak bonus" badge for a bonus), `MissionRewardList`, `MissionStreakCard` (dots toward the next bonus, all filled on a bonus day) and `MissionsAllDoneCard` (all dailies claimed and no bonus left). "Missions" sits in the sidebar between Battle and Shop. `UserFactory` sets the streak and reroll columns.
 
 ### 5.12 Missions page: claim and reroll
 
@@ -2067,7 +2069,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 **Mock-up:** `docs/mockups/missions.html` (state "Achievements")
 
-**Build:** the achievements tab lists every achievement grouped by category, with progress and reward; finished-and-claimed ones go to the bottom of each group, dimmed. Claiming uses task 5.12's route.
+**Build:** add the Daily / Achievements tabs (the tab in the URL, `?tab=daily|achievements`; task 5.11 built the daily list without tabs) and the "See achievements" button of the "All done for today" card. The achievements tab lists every achievement grouped by category, with progress and reward; finished-and-claimed ones go to the bottom of each group, dimmed. Claiming uses task 5.12's route.
 
 **UI suggestions** (ideas, not requirements):
 - One section per category (`AppSectionHeading`: Catching, Battling, Collection), with a count ("4 / 5").

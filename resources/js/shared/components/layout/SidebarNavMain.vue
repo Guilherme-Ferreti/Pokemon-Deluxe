@@ -78,6 +78,7 @@ import {
   IconPokeball,
   IconSword,
   IconSwords,
+  IconTargetArrow,
   IconTrees,
 } from '@tabler/icons-vue';
 import AppNavLink from '@/shared/components/layout/AppNavLink.vue';
@@ -135,6 +136,11 @@ const items = [
     title: 'Battle',
     url: '#',
     icon: IconSwords,
+  },
+  {
+    title: 'Missions',
+    url: route('missions.web.index'),
+    icon: IconTargetArrow,
   },
   {
     title: 'Shop',
