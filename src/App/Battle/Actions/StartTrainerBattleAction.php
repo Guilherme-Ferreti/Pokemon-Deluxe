@@ -43,6 +43,10 @@ final class StartTrainerBattleAction
 
     private bool $healsAfter;
 
+    private ?string $trainerName = null;
+
+    private ?int $payout = null;
+
     /** @var EloquentCollection<int, Pokemon> */
     private EloquentCollection $playerPokemon;
 
@@ -53,7 +57,7 @@ final class StartTrainerBattleAction
      * @param  array<int, TrainerPokemon|OpponentPokemon>  $opponentTeam
      * @param  list<string>|null  $playerPokemonIds
      */
-    public function handle(User $user, BattleType $type, array $opponentTeam, ?Trainer $trainer, ?array $playerPokemonIds = null, bool $healsAfter = true): Battle
+    public function handle(User $user, BattleType $type, array $opponentTeam, ?Trainer $trainer, ?array $playerPokemonIds = null, bool $healsAfter = true, ?string $trainerName = null, ?int $payout = null): Battle
     {
         $this->user             = $user;
         $this->type             = $type;
@@ -61,6 +65,8 @@ final class StartTrainerBattleAction
         $this->trainer          = $trainer;
         $this->playerPokemonIds = $playerPokemonIds;
         $this->healsAfter       = $healsAfter;
+        $this->trainerName      = $trainerName;
+        $this->payout           = $payout;
 
         $this->ensureTypeIsATrainerBattle();
         $this->ensureOpponentTeamIsNotEmpty();
@@ -100,6 +106,7 @@ final class StartTrainerBattleAction
                 trainerId: $this->trainer?->id,
                 trainerName: $trainerName,
                 healsAfter: $this->healsAfter,
+                trainerPayout: $this->payout ?? $this->trainer->payout ?? 0,
             ),
         ]);
     }
@@ -148,6 +155,10 @@ final class StartTrainerBattleAction
 
     private function trainerName(): string
     {
+        if ($this->trainerName !== null) {
+            return $this->trainerName;
+        }
+
         return $this->trainer === null ? 'Your opponent' : "{$this->trainer->trainer_class} {$this->trainer->name}";
     }
 

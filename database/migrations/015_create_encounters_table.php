@@ -7,6 +7,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Schema;
 use Shared\Enums\Area;
+use Shared\Enums\EncounterKind;
 use Shared\Enums\PokemonGender;
 use Shared\Models\Species;
 use Shared\Models\User;
@@ -22,10 +23,17 @@ return new class extends Migration
 
             $table->enum('area', Arr::pluck(Area::cases(), 'value'));
 
-            $table->foreignIdFor(Species::class)->constrained()->cascadeOnDelete();
-            $table->unsignedTinyInteger('level');
+            $table->enum('kind', Arr::pluck(EncounterKind::cases(), 'value'))->default(EncounterKind::POKEMON->value);
+
+            $table->foreignIdFor(Species::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->unsignedTinyInteger('level')->nullable();
             $table->boolean('is_shiny')->default(false);
-            $table->enum('gender', Arr::pluck(PokemonGender::cases(), 'value'));
+            $table->enum('gender', Arr::pluck(PokemonGender::cases(), 'value'))->nullable();
+
+            $table->string('trainer_name')->nullable();
+            $table->string('trainer_class')->nullable();
+            $table->json('trainer_team')->nullable();
+            $table->unsignedInteger('payout')->nullable();
 
             $table->timestamps();
         });

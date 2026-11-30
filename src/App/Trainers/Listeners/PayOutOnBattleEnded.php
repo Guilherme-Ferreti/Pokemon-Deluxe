@@ -22,17 +22,16 @@ final class PayOutOnBattleEnded
 {
     public function handle(BattleEnded $event): void
     {
-        if (! $event->isWin || $event->trainerId === null || ! in_array($event->type, [BattleType::TRAINER, BattleType::GYM], true)) {
+        if (! $event->isWin || ! in_array($event->type, [BattleType::TRAINER, BattleType::GYM], true)) {
             return;
         }
 
         DB::transaction(function () use ($event): void {
-            $battle  = Battle::query()->whereKey($event->battleId)->lockForUpdate()->firstOrFail();
-            $user    = User::query()->findOrFail($event->userId);
-            $trainer = Trainer::query()->findOrFail($event->trainerId);
+            $battle = Battle::query()->whereKey($event->battleId)->lockForUpdate()->firstOrFail();
+            $user   = User::query()->findOrFail($event->userId);
 
             $payout = new TrainerPayoutCalculator()->payout(
-                fullPayout: $trainer->payout,
+                fullPayout: $battle->state->trainerPayout,
                 trainerAverageLevel: $this->averageLevel($battle->state->opponentSide->combatants),
                 fieldAverageLevel: $this->averageLevel($this->fieldCombatants($battle->state->playerSide)),
             );
@@ -45,7 +44,9 @@ final class PayOutOnBattleEnded
                 ])]);
             }
 
-            $this->recordVictory($user, $trainer);
+            if ($event->trainerId !== null) {
+                $this->recordVictory($user, Trainer::query()->findOrFail($event->trainerId));
+            }
         });
     }
 

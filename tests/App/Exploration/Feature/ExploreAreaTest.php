@@ -22,6 +22,8 @@ it('redirects guests to login', function () {
 });
 
 it('rolls a new encounter in the area and shows the area page', function () {
+    config(['game.exploration.trainer_chance' => 0]);
+
     $user = User::factory()->create();
     Encounter::factory()->for($user)->create(['area' => Area::COAST, 'species_id' => Species::factory()->create(['types' => [PokemonType::WATER]])]);
     $caterpie = Species::factory()->create([

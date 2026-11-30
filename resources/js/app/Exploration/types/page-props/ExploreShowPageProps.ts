@@ -1,7 +1,12 @@
-import type { PokemonGender, PokemonType } from '@/shared/types/enums';
+import type {
+  EncounterKind,
+  PokemonGender,
+  PokemonType,
+} from '@/shared/types/enums';
 import type { ExploreArea } from './ExploreIndexPageProps';
 
-export type ExploreEncounter = {
+export type ExploreWildEncounter = {
+  kind: EncounterKind.POKEMON;
   sprite: string;
   name: string;
   gender: PokemonGender;
@@ -11,6 +16,24 @@ export type ExploreEncounter = {
   isLegendary: boolean;
   isMythical: boolean;
 };
+
+export type ExploreTrainerEncounterMember = {
+  name: string;
+  portrait: string | null;
+  isShiny: boolean;
+};
+
+export type ExploreTrainerEncounter = {
+  kind: EncounterKind.TRAINER;
+  name: string;
+  teamSize: number;
+  lowestLevel: number;
+  highestLevel: number;
+  payout: number;
+  team: ExploreTrainerEncounterMember[];
+};
+
+export type ExploreEncounter = ExploreWildEncounter | ExploreTrainerEncounter;
 
 export type AreaSpecies = {
   slug: string;

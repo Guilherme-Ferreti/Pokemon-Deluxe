@@ -97,8 +97,11 @@ return [
     ],
 
     'exploration' => [
-        'legendary_chance' => 0.2,      // 0.2% chance (1 in 500) that an encounter is a legendary or mythical, when the area has any.
-        'stage_weights'    => [1 => 85, 2 => 12, 3 => 3], // Weights of each evolution stage in an encounter (85% unevolved, 12% second, 3% third).
+        'legendary_chance'      => 0.2,      // 0.2% chance (1 in 500) that an encounter is a legendary or mythical, when the area has any.
+        'stage_weights'         => [1 => 85, 2 => 12, 3 => 3], // Weights of each evolution stage in an encounter (85% unevolved, 12% second, 3% third).
+        'trainer_chance'        => 5, // 5% chance (1 in 20) that an explore meets a generated trainer instead of a wild Pokémon.
+        'trainer_min_team_size' => 1, // Fewest Pokémon a trainer met while exploring has.
+        'trainer_max_team_size' => 3, // Most Pokémon a trainer met while exploring has.
     ],
 
     'catching' => [
@@ -148,6 +151,7 @@ return [
     ],
 
     'trainers' => [
-        'min_payout_ratio' => 0.1, // Least share of a trainer's full payout a win pays, however much the player outlevels it (0.1 = 10%).
+        'min_payout_ratio'         => 0.1, // Least share of a trainer's full payout a win pays, however much the player outlevels it (0.1 = 10%).
+        'explore_payout_per_level' => 100, // Full payout of a trainer met while exploring, per level of its team's average level.
     ],
 ];

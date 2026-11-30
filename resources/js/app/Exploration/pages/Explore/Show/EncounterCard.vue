@@ -1,6 +1,5 @@
 <template>
   <Card
-    v-if="encounter"
     class="mx-auto w-full max-w-md items-center gap-4 px-6 text-center"
     :class="{
       'border-amber-400 ring-1 ring-amber-400 dark:border-amber-500 dark:ring-amber-500':
@@ -61,67 +60,35 @@
         to sleep first.
       </p>
     </div>
-    <div class="flex flex-wrap justify-center gap-2">
-      <Button
-        type="button"
-        size="lg"
-        data-test="encounter-card__battle-button"
-        :disabled="form.processing"
-        @click="handleBattle"
-      >
-        Battle
-      </Button>
-      <Button
-        type="button"
-        variant="outline"
-        size="lg"
-        data-test="encounter-card__keep-exploring-button"
-        :disabled="form.processing"
-        @click="handleKeepExploring"
-      >
-        Keep exploring
-      </Button>
-    </div>
+    <EncounterActions />
   </Card>
 </template>
 
 <script setup lang="ts">
-import { useForm, usePage } from '@inertiajs/vue3';
 import { IconStarFilled } from '@tabler/icons-vue';
 import { computed } from 'vue';
 import PokemonGenderIcon from '@/shared/components/game/PokemonGenderIcon.vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
 import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';
 import { Badge } from '@/shared/components/ui/badge';
-import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import { PokemonGender } from '@/shared/types/enums';
-import { route } from '@/shared/types/helpers/route';
-import type { ExploreShowPageProps } from '../../../types/page-props/ExploreShowPageProps';
+import type { ExploreWildEncounter } from '../../../types/page-props/ExploreShowPageProps';
+import EncounterActions from './EncounterActions.vue';
 
-const page = usePage<ExploreShowPageProps>();
-
-const form = useForm();
-
-const encounter = computed(() => page.props.encounter);
+const props = defineProps<{
+  encounter: ExploreWildEncounter;
+}>();
 
 const rarityLabel = computed(() => {
-  if (encounter.value?.isMythical) {
+  if (props.encounter.isMythical) {
     return 'Mythical';
   }
 
-  return encounter.value?.isLegendary ? 'Legendary' : null;
+  return props.encounter.isLegendary ? 'Legendary' : null;
 });
 
 const isRare = computed(
-  () => encounter.value?.isShiny === true || rarityLabel.value !== null,
+  () => props.encounter.isShiny || rarityLabel.value !== null,
 );
-
-function handleBattle() {
-  form.post(route('exploration.web.battle'));
-}
-
-function handleKeepExploring() {
-  form.post(route('exploration.web.explore', { area: page.props.area.slug }));
-}
 </script>

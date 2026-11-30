@@ -9,12 +9,19 @@ use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
+use LogicException;
 use Shared\Enums\Area;
+use Shared\Enums\EncounterKind;
 use Shared\Enums\PokemonGender;
 use Shared\Enums\PokemonType;
 use Shared\Models\Encounter;
 use Shared\Models\Species;
+use Shared\ValueObjects\EncounterTrainerPokemon;
 
+/**
+ * @phpstan-type WildEncounterProp array{kind: EncounterKind, sprite: string, name: string, gender: PokemonGender, level: int, types: Collection<int, PokemonType>, isShiny: bool, isLegendary: bool, isMythical: bool}
+ * @phpstan-type TrainerEncounterProp array{kind: EncounterKind, name: string, teamSize: int, lowestLevel: int, highestLevel: int, payout: int, team: list<array{name: string, portrait: string|null, isShiny: bool}>}
+ */
 final readonly class ExploreShowPageProps implements ProvidesInertiaProperties
 {
     public function __construct(
@@ -66,7 +73,7 @@ final readonly class ExploreShowPageProps implements ProvidesInertiaProperties
     }
 
     /**
-     * @return ?array{sprite: string, name: string, gender: PokemonGender, level: int, types: Collection<int, PokemonType>, isShiny: bool, isLegendary: bool, isMythical: bool}
+     * @return WildEncounterProp|TrainerEncounterProp|null
      */
     private function getEncounterProp(): ?array
     {
@@ -76,15 +83,56 @@ final readonly class ExploreShowPageProps implements ProvidesInertiaProperties
             return null;
         }
 
+        return $encounter->isTrainer() ? $this->toTrainerEncounterProp($encounter) : $this->toWildEncounterProp($encounter);
+    }
+
+    /**
+     * @return WildEncounterProp
+     */
+    private function toWildEncounterProp(Encounter $encounter): array
+    {
+        $species = $encounter->species;
+        $gender  = $encounter->gender;
+
+        throw_if(! $species instanceof Species || $gender === null || $encounter->level === null, LogicException::class, 'A wild Pokémon encounter must have a species, a level and a gender.');
+
         return [
-            'sprite'      => $encounter->species->getDisplayFrontSprite($encounter->gender, $encounter->is_shiny),
-            'name'        => $encounter->species->getDisplayName($encounter->is_shiny),
-            'gender'      => $encounter->gender,
+            'kind'        => EncounterKind::POKEMON,
+            'sprite'      => $species->getDisplayFrontSprite($gender, $encounter->is_shiny),
+            'name'        => $species->getDisplayName($encounter->is_shiny),
+            'gender'      => $gender,
             'level'       => $encounter->level,
-            'types'       => $encounter->species->types,
+            'types'       => $species->types,
             'isShiny'     => $encounter->is_shiny,
-            'isLegendary' => $encounter->species->is_legendary,
-            'isMythical'  => $encounter->species->is_mythical,
+            'isLegendary' => $species->is_legendary,
+            'isMythical'  => $species->is_mythical,
+        ];
+    }
+
+    /**
+     * @return TrainerEncounterProp
+     */
+    private function toTrainerEncounterProp(Encounter $encounter): array
+    {
+        $members     = $encounter->trainer_team->members ?? [];
+        $speciesById = Species::query()
+            ->whereKey(array_map(fn (EncounterTrainerPokemon $member) => $member->speciesId, $members))
+            ->get(['id', 'name', 'portraits'])
+            ->keyBy('id');
+        $levels = array_map(fn (EncounterTrainerPokemon $member) => $member->level, $members);
+
+        return [
+            'kind'         => EncounterKind::TRAINER,
+            'name'         => $encounter->trainerFullName(),
+            'teamSize'     => count($members),
+            'lowestLevel'  => $levels === [] ? 0 : min($levels),
+            'highestLevel' => $levels === [] ? 0 : max($levels),
+            'payout'       => (int) $encounter->payout,
+            'team'         => array_map(fn (EncounterTrainerPokemon $member) => [
+                'name'     => $speciesById->get($member->speciesId)?->getDisplayName($member->isShiny) ?? '',
+                'portrait' => $speciesById->get($member->speciesId)?->getDisplayPortrait($member->isShiny),
+                'isShiny'  => $member->isShiny,
+            ], $members),
         ];
     }
 }

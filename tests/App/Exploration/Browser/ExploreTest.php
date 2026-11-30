@@ -8,6 +8,7 @@ use Shared\Enums\PokemonGender;
 use Shared\Enums\PokemonGenderRate;
 use Shared\Enums\PokemonType;
 use Shared\Models\Battle;
+use Shared\Models\Encounter;
 use Shared\Models\Move;
 use Shared\Models\Pokemon;
 use Shared\Models\Species;
@@ -15,11 +16,13 @@ use Shared\Models\User;
 use Shared\ValueObjects\BattleSide;
 use Shared\ValueObjects\BattleState;
 use Shared\ValueObjects\Combatant;
+use Shared\ValueObjects\EncounterTrainerPokemon;
+use Shared\ValueObjects\EncounterTrainerTeam;
 
 use function Pest\Laravel\actingAs;
 
 it('explores an area, keeps exploring and starts a battle', function () {
-    config(['game.pokemon.shiny_chance' => 0]);
+    config(['game.pokemon.shiny_chance' => 0, 'game.exploration.trainer_chance' => 0]);
 
     $user = User::factory()->create();
     Pokemon::factory()->for($user)->inParty()->withActiveMoves()->create();
@@ -67,8 +70,31 @@ it('shows a battle in progress instead of the encounter', function () {
         ->assertMissing('@encounter-empty-state');
 });
 
+it('meets a trainer and battles it', function () {
+    $user     = User::factory()->create();
+    $caterpie = Species::factory()->withBaseMoves(1)->create(['name' => 'Caterpie', 'gender_rate' => PokemonGenderRate::EQUAL]);
+    Pokemon::factory()->for($user)->inParty()->withActiveMoves()->create();
+    Encounter::factory()->for($user)->trainer(new EncounterTrainerTeam([
+        new EncounterTrainerPokemon(speciesId: $caterpie->id, level: 4, isShiny: false, gender: PokemonGender::MALE),
+        new EncounterTrainerPokemon(speciesId: $caterpie->id, level: 9, isShiny: true, gender: PokemonGender::FEMALE),
+    ]))->create(['area' => Area::FOREST, 'trainer_class' => 'Bug Catcher', 'trainer_name' => 'Sam', 'payout' => 650]);
+
+    actingAs($user);
+
+    visit(route('exploration.web.show', Area::FOREST))
+        ->assertNoSmoke()
+        ->assertNoAccessibilityIssues()
+        ->assertSeeIn('@trainer-encounter-card__title', 'Bug Catcher Sam wants to battle!')
+        ->assertSeeIn('@trainer-encounter-card__summary-indicator', '2 Pokémon · Lv 4–9 · pays ₽ 650')
+        ->click('@encounter-card__battle-button')
+        ->wait(1)
+        ->assertPathIs('/battle')
+        ->assertSee('Bug Catcher Sam sent out Caterpie!')
+        ->assertNoJavascriptErrors();
+});
+
 it('keeps exploring the battle area from the result card', function () {
-    config(['game.pokemon.shiny_chance' => 0]);
+    config(['game.pokemon.shiny_chance' => 0, 'game.exploration.trainer_chance' => 0]);
 
     $user     = User::factory()->create();
     $caterpie = Species::factory()->create([

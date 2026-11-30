@@ -13,7 +13,7 @@ use Shared\Interfaces\ValueObject;
  * @phpstan-import-type BattleSideArray from BattleSide
  * @phpstan-import-type ExperienceGainArray from ExperienceGain
  *
- * @phpstan-type BattleStateArray array{turn: int, player_side: BattleSideArray, opponent_side: BattleSideArray, is_awaiting_send_out: bool, log: list<BattleLogEntryArray>, experience_gains: list<ExperienceGainArray>, area?: string|null, caught_pokemon_id?: string|null, trainer_id?: string|null, trainer_name?: string|null, heals_after?: bool}
+ * @phpstan-type BattleStateArray array{turn: int, player_side: BattleSideArray, opponent_side: BattleSideArray, is_awaiting_send_out: bool, log: list<BattleLogEntryArray>, experience_gains: list<ExperienceGainArray>, area?: string|null, caught_pokemon_id?: string|null, trainer_id?: string|null, trainer_name?: string|null, trainer_payout?: int, heals_after?: bool}
  */
 final readonly class BattleState implements ValueObject
 {
@@ -33,8 +33,10 @@ final readonly class BattleState implements ValueObject
         public ?string $trainerId = null,
         public ?string $trainerName = null,
         public bool $healsAfter = true,
+        public int $trainerPayout = 0,
     ) {
         throw_if($turn < 1, InvalidArgumentException::class, "The turn must be at least 1, [{$turn}] given.");
+        throw_if($trainerPayout < 0, InvalidArgumentException::class, "The trainer payout cannot be negative, [{$trainerPayout}] given.");
     }
 
     public function withPlayerSide(BattleSide $playerSide): self
@@ -108,6 +110,7 @@ final readonly class BattleState implements ValueObject
             trainerId: $data['trainer_id'] ?? null,
             trainerName: $data['trainer_name'] ?? null,
             healsAfter: $data['heals_after'] ?? true,
+            trainerPayout: $data['trainer_payout'] ?? 0,
         );
     }
 
@@ -128,6 +131,7 @@ final readonly class BattleState implements ValueObject
             'trainer_id'           => $this->trainerId,
             'trainer_name'         => $this->trainerName,
             'heals_after'          => $this->healsAfter,
+            'trainer_payout'       => $this->trainerPayout,
         ];
     }
 

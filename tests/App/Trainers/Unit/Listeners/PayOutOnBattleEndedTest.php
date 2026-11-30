@@ -57,6 +57,7 @@ beforeEach(function () {
                 log: [],
                 trainerId: $trainer->id,
                 trainerName: "{$trainer->trainer_class} {$trainer->name}",
+                trainerPayout: $trainer->payout,
             ),
         ]);
 
@@ -124,6 +125,29 @@ it('counts each victory and keeps the first win date', function () {
     expect($victory->fresh()?->wins)->toBe(3)
         ->and($victory->fresh()?->first_won_at->toDateTimeString())->toBe('2026-11-01 10:00:00')
         ->and(TrainerVictory::query()->whereBelongsTo($otherTrainer)->sole()->wins)->toBe(1);
+});
+
+it('pays a trainer met while exploring from the battle payout and records no victory', function () {
+    $user   = User::factory()->withMoney(0)->create();
+    $battle = Battle::factory()->for($user)->create([
+        'type'   => BattleType::TRAINER,
+        'status' => BattleStatus::WON,
+        'state'  => new BattleState(
+            turn: 3,
+            playerSide: new BattleSide([($this->combatant)(13, hasEnteredField: true, pokemonId: 'pokemon-1')], 0),
+            opponentSide: new BattleSide([($this->combatant)(4, hasEnteredField: true), ($this->combatant)(9, hasEnteredField: true)], 0),
+            isAwaitingSendOut: false,
+            log: [],
+            trainerName: 'Bug Catcher Sam',
+            trainerPayout: 650,
+        ),
+    ]);
+
+    new PayOutOnBattleEnded()->handle(new BattleEnded($battle->id, $user->id, BattleType::TRAINER, BattleStatus::WON, isWin: true, trainerId: null));
+
+    assertDatabaseCount(TrainerVictory::class, 0);
+
+    expect($user->fresh()?->money)->toBe(325);
 });
 
 it('pays nothing and records nothing for a loss, a run or an Elite Four battle', function (BattleType $type, BattleStatus $status) {

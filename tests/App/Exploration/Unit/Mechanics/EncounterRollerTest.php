@@ -154,3 +154,55 @@ it('rolls the level, shininess and gender of the picked species', function (bool
 it('refuses to roll an encounter without species', function () {
     new EncounterRoller()->roll(collect());
 })->throws(InvalidArgumentException::class);
+
+it('meets a trainer with the trainer chance', function (int $trainerChance, bool $expected) {
+    config(['game.exploration.trainer_chance' => $trainerChance]);
+
+    expect(new EncounterRoller()->rollsTrainer())->toBe($expected);
+})->with([
+    'never'  => [0, false],
+    'always' => [100, true],
+]);
+
+it('rolls a trainer of the rolled size, class and name, each member rolled like a wild encounter', function () {
+    config(['game.exploration.stage_weights' => [1 => 85, 2 => 12, 3 => 3]]);
+
+    $caterpie = Species::factory()->make(['evolution_stage' => 1, 'is_legendary' => false, 'is_mythical' => false, 'wild_min_level' => 2, 'wild_max_level' => 12, 'gender_rate' => PokemonGenderRate::EQUAL]);
+    $metapod  = Species::factory()->make(['evolution_stage' => 2, 'is_legendary' => false, 'is_mythical' => false, 'wild_min_level' => 7, 'wild_max_level' => 14, 'gender_rate' => PokemonGenderRate::EQUAL]);
+
+    RandomHelper::fake([2, 'Bug Catcher', 'Sam', 50, $caterpie, 4, false, true, 90, $metapod, 9, true, false]);
+
+    $trainer = new EncounterRoller()->rollTrainer(collect([$caterpie, $metapod]), ['Bug Catcher', 'Hiker'], ['Sam', 'Alex']);
+
+    expect($trainer->trainerClass)->toBe('Bug Catcher')
+        ->and($trainer->name)->toBe('Sam')
+        ->and($trainer->team)->toHaveCount(2)
+        ->and($trainer->team[0]->species)->toBe($caterpie)
+        ->and($trainer->team[0]->level)->toBe(4)
+        ->and($trainer->team[0]->isShiny)->toBeFalse()
+        ->and($trainer->team[0]->gender)->toBe(PokemonGender::MALE)
+        ->and($trainer->team[1]->species)->toBe($metapod)
+        ->and($trainer->team[1]->level)->toBe(9)
+        ->and($trainer->team[1]->isShiny)->toBeTrue()
+        ->and($trainer->team[1]->gender)->toBe(PokemonGender::FEMALE);
+});
+
+it('can put a legendary in a trainer team with the legendary chance', function () {
+    $caterpie = Species::factory()->make(['evolution_stage' => 1, 'is_legendary' => false, 'is_mythical' => false, 'gender_rate' => PokemonGenderRate::GENDERLESS]);
+    $celebi   = Species::factory()->make(['evolution_stage' => 1, 'is_legendary' => false, 'is_mythical' => true, 'wild_min_level' => 50, 'wild_max_level' => 60, 'gender_rate' => PokemonGenderRate::GENDERLESS]);
+
+    RandomHelper::fake([1, 'Bug Catcher', 'Sam', true, $celebi, 55, false]);
+
+    $trainer = new EncounterRoller()->rollTrainer(collect([$caterpie, $celebi]), ['Bug Catcher'], ['Sam']);
+
+    expect($trainer->team)->toHaveCount(1)
+        ->and($trainer->team[0]->species)->toBe($celebi)
+        ->and($trainer->team[0]->level)->toBe(55);
+});
+
+it('refuses to roll a trainer without classes or names', function (bool $hasClasses, bool $hasNames) {
+    new EncounterRoller()->rollTrainer(collect([Species::factory()->make()]), $hasClasses ? ['Hiker'] : [], $hasNames ? ['Sam'] : []);
+})->with([
+    'no classes' => [false, true],
+    'no names'   => [true, false],
+])->throws(InvalidArgumentException::class);

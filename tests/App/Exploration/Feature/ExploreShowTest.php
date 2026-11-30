@@ -6,11 +6,15 @@ use Inertia\Testing\AssertableInertia as Assert;
 use Shared\Enums\Area;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\PokemonGender;
+use Shared\Enums\PokemonGenderRate;
 use Shared\Enums\PokemonType;
 use Shared\Models\Battle;
 use Shared\Models\Encounter;
 use Shared\Models\Species;
 use Shared\Models\User;
+use Shared\ValueObjects\EncounterTrainerPokemon;
+use Shared\ValueObjects\EncounterTrainerTeam;
+use Shared\ValueObjects\SpeciesPortraits;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -47,6 +51,7 @@ it('loads the area page with expected structure', function () {
                 'types' => [PokemonType::GRASS->value, PokemonType::BUG->value],
             ])
             ->where('encounter', [
+                'kind'        => 'pokemon',
                 'sprite'      => $scyther->getDisplayFrontSprite(PokemonGender::MALE, shiny: true),
                 'name'        => 'Shiny Scyther',
                 'gender'      => PokemonGender::MALE->value,
@@ -74,6 +79,31 @@ it('flags a legendary or mythical encounter', function (string $trait) {
             ->where('encounter.isMythical', $trait === 'is_mythical')
         );
 })->with(['is_legendary', 'is_mythical']);
+
+it('shows a trainer encounter with its team, level range and payout', function () {
+    $user     = User::factory()->create();
+    $caterpie = Species::factory()->create(['name' => 'Caterpie', 'gender_rate' => PokemonGenderRate::EQUAL, 'portraits' => new SpeciesPortraits(regular: 'https://example.com/caterpie.png', shiny: 'https://example.com/caterpie-shiny.png')]);
+    Encounter::factory()->for($user)->trainer(new EncounterTrainerTeam([
+        new EncounterTrainerPokemon(speciesId: $caterpie->id, level: 4, isShiny: false, gender: PokemonGender::MALE),
+        new EncounterTrainerPokemon(speciesId: $caterpie->id, level: 9, isShiny: true, gender: PokemonGender::FEMALE),
+    ]))->create(['area' => Area::FOREST, 'trainer_class' => 'Bug Catcher', 'trainer_name' => 'Sam', 'payout' => 650]);
+
+    actingAs($user);
+
+    get(route('exploration.web.show', Area::FOREST))
+        ->assertInertia(fn (Assert $page) => $page->where('encounter', [
+            'kind'         => 'trainer',
+            'name'         => 'Bug Catcher Sam',
+            'teamSize'     => 2,
+            'lowestLevel'  => 4,
+            'highestLevel' => 9,
+            'payout'       => 650,
+            'team'         => [
+                ['name' => 'Caterpie', 'portrait' => 'https://example.com/caterpie.png', 'isShiny' => false],
+                ['name' => 'Shiny Caterpie', 'portrait' => 'https://example.com/caterpie-shiny.png', 'isShiny' => true],
+            ],
+        ]));
+});
 
 it('shows no encounter when the player has none in this area', function () {
     $user = User::factory()->create();

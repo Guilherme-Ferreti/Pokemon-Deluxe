@@ -21,3 +21,13 @@ it('never pays less than the minimum share', function () {
 it('rounds the payout down', function () {
     expect(new TrainerPayoutCalculator()->payout(1_000, 20, 30))->toBe(666);
 });
+
+it('pays a trainer met while exploring per level of its team average level, rounded down', function (float $teamAverageLevel, int $expectedPayout) {
+    config(['game.trainers.explore_payout_per_level' => 100]);
+
+    expect(new TrainerPayoutCalculator()->fullExplorePayout($teamAverageLevel))->toBe($expectedPayout);
+})->with([
+    'whole level'      => [7.0, 700],
+    'half level'       => [6.5, 650],
+    'third of a level' => [19 / 3, 633],
+]);

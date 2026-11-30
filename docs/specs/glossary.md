@@ -78,10 +78,11 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Area | `Area` enum, `Area::fromType()` | The 9 places to explore (`Area::FOREST`). `fromType()` gives the one area a type belongs to. |
 | Area species | `AreaSpeciesQuery` (`App\Exploration\Queries`) | The species that can appear in an area: one of its types and a wild level range. |
 | Explore / Keep exploring | `ExploreAction` | Both roll a new encounter. |
-| Encounter | `Encounter` model | The one wild Pokémon waiting for the player. |
-| Battle the encounter | `BattleEncounterAction`, `NoEncounterException` | Starts a wild battle against the stored encounter and deletes it. The battle's area is `BattleState::$area`. |
+| Encounter | `Encounter` model, `EncounterKind` (`POKEMON`, `TRAINER`) | What waits for the player after exploring: one wild Pokémon, or a generated trainer. |
+| Battle the encounter | `BattleEncounterAction`, `NoEncounterException` | Starts a wild battle (or a `TRAINER` battle for a trainer encounter) against the stored encounter and deletes it. A wild battle's area is `BattleState::$area`. |
 | Exploring from the page | `ExploreController` (`index`, `show`), `ExploreAreaController`, `BattleEncounterController`, `ExploreIndexPageProps`, `ExploreShowPageProps`, `AreaCard`, `EncounterCard`, `AreaSpeciesDialog` (`areaSpecies` optional prop) | `GET /explore`, `GET /explore/{area}`, `POST /explore/{area}` (Explore and Keep exploring), `POST /explore/battle`. `isBattleInProgress` shows the "You're in a battle" state on both pages. |
 | Encounter roll | `EncounterRoller::roll()`, `rollEvolutionStage()` | Picks the wild Pokémon for one explore from an area's species. |
+| Trainer encounter | `EncounterRoller::rollsTrainer()`, `rollTrainer()`, `RolledTrainer`, `EncounterTrainerTeam`, `EncounterTrainerPokemon`, `TrainerEncounterCard`, `config/trainers.php` | A generated trainer met while exploring (`game.exploration.trainer_chance`), with 1–3 Pokémon rolled like wild encounters. |
 | Wild level range | `wild_min_level`, `wild_max_level` | Null when a species never appears in the wild. Stored per species in the species data files and saved by `SpeciesSeeder`. |
 | Evolution stage | `evolution_stage`, `EvolutionStageCalculator::evolutionStage()` | 1 = unevolved, 2, 3. Babies don't count. Saved by `SpeciesEvolutionStageSeeder`. |
 | Catch chance | `CatchChanceCalculator` | Percentage, 0–100. |
@@ -159,7 +160,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
 | Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |
 | Badge | a `TrainerVictory` against a gym leader, `badge_name` | |
-| Payout | `payout`, `TrainerPayoutCalculator::payout()`, `game.trainers.min_payout_ratio` | Full money for beating a trainer; reduced when the player outlevels it, never below 10%. |
+| Payout | `payout`, `TrainerPayoutCalculator::payout()`, `fullExplorePayout()`, `BattleState::$trainerPayout`, `game.trainers.min_payout_ratio`, `explore_payout_per_level` | Full money for beating a trainer; reduced when the player outlevels it, never below 10%. A trainer met while exploring pays ₽ 100 per level of its team's average level. |
+| Trainer team roll | `TrainerTeamRoller::roll()` | A random NPC team from given species, levels and boost, with base moves (Battle Tower). |
 | Elite Four run | `EliteFourRun`, `stage` 1–5 | Stage 5 is the Champion. |
 | Battle Tower run | `TowerRun`, `floor` | `floor` is the next floor to fight. |
 | Checkpoint | `TowerFloorCalculator::isCheckpoint()` | Full heal; floors 10, 25, 45, 70, 100… |
