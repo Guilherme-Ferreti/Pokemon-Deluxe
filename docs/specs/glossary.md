@@ -147,9 +147,11 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Reward | `MissionReward`, `GrantRewardAction`, `RewardRoller`, `RewardOverflowException` | Money plus items; random items are rolled when the reward is given, and a reward that does not fit the stacks is refused unless the overflow is accepted. |
 | Reward item | `MissionRewardItem` (`itemType` + `slug`, or `randomPool`), `RewardItemPool` | One item of a reward, or a random pick from a pool (`normal-tm`, `mega-stone`, `z-move-tm`, `dynamax-tm`). |
 | XP Share | `xp-share` (key item), `is_xp_share_enabled`, `SetXpShareAction`, `inventory.web.xp-share`, `EarnedExperienceCalculator::sharedByCombatant()`, `XpShareSwitch` | Party Pokémon that never came out get half the formula's XP, without the knockout bonus; never in the Battle Tower. |
-| Trainer (NPC) | `Trainer`, `TrainerRole` | Hand-made trainers, gym leaders, Elite Four, Champions. Not the player ("original trainer" is a player). |
+| Trainer (NPC) | `Trainer`, `TrainerRole`, `TrainerSeeder`, `trainers.json` | Hand-made trainers, gym leaders, Elite Four, Champions. Not the player ("original trainer" is a player). |
+| Trainer's team | `team()`, `TrainerPokemon` (`trainer_pokemon` table) | A trainer's Pokémon in order (`position` 1–6), with `level`, `boost`, `is_shiny`, `gender` and `move_slugs`. |
+| Trainer category | `TrainerCategory` | Townsfolk, Outdoors, Water, Fighters, Mystics, Experts; the Trainers page tabs. Only for the `TRAINER` role. |
 | Trainer class | `trainer_class` | "Hiker", "Ace Trainer", "Gym Leader". |
-| Region | `Region` enum | Kanto … Paldea. |
+| Region | `Region` enum (`label()`, `generation()`) | Kanto … Paldea. |
 | Badge | a `TrainerVictory` against a gym leader, `badge_name` | |
 | Payout | `payout`, `TrainerPayoutCalculator` | Full money for beating a trainer; reduced when the player outlevels it. |
 | Elite Four run | `EliteFourRun`, `stage` 1–5 | Stage 5 is the Champion. |

@@ -2110,7 +2110,7 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 
 ### 6.1 Trainers and their teams
 
-- [ ] Done
+- [x] Done
 
 **Goal:** store hand-made trainers, gym leaders, Elite Four members and Champions.
 
@@ -2124,6 +2124,8 @@ Read [06-trainers-gyms-and-battle-tower.md](06-trainers-gyms-and-battle-tower.md
 **Tests:** seeder loads a trainer with its team in order.
 
 **Done when:** tables, models and seeder exist; tests pass.
+
+- As built: enum values are kebab-case like the others (`gym-leader`, `elite-four`). `position` defaults to 0 (used by gym leaders and the Elite Four; plain trainers keep 0). `trainer_pokemon.position` runs 1–6 and is unique per trainer; deleting a trainer deletes its team. `trainers.json` is a list of trainers (`id` becomes the slug; the other keys match the columns) with a `team` list of `species` (slug), `level`, `boost`, `is_shiny`, `gender` and `moves` (slugs); the team's order gives the positions. `TrainerSeeder` runs after the species and moves seeders and fails on an unknown species or move (Z-Moves and Dynamax moves are not allowed). The file starts with two made-up trainers (Hiker Bob, Ace Trainer Liz) for tests and play; task 6.2 fills it. `TrainerFactory` has a `gymLeader()` state.
 
 ### 6.2 Trainer content (data, no code)
 

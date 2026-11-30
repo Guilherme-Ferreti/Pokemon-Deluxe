@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hiker-bob",
+    "name": "Bob",
+    "trainer_class": "Hiker",
+    "sprite": null,
+    "role": "trainer",
+    "category": "outdoors",
+    "region": null,
+    "badge_name": null,
+    "gym_type": null,
+    "position": 0,
+    "payout": 1800,
+    "team": [
+      { "species": "geodude", "level": 20, "boost": 0, "is_shiny": false, "gender": "male", "moves": ["tackle", "mud-slap", "rock-throw", "magnitude"] },
+      { "species": "machop", "level": 22, "boost": 0, "is_shiny": false, "gender": "male", "moves": ["tackle", "low-kick", "rock-smash", "karate-chop"] },
+      { "species": "onix", "level": 25, "boost": 0, "is_shiny": false, "gender": "male", "moves": ["rollout", "tackle", "bind", "rock-throw"] }
+    ]
+  },
+  {
+    "id": "ace-trainer-liz",
+    "name": "Liz",
+    "trainer_class": "Ace Trainer",
+    "sprite": null,
+    "role": "trainer",
+    "category": "experts",
+    "region": null,
+    "badge_name": null,
+    "gym_type": null,
+    "position": 0,
+    "payout": 12000,
+    "team": [
+      { "species": "lapras", "level": 80, "boost": 10, "is_shiny": false, "gender": "female", "moves": ["water-gun", "sing", "ice-shard", "confuse-ray"] },
+      { "species": "gyarados", "level": 85, "boost": 10, "is_shiny": false, "gender": "female", "moves": ["bind", "bite", "brine", "dragon-rage"] },
+      { "species": "dragonite", "level": 90, "boost": 20, "is_shiny": true, "gender": "female", "moves": ["hurricane", "wing-attack", "aqua-tail", "dragon-rush"] }
+    ]
+  }
+]
