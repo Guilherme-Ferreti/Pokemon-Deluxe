@@ -6,15 +6,21 @@
   >
     <p class="text-sm text-muted-foreground">
       New daily missions in
-      <MissionResetCountdown class="font-semibold text-foreground" />
+      <MissionResetCountdown
+        class="font-semibold text-foreground"
+        :resets-at="page.props.resetsAt"
+      />
     </p>
   </AppPageHeader>
   <MissionsTabs />
 </template>
 
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, usePage } from '@inertiajs/vue3';
+import MissionResetCountdown from '@/shared/components/game/MissionResetCountdown.vue';
 import AppPageHeader from '@/shared/components/layout/AppPageHeader.vue';
-import MissionResetCountdown from './MissionResetCountdown.vue';
+import type { MissionsIndexPageProps } from '../../../types/page-props/MissionsIndexPageProps';
 import MissionsTabs from './MissionsTabs.vue';
+
+const page = usePage<MissionsIndexPageProps>();
 </script>

@@ -9,10 +9,9 @@
 
 <script setup lang="ts">
 import { Badge } from '@/shared/components/ui/badge';
-import type { Mission } from '../../../types/page-props/MissionsIndexPageProps';
 
 defineProps<{
-  difficulty: NonNullable<Mission['difficulty']>;
+  difficulty: 'easy' | 'medium' | 'hard';
 }>();
 
 const labels = {

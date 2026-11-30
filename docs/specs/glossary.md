@@ -207,7 +207,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Player / profile | `User`, `PlayerProfileQuery`, `/players/{user}` | Another person playing. Not an NPC trainer. |
 | Latest captures | `CaptureFeedEntry`, `LatestCapturesQuery` | Notable catches and hatches, recorded at catch time. |
 | Notable capture | `NotableCaptureChecker` | Shiny, legendary, mythical or level 60+. |
-| Waiting for you | Dashboard section | Things the player can act on now. |
+| Waiting for you | `WaitingItemsDescriber`, `WaitingItemKind`, `WaitingForYouCard` | Dashboard section: things the player can act on now. |
+| Dashboard | `DashboardPageProps`, `DailyMissionsCard`, `LatestCapturesCard` (`CaptureFeedDescriber`), `RecentTradesCard` (`RecentTradeDescriber`, `RecentTradeSentence`), `ShortcutList` | The home page. |
 | Original trainer | `original_user_id` / `originalUser()` | Already in the code. |
 | Party / Box | `in_party` / `inParty()`, `inBox()` | Already in the code. The Box page lists every owned Pokémon (party ones with an "In party" badge); `inBox()` still means "not in the party". |
 | Display portrait | `Species::getDisplayPortrait($isShiny)`, `Pokemon::getDisplayPortrait()` | The shiny portrait for a shiny Pokémon, falling back to the regular one. |

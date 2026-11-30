@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import { Badge } from '@/shared/components/ui/badge';
-import type { TradedPokemon } from '../../../types/page-props/TradeMarketIndexPageProps';
+import type { TradedPokemon } from '@/shared/types/response';
 
 defineProps<{
   pokemon: TradedPokemon;

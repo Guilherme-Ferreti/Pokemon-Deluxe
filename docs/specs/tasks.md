@@ -2783,7 +2783,7 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 
 ### 8.6 Dashboard
 
-- [ ] Done
+- [x] Done
 
 **Goal:** the new home page.
 
@@ -2805,6 +2805,8 @@ Read [08-social.md](08-social.md) first, including its "Details" section. Profil
 **Tests:** feature test for each prop group, including "All caught up" when nothing waits.
 
 **Done when:** the Dashboard matches the mock-up.
+
+- As built: `DashboardController` runs `EnsureDailyMissionsAction` and renders `DashboardPageProps`: `waitingItems` from `App\Dashboard\Support\WaitingItemsDescriber` (list of {`kind` (`App\Dashboard\Enums\WaitingItemKind`), `text`, `url`, `linkLabel`}), in this order: a brand-new player (never battled) gets "Start exploring to find wild Pokémon." and "Your first daily missions are ready."; an ongoing battle ("…with a wild Pidgey.", "…with Leader Brock.", "…a Battle Tower battle."); "2 eggs are ready to hatch." and "1 hatched Pokémon is ready to catch."; "3 rewards to claim."; one row per open listing with pending offers ("Misty made an offer on your Shiny Gible." or "3 offers on your Onix."); "Your Battle Tower run is waiting at floor 38." (left out while that run's battle is ongoing). `dailyMissions` {missions (short form), resetsAt, streak}. Deferred `latestCaptures` (`CaptureFeedDescriber`, 10) and `recentTrades` (`RecentTradeDescriber`, extracted from the market props, 5), config `game.dashboard`. Vue: `WaitingForYouCard` ("All caught up. Nothing needs you right now." when empty), `DailyMissionsCard`, `LatestCapturesCard` and `RecentTradesCard` (`Deferred` with `FeedSkeleton`), `ShortcutList`. Moved to `shared/components/game` for reuse: `MissionDifficultyBadge`, `MissionResetCountdown` (now takes `resetsAt`), `TradedPokemonBadge` and the new `RecentTradeSentence` (the market's trade row); `RecentTrade` and `TradedPokemon` types moved to `shared/types/response`. Shiny names stay in the normal text colour, not the mock-up's gold (design rule). "New" offers means pending offers; there is no seen/unseen tracking.
 
 ### 8.7 Pokémon page: Trade action
 

@@ -7,7 +7,9 @@
         </EmptyMedia>
         <EmptyTitle>All done for today</EmptyTitle>
         <EmptyDescription>
-          New missions in <MissionResetCountdown />. Your streak is now
+          New missions in
+          <MissionResetCountdown :resets-at="page.props.resetsAt" />. Your
+          streak is now
           {{ page.props.streak }}
           {{ page.props.streak === 1 ? 'day' : 'days' }}.
         </EmptyDescription>
@@ -29,6 +31,7 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 import { IconCheck } from '@tabler/icons-vue';
+import MissionResetCountdown from '@/shared/components/game/MissionResetCountdown.vue';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import {
@@ -40,7 +43,6 @@ import {
   EmptyTitle,
 } from '@/shared/components/ui/empty';
 import type { MissionsIndexPageProps } from '../../../types/page-props/MissionsIndexPageProps';
-import MissionResetCountdown from './MissionResetCountdown.vue';
 
 const emit = defineEmits<{
   seeAchievements: [];

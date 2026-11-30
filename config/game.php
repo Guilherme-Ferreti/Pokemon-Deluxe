@@ -183,6 +183,11 @@ return [
         'history_size'           => 50,  // Finished listings and offers shown under My trades → History.
     ],
 
+    'dashboard' => [
+        'latest_captures' => 10, // Captures listed in the Dashboard's latest captures feed.
+        'recent_trades'   => 5,  // Trades listed in the Dashboard's recent trades feed.
+    ],
+
     'social' => [
         'notable_level'     => 60, // Lowest catch level that makes a capture notable for the feed.
         'latest_captures'   => 20, // Captures listed in the latest captures feed.

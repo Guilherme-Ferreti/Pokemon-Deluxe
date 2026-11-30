@@ -7,21 +7,17 @@ namespace App\Trading\Http\Web\PageProps;
 use App\Trading\Filters\SearchTradeListingsFilters;
 use App\Trading\Queries\RecentTradesQuery;
 use App\Trading\Queries\SearchTradeListingsQuery;
+use App\Trading\Support\RecentTradeDescriber;
 use App\Trading\Support\TradeCandidateDescriber;
 use App\Trading\Support\TradeListingCardDescriber;
-use App\Trading\Support\TradeOfferDescriber;
-use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\ProvidesInertiaProperties;
 use Inertia\RenderContext;
 use Shared\Helpers\AppHelper;
-use Shared\Models\Pokemon;
-use Shared\Models\TradeListing;
 
 /**
- * @phpstan-type TradedPokemonProp array{name: string, level: int, boost: int, isShiny: bool}
- * @phpstan-type RecentTradeProp array{id: string, sellerId: string, sellerName: string, buyerId: string|null, buyerName: string|null, listedPokemon: TradedPokemonProp, offeredPokemon: list<TradedPokemonProp>, offeredItems: list<string>, tradedAgo: string}
+ * @phpstan-import-type RecentTradeProp from RecentTradeDescriber
  */
 final readonly class TradeMarketIndexPageProps implements ProvidesInertiaProperties
 {
@@ -77,40 +73,7 @@ final readonly class TradeMarketIndexPageProps implements ProvidesInertiaPropert
             ->handle()
             ->limit((int) config('game.trading.recent_trades_size'))
             ->get()
-            ->map($this->toRecentTradeProp(...))
+            ->map(new RecentTradeDescriber()->describe(...))
             ->all());
-    }
-
-    /**
-     * @return RecentTradeProp
-     */
-    private function toRecentTradeProp(TradeListing $listing): array
-    {
-        $acceptedOffer = $listing->acceptedOffer;
-
-        return [
-            'id'             => $listing->id,
-            'sellerId'       => $listing->user_id,
-            'sellerName'     => $listing->user->name,
-            'buyerId'        => $acceptedOffer?->user_id,
-            'buyerName'      => $acceptedOffer?->user->name,
-            'listedPokemon'  => $this->toTradedPokemonProp($listing->pokemon),
-            'offeredPokemon' => $acceptedOffer === null ? [] : array_values($acceptedOffer->pokemon->map($this->toTradedPokemonProp(...))->all()),
-            'offeredItems'   => $acceptedOffer === null ? [] : array_values($acceptedOffer->items->map(new TradeOfferDescriber()->describeItem(...))->all()),
-            'tradedAgo'      => $listing->traded_at?->diffForHumans(['options' => CarbonInterface::JUST_NOW | CarbonInterface::ONE_DAY_WORDS]) ?? '',
-        ];
-    }
-
-    /**
-     * @return TradedPokemonProp
-     */
-    private function toTradedPokemonProp(Pokemon $pokemon): array
-    {
-        return [
-            'name'    => $pokemon->getDisplayName(),
-            'level'   => $pokemon->level,
-            'boost'   => $pokemon->boost,
-            'isShiny' => $pokemon->is_shiny,
-        ];
     }
 }

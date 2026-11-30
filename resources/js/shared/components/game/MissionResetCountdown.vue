@@ -5,11 +5,11 @@
 </template>
 
 <script setup lang="ts">
-import { router, usePage } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
-import type { MissionsIndexPageProps } from '../../../types/page-props/MissionsIndexPageProps';
-
-const page = usePage<MissionsIndexPageProps>();
+const props = defineProps<{
+  resetsAt: string;
+}>();
 
 const now = ref(0);
 
@@ -19,7 +19,7 @@ let interval: number;
 
 const remainingSeconds = computed(() =>
   Math.max(
-    Math.floor((new Date(page.props.resetsAt).getTime() - now.value) / 1000),
+    Math.floor((new Date(props.resetsAt).getTime() - now.value) / 1000),
     0,
   ),
 );

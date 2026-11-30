@@ -56,7 +56,7 @@ DASHBOARD                               Welcome back, Ash!
 └──────────────────────────────────────────────────────────┘
 ```
 
-- **Waiting for you** comes first: eggs ready, missions to claim, trade offers, an unfinished battle; each line links straight there. Empty state: "All caught up."
+- **Waiting for you** comes first: eggs ready, missions to claim, trade offers, an unfinished battle, an active Battle Tower run; each line links straight there. Empty state: "All caught up." A player who has never battled sees "Start exploring" and "Your first daily missions are ready" instead.
 - **Daily missions** is a compact version of the Missions page.
 - Player names in the feeds open their profiles.
 - Phone order: waiting, missions, captures, trades, shortcuts.

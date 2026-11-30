@@ -1,28 +1,9 @@
 import type { FilterOption, PaginatedList } from '@/shared/types';
 import type { PokemonType } from '@/shared/types/enums';
-import type { TradeListingCard } from '@/shared/types/response';
+import type { RecentTrade, TradeListingCard } from '@/shared/types/response';
 import type { ListingRules, TradeCandidatePokemon } from '../PokemonToList';
 
 export type TradeListingSummary = TradeListingCard;
-
-export type TradedPokemon = {
-  name: string;
-  level: number;
-  boost: number;
-  isShiny: boolean;
-};
-
-export type RecentTrade = {
-  id: string;
-  sellerId: string;
-  sellerName: string;
-  buyerId: string | null;
-  buyerName: string | null;
-  listedPokemon: TradedPokemon;
-  offeredPokemon: TradedPokemon[];
-  offeredItems: string[];
-  tradedAgo: string;
-};
 
 export type TradeListingFilters = {
   search: string | null;

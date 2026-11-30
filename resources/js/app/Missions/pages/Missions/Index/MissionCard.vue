@@ -72,13 +72,13 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import MissionDifficultyBadge from '@/shared/components/game/MissionDifficultyBadge.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import { Card } from '@/shared/components/ui/card';
 import { Progress } from '@/shared/components/ui/progress';
 import { cn } from '@/shared/lib/utils';
 import type { Mission } from '../../../types/page-props/MissionsIndexPageProps';
 import MissionClaimButton from './MissionClaimButton.vue';
-import MissionDifficultyBadge from './MissionDifficultyBadge.vue';
 import MissionRerollButton from './MissionRerollButton.vue';
 import MissionRewardList from './MissionRewardList.vue';
 
