@@ -135,6 +135,8 @@ One name per idea, used everywhere: specs, code, database, tests and UI. When yo
 | Mission goal | `MissionGoal` | What a mission counts (`CATCH_POKEMON_OF_TYPE`). |
 | Daily template | `missions.daily_templates`, `DailyMissionRoller`, `NewDailyMission` | A template ("Catch {target} {type} Pokémon") rolled into a concrete daily mission with a `description`. |
 | Progress / target | `progress`, `target` | "3 / 5". |
+| Advance progress | `AdvanceMissionsAction`, `MissionGoalChecker`, `AdvanceMissionsOn{Event}` listeners | An event adds to every open mission whose goal and parameters fit; reach goals keep the highest value. |
+| Catch source | `CatchSource` (`WILD`, `EGG`) on `PokemonCaught` | Wild catches count for "Catch" goals, egg catches for "Hatch eggs". |
 | Claim | `ClaimMissionAction`, `claimed_at` | Pressing Claim gives the reward. |
 | Reroll | `RerollDailyMissionAction`, `last_reroll_on` | One per day. |
 | Streak | `mission_streak`, `streak_last_completed_on` | Days in a row with all 3 dailies done. |

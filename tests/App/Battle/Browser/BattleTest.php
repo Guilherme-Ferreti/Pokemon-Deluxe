@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Pokemon\Events\PokemonCaught;
+use Illuminate\Support\Facades\Event;
 use Shared\Enums\BattleLogKind;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\BattleType;
@@ -460,6 +462,7 @@ it('throws a ball from the throw ball dialog and shows the caught result card', 
         ),
     ]);
 
+    Event::fake([PokemonCaught::class]);
     RandomHelper::fake([true]);
 
     actingAs($user);

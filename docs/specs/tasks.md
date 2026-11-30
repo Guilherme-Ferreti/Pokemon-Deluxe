@@ -1915,7 +1915,7 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 
 ### 5.5 Advance progress
 
-- [ ] Done
+- [x] Done
 
 **Goal:** events move missions forward.
 
@@ -1928,6 +1928,8 @@ Read [05-missions.md](05-missions.md) first, including its "Starting content" an
 **Tests:** matching and non-matching parameters; caps at target; completed once; reach goals use the highest value; egg catches don't count as catches.
 
 **Done when:** catching advances the right missions.
+
+- As built: `PokemonCaught` carries `source` as `Shared\Enums\CatchSource`, `types` as a `list<PokemonType>`, `area` as a nullable `Area` (always `null` for eggs) and `isLegendary` as legendary or mythical. `MissionGoalChecker` also checks the goal itself: `CATCH_SHINY` needs `isShiny` and `CATCH_LEGENDARY` needs `isLegendary`, so the listener sends every wild catch to all six `CATCH_*` goals with the same context. A mission's `type`, `area` and `level` parameters only apply when it has them; a missing context value never fits. `AdvanceMissionsAction` takes `$context` with a default of `[]`, runs in one transaction under the player's row lock (taken by `EnsureDailyMissionsAction`), and only advances today's dailies and achievements that are not completed, so `completed_at` is set once. The listener runs synchronously.
 
 ### 5.6 Events for the other goals
 

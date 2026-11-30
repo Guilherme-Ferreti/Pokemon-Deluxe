@@ -8,6 +8,7 @@ use App\Pokemon\Events\PokemonCaught;
 use App\Pokemon\Exceptions\IncubatorEggNotReadyToCatchException;
 use App\Pokemon\Exceptions\IncubatorNotActiveException;
 use Illuminate\Support\Facades\Event;
+use Shared\Enums\CatchSource;
 use Shared\Models\Incubation;
 use Shared\Models\InventoryItem;
 use Shared\Models\Pokeball;
@@ -69,7 +70,12 @@ it('announces the caught pokemon to other domains', function () {
     Event::assertDispatchedTimes(PokemonCaught::class, 1);
     Event::assertDispatched(
         PokemonCaught::class,
-        fn (PokemonCaught $event) => $event->pokemonId === $pokemon->id && $event->userId === $user->id,
+        fn (PokemonCaught $event) => $event->pokemonId === $pokemon->id
+            && $event->userId === $user->id
+            && $event->source === CatchSource::EGG
+            && $event->speciesId === $pokemon->species_id
+            && $event->area === null
+            && $event->level === 1,
     );
 });
 

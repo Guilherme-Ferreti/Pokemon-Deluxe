@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Event;
 use Shared\Enums\BattleLogKind;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\BattleType;
+use Shared\Enums\CatchSource;
 use Shared\Enums\PokemonGender;
 use Shared\Enums\PokemonGenderRate;
 use Shared\Enums\PokemonType;
@@ -102,11 +103,22 @@ it('catches the wild pokemon, which joins the party, and ends the battle as caug
         ])
         ->and($pokemon->fresh()?->experience)->toBe(50_375);
 
-    Event::assertDispatched(PokemonCaught::class, fn (PokemonCaught $event) => $event->pokemonId === $caughtPokemon->id && $event->userId === $user->id);
+    Event::assertDispatched(
+        PokemonCaught::class,
+        fn (PokemonCaught $event) => $event->pokemonId === $caughtPokemon->id
+            && $event->userId === $user->id
+            && $event->source === CatchSource::WILD
+            && $event->speciesId === $pidgey->id
+            && $event->types === [PokemonType::NORMAL]
+            && $event->level === 50
+            && $event->isShiny,
+    );
     Event::assertDispatched(BattleEnded::class, fn (BattleEnded $event) => $event->status === BattleStatus::CAUGHT && $event->isWin);
 });
 
 it('sends the caught pokemon to the box when the party is full', function () {
+    Event::fake([PokemonCaught::class]);
+
     config()->set('game.user.max_party_size', 1);
 
     $user       = User::factory()->create();

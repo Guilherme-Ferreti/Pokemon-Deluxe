@@ -30,6 +30,7 @@ use Illuminate\Support\Facades\Pipeline;
 use Shared\Enums\BattleLogKind;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\BattleType;
+use Shared\Enums\CatchSource;
 use Shared\Helpers\RandomHelper;
 use Shared\Models\Battle;
 use Shared\Models\Pokeball;
@@ -61,10 +62,27 @@ final class ThrowBallAction
         );
 
         if ($this->caughtPokemon instanceof Pokemon) {
-            PokemonCaught::dispatch($this->caughtPokemon->id, $this->user->id);
+            $this->dispatchPokemonCaught($this->caughtPokemon);
         }
 
         return $this->battle;
+    }
+
+    private function dispatchPokemonCaught(Pokemon $caughtPokemon): void
+    {
+        $species = $this->catchContext->wildSpecies;
+
+        PokemonCaught::dispatch(
+            pokemonId: $caughtPokemon->id,
+            userId: $this->user->id,
+            source: CatchSource::WILD,
+            speciesId: $species->id,
+            types: array_values($species->types->all()),
+            area: $this->battle->state->area,
+            level: $caughtPokemon->level,
+            isShiny: $caughtPokemon->is_shiny,
+            isLegendary: $species->is_legendary || $species->is_mythical,
+        );
     }
 
     private function throwBall(): void

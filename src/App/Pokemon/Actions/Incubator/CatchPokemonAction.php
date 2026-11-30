@@ -15,6 +15,7 @@ use App\Pokemon\ValueObjects\NewPokemon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use LogicException;
+use Shared\Enums\CatchSource;
 use Shared\Enums\IncubationStatus;
 use Shared\Models\Incubation;
 use Shared\Models\Pokeball;
@@ -67,7 +68,24 @@ final class CatchPokemonAction
             $this->markEggAsCaught();
         });
 
-        PokemonCaught::dispatch($this->pokemon->id, $this->user->id);
+        $this->dispatchPokemonCaught();
+    }
+
+    private function dispatchPokemonCaught(): void
+    {
+        $species = $this->pokemon->species;
+
+        PokemonCaught::dispatch(
+            pokemonId: $this->pokemon->id,
+            userId: $this->user->id,
+            source: CatchSource::EGG,
+            speciesId: $species->id,
+            types: array_values($species->types->all()),
+            area: null,
+            level: $this->pokemon->level,
+            isShiny: $this->pokemon->is_shiny,
+            isLegendary: $species->is_legendary || $species->is_mythical,
+        );
     }
 
     private function loadIncubator(): void

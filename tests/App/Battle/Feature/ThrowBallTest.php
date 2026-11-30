@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Pokemon\Events\PokemonCaught;
+use Illuminate\Support\Facades\Event;
 use Shared\Enums\BattleStatus;
 use Shared\Enums\BattleType;
 use Shared\Enums\PokemonGender;
@@ -71,6 +73,7 @@ it('catches the wild pokemon with the chosen ball', function () {
 
     InventoryItem::factory()->for($user)->pokeball($pokeBall)->create(['quantity' => 3]);
 
+    Event::fake([PokemonCaught::class]);
     RandomHelper::fake([true]);
 
     actingAs($user)
