@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Eloquent\Factories\Sequence;
 use Shared\Models\Battle;
 use Shared\Models\Pokemon;
+use Shared\Models\Species;
 use Shared\Models\User;
 
 use function Pest\Laravel\actingAs;
@@ -22,7 +24,9 @@ it('loads the party page without errors', function () {
 
 it('shows party pokemon in sending-out order with the first one leading', function () {
     $user         = User::factory()->create();
-    $partyPokemon = Pokemon::factory(6)->for($user)->inParty()->create(['boost' => 12]);
+    $partyPokemon = Pokemon::factory(6)->for($user)->inParty()
+        ->sequence(fn (Sequence $sequence) => ['species_id' => Species::factory()->create(['name' => ['Bulbasaur', 'Charmander', 'Squirtle', 'Pikachu', 'Eevee', 'Snorlax'][$sequence->index]])])
+        ->create(['boost' => 12]);
 
     actingAs($user);
 

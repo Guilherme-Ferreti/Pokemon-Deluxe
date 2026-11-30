@@ -36,10 +36,10 @@ final class StartTrainerBattleAction
     /** @var list<TrainerPokemon|OpponentPokemon> */
     private array $opponentTeam;
 
-    private ?Trainer $trainer;
+    private ?Trainer $trainer = null;
 
     /** @var list<string>|null */
-    private ?array $playerPokemonIds;
+    private ?array $playerPokemonIds = null;
 
     private bool $healsAfter;
 

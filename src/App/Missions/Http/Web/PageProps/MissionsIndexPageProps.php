@@ -18,12 +18,12 @@ use Shared\Models\UserMission;
  * @phpstan-type MissionProp array{id: string, difficulty: string|null, description: string, progress: int, target: int, isCompleted: bool, isClaimed: bool, reward: array{money: int, items: list<array{name: string, sprite: string|null}>}}
  * @phpstan-type AchievementGroupProp array{category: string, label: string, completedCount: int, achievements: array<int, MissionProp>}
  */
-final class MissionsIndexPageProps implements ProvidesInertiaProperties
+final readonly class MissionsIndexPageProps implements ProvidesInertiaProperties
 {
     /**
      * @param  Collection<int, UserMission>  $todaysDailies
      */
-    public function __construct(private readonly Collection $todaysDailies) {}
+    public function __construct(private Collection $todaysDailies) {}
 
     /**
      * @return array<string, mixed>

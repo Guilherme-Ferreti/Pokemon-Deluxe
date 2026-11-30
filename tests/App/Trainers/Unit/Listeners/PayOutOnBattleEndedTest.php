@@ -141,7 +141,7 @@ it('pays nothing and records nothing for a loss, a run or an Elite Four battle',
     assertDatabaseCount(TrainerVictory::class, 0);
 
     expect($user->fresh()?->money)->toBe(0)
-        ->and(Battle::query()->findOrFail($event->battleId)->state->log)->toBe([]);
+        ->and(Battle::query()->findOrFail($event->battleId)->state->log)->toBeEmpty();
 })->with([
     'loss'       => [BattleType::TRAINER, BattleStatus::LOST],
     'run'        => [BattleType::TRAINER, BattleStatus::FORFEITED],

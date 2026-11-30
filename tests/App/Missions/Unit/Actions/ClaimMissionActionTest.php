@@ -42,9 +42,8 @@ it('refuses a mission that is not completed', function () {
     $mission = UserMission::factory()->for($user)->create(['reward' => new MissionReward(money: 1_000)]);
 
     expect(fn () => new ClaimMissionAction()->handle($mission))
-        ->toThrow(MissionNotClaimableException::class, 'Finish this mission before claiming its reward.');
-
-    expect($user->fresh()->money)->toBe(500)
+        ->toThrow(MissionNotClaimableException::class, 'Finish this mission before claiming its reward.')
+        ->and($user->fresh()->money)->toBe(500)
         ->and($mission->fresh()?->claimed_at)->toBeNull();
 });
 
@@ -58,9 +57,8 @@ it('refuses an overflowing reward unless the overflow is accepted', function () 
         new MissionRewardItem(quantity: 5, itemType: InventoryItemType::POKEBALL, slug: $pokeball->slug),
     ])]);
 
-    expect(fn () => new ClaimMissionAction()->handle($mission))->toThrow(RewardOverflowException::class);
-
-    expect($user->fresh()->money)->toBe(500)
+    expect(fn () => new ClaimMissionAction()->handle($mission))->toThrow(RewardOverflowException::class)
+        ->and($user->fresh()->money)->toBe(500)
         ->and($pokeballs->fresh()->quantity)->toBe(8)
         ->and($mission->fresh()?->claimed_at)->toBeNull();
 

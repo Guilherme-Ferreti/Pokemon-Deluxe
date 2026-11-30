@@ -105,7 +105,7 @@ final class DailyMissionRoller
     private function describe(string $description, int $target, array $goalParameters): string
     {
         $forms       = explode('|', $description);
-        $description = $target === 1 ? $forms[0] : $forms[array_key_last($forms)];
+        $description = $target === 1 ? $forms[0] : array_last($forms);
 
         return strtr($description, [
             '{target}' => (string) $target,

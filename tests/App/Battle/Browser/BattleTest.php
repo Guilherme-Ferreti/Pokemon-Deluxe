@@ -219,6 +219,7 @@ it('sends out another pokemon from the team rail after a faint', function () {
         ->assertButtonDisabled('@battle-throw-ball-button')
         ->assertButtonDisabled('@battle-team-rail__send-out-button')
         ->click('@battle-team-rail__pokemon-2-radio')
+        ->wait(1)
         ->assertButtonEnabled('@battle-team-rail__send-out-button')
         ->click('@battle-team-rail__send-out-button')
         ->wait(1)
@@ -349,6 +350,7 @@ it('switches from the team rail to another pokemon, which the opponent then atta
         ->assertScript('document.querySelectorAll(\'[data-test="battle-team-rail"] [data-state="checked"]\').length', 0)
         ->assertButtonDisabled('@battle-team-rail__switch-button')
         ->click('@battle-team-rail__pokemon-2-radio')
+        ->wait(1)
         ->assertButtonEnabled('@battle-team-rail__switch-button')
         ->click('@battle-team-rail__switch-button')
         ->wait(1)
@@ -1116,6 +1118,7 @@ it('shows a pokemon details in a sheet from its portrait on a phone, without pic
         ->assertMissing('@pokemon-details-sheet')
         ->assertButtonDisabled('@battle-team-rail__switch-button')
         ->click('@battle-team-rail__pokemon-2-radio')
+        ->wait(1)
         ->assertButtonEnabled('@battle-team-rail__switch-button')
         ->assertNoJavascriptErrors();
 });
@@ -1170,6 +1173,7 @@ it('clears the bench pick when the pokemon in battle faints or the battle ends',
     visit(route('battle.web.show'))
         ->resize(1440, 900)
         ->click('@battle-team-rail__pokemon-2-radio')
+        ->wait(1)
         ->assertButtonEnabled('@battle-team-rail__switch-button')
         ->click('@moves-card__attack-button')
         ->wait(1)
