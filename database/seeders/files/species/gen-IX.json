@@ -7,6 +7,7 @@
             "grass"
         ],
         "pokedex_number": 906,
+        "pokedex_order": 1191,
         "genus": "Grass Cat Pokémon",
         "flavor_text": "The sweet scent its body gives off mesmerizes those around it. The scent grows stronger when this Pokémon is in the sun.",
         "sprites": {
@@ -31,6 +32,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 1,
@@ -52,6 +54,7 @@
             "grass"
         ],
         "pokedex_number": 907,
+        "pokedex_order": 1192,
         "genus": "Grass Cat Pokémon",
         "flavor_text": "The hardness of Floragato’s fur depends on the Pokémon’s mood. When Floragato is prepared to battle, its fur becomes pointed and needle sharp.",
         "sprites": {
@@ -76,6 +79,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 16,
         "wild_max_level": 20,
         "gender_rate": 1,
@@ -98,6 +102,7 @@
             "dark"
         ],
         "pokedex_number": 908,
+        "pokedex_order": 1193,
         "genus": "Magician Pokémon",
         "flavor_text": "With skillful misdirection, it rigs foes with pollen-packed flower bombs. Meowscarada sets off the bombs before its foes realize what’s going on.",
         "sprites": {
@@ -122,6 +127,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 36,
         "wild_max_level": 40,
         "gender_rate": 1,
@@ -136,6 +142,7 @@
             "fire"
         ],
         "pokedex_number": 909,
+        "pokedex_order": 1194,
         "genus": "Fire Croc Pokémon",
         "flavor_text": "Its flame sac is small, so energy is always leaking out. This energy is released from the dent atop Fuecoco’s head and flickers to and fro.",
         "sprites": {
@@ -160,6 +167,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 1,
@@ -181,6 +189,7 @@
             "fire"
         ],
         "pokedex_number": 910,
+        "pokedex_order": 1195,
         "genus": "Fire Croc Pokémon",
         "flavor_text": "The valve in Crocalor’s flame sac is closely connected to its vocal cords. This Pokémon utters a guttural cry as it spews flames every which way.",
         "sprites": {
@@ -205,6 +214,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 16,
         "wild_max_level": 20,
         "gender_rate": 1,
@@ -227,6 +237,7 @@
             "ghost"
         ],
         "pokedex_number": 911,
+        "pokedex_order": 1196,
         "genus": "Singer Pokémon",
         "flavor_text": "Skeledirge’s gentle singing soothes the souls of all that hear it. It burns its enemies to a crisp with flames of over 5,400 degrees Fahrenheit.",
         "sprites": {
@@ -251,6 +262,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 36,
         "wild_max_level": 40,
         "gender_rate": 1,
@@ -265,6 +277,7 @@
             "water"
         ],
         "pokedex_number": 912,
+        "pokedex_order": 1197,
         "genus": "Duckling Pokémon",
         "flavor_text": "Its strong legs let it easily swim around in even fast-flowing rivers. It likes to keep things tidy and is prone to overthinking things.",
         "sprites": {
@@ -289,6 +302,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 1,
@@ -310,6 +324,7 @@
             "water"
         ],
         "pokedex_number": 913,
+        "pokedex_order": 1198,
         "genus": "Practicing Pokémon",
         "flavor_text": "The hardworking Quaxwell observes people and Pokémon from various regions and incorporates their movements into its own dance routines.",
         "sprites": {
@@ -334,6 +349,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 16,
         "wild_max_level": 20,
         "gender_rate": 1,
@@ -356,6 +372,7 @@
             "fighting"
         ],
         "pokedex_number": 914,
+        "pokedex_order": 1199,
         "genus": "Dancer Pokémon",
         "flavor_text": "Dancing in ways that evoke far-away places, this Pokémon mesmerizes all that see it. Flourishes of its decorative water feathers slice into its foes.",
         "sprites": {
@@ -380,6 +397,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 36,
         "wild_max_level": 40,
         "gender_rate": 1,
@@ -394,6 +412,7 @@
             "normal"
         ],
         "pokedex_number": 915,
+        "pokedex_order": 1200,
         "genus": "Hog Pokémon",
         "flavor_text": "This Pokémon spurns all but the finest of foods. Its body gives off an herblike scent that bug Pokémon detest.",
         "sprites": {
@@ -418,6 +437,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -439,6 +459,7 @@
             "normal"
         ],
         "pokedex_number": 916,
+        "pokedex_order": 1201,
         "genus": "Hog Pokémon",
         "flavor_text": "Oinkologne is proud of its fine, glossy skin. It emits a concentrated scent from the tip of its tail.",
         "sprites": {
@@ -463,6 +484,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 100,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -477,6 +499,7 @@
             "bug"
         ],
         "pokedex_number": 917,
+        "pokedex_order": 1202,
         "genus": "String Ball Pokémon",
         "flavor_text": "The thread it secretes from its rear is as strong as wire. The secret behind the thread’s strength is the topic of ongoing research.",
         "sprites": {
@@ -501,6 +524,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -522,6 +546,7 @@
             "bug"
         ],
         "pokedex_number": 918,
+        "pokedex_order": 1203,
         "genus": "Trap Pokémon",
         "flavor_text": "Spidops covers its territory in tough, sticky threads to set up traps for intruders.",
         "sprites": {
@@ -546,6 +571,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 120,
+        "evolution_stage": 2,
         "wild_min_level": 15,
         "wild_max_level": 19,
         "gender_rate": 4,
@@ -560,6 +586,7 @@
             "bug"
         ],
         "pokedex_number": 919,
+        "pokedex_order": 1204,
         "genus": "Grasshopper Pokémon",
         "flavor_text": "It’s highly skilled at a fighting style in which it uses its jumping capabilities to dodge incoming attacks while also dealing damage to opponents.",
         "sprites": {
@@ -584,6 +611,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -606,6 +634,7 @@
             "dark"
         ],
         "pokedex_number": 920,
+        "pokedex_order": 1205,
         "genus": "Grasshopper Pokémon",
         "flavor_text": "It uses its normally folded third set of legs when in Showdown Mode. This places a huge burden on its body, so it can’t stay in this mode for long.",
         "sprites": {
@@ -630,6 +659,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 2,
         "wild_min_level": 24,
         "wild_max_level": 28,
         "gender_rate": 4,
@@ -644,6 +674,7 @@
             "electric"
         ],
         "pokedex_number": 921,
+        "pokedex_order": 1206,
         "genus": "Mouse Pokémon",
         "flavor_text": "The pads of its paws are electricity-discharging organs. Pawmi fires electricity from its forepaws while standing unsteadily on its hind legs.",
         "sprites": {
@@ -668,6 +699,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -690,6 +722,7 @@
             "fighting"
         ],
         "pokedex_number": 922,
+        "pokedex_order": 1207,
         "genus": "Mouse Pokémon",
         "flavor_text": "Pawmo uses a unique fighting technique in which it uses its forepaws to strike foes and zap them with electricity from its paw pads simultaneously.",
         "sprites": {
@@ -714,6 +747,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 80,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -736,6 +770,7 @@
             "fighting"
         ],
         "pokedex_number": 923,
+        "pokedex_order": 1208,
         "genus": "Hands-On Pokémon",
         "flavor_text": "Pawmot’s fluffy fur acts as a battery. It can store the same amount of electricity as an electric car.",
         "sprites": {
@@ -760,6 +795,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 30,
         "wild_max_level": 34,
         "gender_rate": 4,
@@ -774,6 +810,7 @@
             "normal"
         ],
         "pokedex_number": 924,
+        "pokedex_order": 1209,
         "genus": "Couple Pokémon",
         "flavor_text": "The pair sticks together no matter what. They split any food they find exactly in half and then eat it together.",
         "sprites": {
@@ -798,6 +835,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 150,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -825,6 +863,7 @@
             "normal"
         ],
         "pokedex_number": 925,
+        "pokedex_order": 1210,
         "genus": "Family Pokémon",
         "flavor_text": "The larger pair protects the little ones during battles. When facing strong opponents, the whole group will join the fight.",
         "sprites": {
@@ -849,6 +888,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 75,
+        "evolution_stage": 2,
         "wild_min_level": 25,
         "wild_max_level": 29,
         "gender_rate": -1,
@@ -863,6 +903,7 @@
             "normal"
         ],
         "pokedex_number": 925,
+        "pokedex_order": 1211,
         "genus": "Family Pokémon",
         "flavor_text": "The larger pair protects the little ones during battles. When facing strong opponents, the whole group will join the fight.",
         "sprites": {
@@ -887,6 +928,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 75,
+        "evolution_stage": 2,
         "wild_min_level": 25,
         "wild_max_level": 29,
         "gender_rate": -1,
@@ -901,6 +943,7 @@
             "fairy"
         ],
         "pokedex_number": 926,
+        "pokedex_order": 1212,
         "genus": "Puppy Pokémon",
         "flavor_text": "The yeast in Fidough’s breath is useful for cooking, so this Pokémon has been protected by people since long ago.",
         "sprites": {
@@ -925,6 +968,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -946,6 +990,7 @@
             "fairy"
         ],
         "pokedex_number": 927,
+        "pokedex_order": 1213,
         "genus": "Dog Pokémon",
         "flavor_text": "The surface of this Pokémon’s skin hardens when exposed to intense heat, and its body has an appetizing aroma.",
         "sprites": {
@@ -970,6 +1015,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 90,
+        "evolution_stage": 2,
         "wild_min_level": 26,
         "wild_max_level": 30,
         "gender_rate": 4,
@@ -985,6 +1031,7 @@
             "normal"
         ],
         "pokedex_number": 928,
+        "pokedex_order": 1214,
         "genus": "Olive Pokémon",
         "flavor_text": "This Pokémon converts nutrients into oil, which it stores in the fruit on its head. It can easily go a whole week without eating or drinking.",
         "sprites": {
@@ -1009,6 +1056,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1031,6 +1079,7 @@
             "normal"
         ],
         "pokedex_number": 929,
+        "pokedex_order": 1215,
         "genus": "Olive Pokémon",
         "flavor_text": "It basks in the sun to its heart’s content until the fruits on its head ripen. After that, Dolliv departs from human settlements and goes on a journey.",
         "sprites": {
@@ -1055,6 +1104,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 120,
+        "evolution_stage": 2,
         "wild_min_level": 25,
         "wild_max_level": 29,
         "gender_rate": 4,
@@ -1077,6 +1127,7 @@
             "normal"
         ],
         "pokedex_number": 930,
+        "pokedex_order": 1216,
         "genus": "Olive Pokémon",
         "flavor_text": "This Pokémon drives back enemies by launching its rich, aromatic oil at them with enough force to smash a boulder.",
         "sprites": {
@@ -1101,6 +1152,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 35,
         "wild_max_level": 39,
         "gender_rate": 4,
@@ -1116,6 +1168,7 @@
             "flying"
         ],
         "pokedex_number": 931,
+        "pokedex_order": 1217,
         "genus": "Parrot Pokémon",
         "flavor_text": "Green-feathered flocks hold the most sway. When they’re out searching for food in the mornings and evenings, it gets very noisy.",
         "sprites": {
@@ -1140,6 +1193,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1155,6 +1209,7 @@
             "flying"
         ],
         "pokedex_number": 931,
+        "pokedex_order": 1218,
         "genus": "Parrot Pokémon",
         "flavor_text": "Green-feathered flocks hold the most sway. When they’re out searching for food in the mornings and evenings, it gets very noisy.",
         "sprites": {
@@ -1179,6 +1234,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1194,6 +1250,7 @@
             "flying"
         ],
         "pokedex_number": 931,
+        "pokedex_order": 1219,
         "genus": "Parrot Pokémon",
         "flavor_text": "Green-feathered flocks hold the most sway. When they’re out searching for food in the mornings and evenings, it gets very noisy.",
         "sprites": {
@@ -1218,6 +1275,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1233,6 +1291,7 @@
             "flying"
         ],
         "pokedex_number": 931,
+        "pokedex_order": 1220,
         "genus": "Parrot Pokémon",
         "flavor_text": "Green-feathered flocks hold the most sway. When they’re out searching for food in the mornings and evenings, it gets very noisy.",
         "sprites": {
@@ -1257,6 +1316,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1271,6 +1331,7 @@
             "rock"
         ],
         "pokedex_number": 932,
+        "pokedex_order": 1221,
         "genus": "Rock Salt Pokémon",
         "flavor_text": "The ground scrapes its body as it travels, causing it to leave salt behind. Salt is constantly being created and replenished inside Nacli’s body.",
         "sprites": {
@@ -1295,6 +1356,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1316,6 +1378,7 @@
             "rock"
         ],
         "pokedex_number": 933,
+        "pokedex_order": 1222,
         "genus": "Rock Salt Pokémon",
         "flavor_text": "It compresses rock salt inside its body and shoots out hardened salt pellets with enough force to perforate an iron sheet.",
         "sprites": {
@@ -1340,6 +1403,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 120,
+        "evolution_stage": 2,
         "wild_min_level": 24,
         "wild_max_level": 28,
         "gender_rate": 4,
@@ -1361,6 +1425,7 @@
             "rock"
         ],
         "pokedex_number": 934,
+        "pokedex_order": 1223,
         "genus": "Rock Salt Pokémon",
         "flavor_text": "Many Pokémon gather around Garganacl, hoping to lick at its mineral-rich salt.",
         "sprites": {
@@ -1385,6 +1450,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 38,
         "wild_max_level": 42,
         "gender_rate": 4,
@@ -1399,6 +1465,7 @@
             "fire"
         ],
         "pokedex_number": 935,
+        "pokedex_order": 1224,
         "genus": "Fire Child Pokémon",
         "flavor_text": "Its firepower increases when it fights, reaching over 1,800 degrees Fahrenheit. It likes berries that are rich in fat.",
         "sprites": {
@@ -1423,6 +1490,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 90,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1451,6 +1519,7 @@
             "psychic"
         ],
         "pokedex_number": 936,
+        "pokedex_order": 1225,
         "genus": "Fire Warrior Pokémon",
         "flavor_text": "This Pokémon clads itself in armor that has been fortified by psychic and fire energy, and it shoots blazing fireballs.",
         "sprites": {
@@ -1475,6 +1544,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -1490,6 +1560,7 @@
             "ghost"
         ],
         "pokedex_number": 937,
+        "pokedex_order": 1226,
         "genus": "Fire Blades Pokémon",
         "flavor_text": "An old set of armor steeped in grudges caused this Pokémon’s evolution. Ceruledge cuts its enemies to pieces without mercy.",
         "sprites": {
@@ -1514,6 +1585,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -1528,6 +1600,7 @@
             "electric"
         ],
         "pokedex_number": 938,
+        "pokedex_order": 1227,
         "genus": "EleTadpole Pokémon",
         "flavor_text": "It floats using the electricity stored in its body. When thunderclouds are around, Tadbulb will float higher off the ground.",
         "sprites": {
@@ -1552,6 +1625,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1573,6 +1647,7 @@
             "electric"
         ],
         "pokedex_number": 939,
+        "pokedex_order": 1228,
         "genus": "EleFrog Pokémon",
         "flavor_text": "What appear to be eyeballs are actually organs for discharging the electricity generated by Bellibolt’s belly-button dynamo.",
         "sprites": {
@@ -1597,6 +1672,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 50,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -1612,6 +1688,7 @@
             "flying"
         ],
         "pokedex_number": 940,
+        "pokedex_order": 1229,
         "genus": "Storm Petrel Pokémon",
         "flavor_text": "These Pokémon make their nests on coastal cliffs. The nests have a strange, crackling texture, and they’re a popular delicacy.",
         "sprites": {
@@ -1636,6 +1713,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 180,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1658,6 +1736,7 @@
             "flying"
         ],
         "pokedex_number": 941,
+        "pokedex_order": 1230,
         "genus": "Frigatebird Pokémon",
         "flavor_text": "It uses its throat sac to store electricity generated by its wings. There’s hardly any oil in its feathers, so it is a poor swimmer.",
         "sprites": {
@@ -1682,6 +1761,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 90,
+        "evolution_stage": 2,
         "wild_min_level": 25,
         "wild_max_level": 29,
         "gender_rate": 4,
@@ -1696,6 +1776,7 @@
             "dark"
         ],
         "pokedex_number": 942,
+        "pokedex_order": 1231,
         "genus": "Rascal Pokémon",
         "flavor_text": "Its well-developed jaw and fangs are strong enough to crunch through boulders, and its thick fat makes for an excellent defense.",
         "sprites": {
@@ -1720,6 +1801,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 150,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1741,6 +1823,7 @@
             "dark"
         ],
         "pokedex_number": 943,
+        "pokedex_order": 1232,
         "genus": "Boss Pokémon",
         "flavor_text": "Mabosstiff loves playing with children. Though usually gentle, it takes on an intimidating look when protecting its family.",
         "sprites": {
@@ -1765,6 +1848,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 75,
+        "evolution_stage": 2,
         "wild_min_level": 30,
         "wild_max_level": 34,
         "gender_rate": 4,
@@ -1780,6 +1864,7 @@
             "normal"
         ],
         "pokedex_number": 944,
+        "pokedex_order": 1233,
         "genus": "Toxic Mouse Pokémon",
         "flavor_text": "To keep enemies away from its territory, it paints markings around its nest using a poisonous liquid that has an acrid odor.",
         "sprites": {
@@ -1804,6 +1889,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1826,6 +1912,7 @@
             "normal"
         ],
         "pokedex_number": 945,
+        "pokedex_order": 1234,
         "genus": "Toxic Monkey Pokémon",
         "flavor_text": "Each Grafaiai paints its own individual pattern, and it will paint that same pattern over and over again throughout its life.",
         "sprites": {
@@ -1850,6 +1937,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 90,
+        "evolution_stage": 2,
         "wild_min_level": 28,
         "wild_max_level": 32,
         "gender_rate": 4,
@@ -1865,6 +1953,7 @@
             "ghost"
         ],
         "pokedex_number": 946,
+        "pokedex_order": 1235,
         "genus": "Tumbleweed Pokémon",
         "flavor_text": "Not even Bramblin knows where it is headed as it tumbles across the wilderness, blown by the wind. It loathes getting wet.",
         "sprites": {
@@ -1889,6 +1978,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1911,6 +2001,7 @@
             "ghost"
         ],
         "pokedex_number": 947,
+        "pokedex_order": 1236,
         "genus": "Tumbleweed Pokémon",
         "flavor_text": "Brambleghast wanders around arid regions. On rare occasions, mass outbreaks of these Pokémon will bury an entire town.",
         "sprites": {
@@ -1935,6 +2026,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 20,
         "wild_max_level": 24,
         "gender_rate": 4,
@@ -1950,6 +2042,7 @@
             "grass"
         ],
         "pokedex_number": 948,
+        "pokedex_order": 1237,
         "genus": "Woodear Pokémon",
         "flavor_text": "Though it looks like Tentacool, Toedscool is a completely different species. Its legs may be thin, but it can run at a speed of 30 mph.",
         "sprites": {
@@ -1974,6 +2067,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -1996,6 +2090,7 @@
             "grass"
         ],
         "pokedex_number": 949,
+        "pokedex_order": 1238,
         "genus": "Woodear Pokémon",
         "flavor_text": "It coils its 10 tentacles around prey and sucks out their nutrients, causing the prey pain. The folds along the rim of its head are a popular delicacy.",
         "sprites": {
@@ -2020,6 +2115,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 90,
+        "evolution_stage": 2,
         "wild_min_level": 30,
         "wild_max_level": 34,
         "gender_rate": 4,
@@ -2034,6 +2130,7 @@
             "rock"
         ],
         "pokedex_number": 950,
+        "pokedex_order": 1239,
         "genus": "Ambush Pokémon",
         "flavor_text": "This Pokémon lives on sheer cliffs. It sidesteps opponents’ attacks, then lunges for their weak spots with its claws.",
         "sprites": {
@@ -2058,6 +2155,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 120,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2072,6 +2170,7 @@
             "grass"
         ],
         "pokedex_number": 951,
+        "pokedex_order": 1240,
         "genus": "Spicy Pepper Pokémon",
         "flavor_text": "Traditional Paldean dishes can be extremely spicy because they include the shed front teeth of Capsakid among their ingredients.",
         "sprites": {
@@ -2096,6 +2195,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2118,6 +2218,7 @@
             "fire"
         ],
         "pokedex_number": 952,
+        "pokedex_order": 1241,
         "genus": "Spicy Pepper Pokémon",
         "flavor_text": "The green head has turned vicious due to the spicy chemicals stimulating its brain. Once it goes on a rampage, there is no stopping it.",
         "sprites": {
@@ -2142,6 +2243,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 75,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -2164,6 +2266,7 @@
             "fire"
         ],
         "pokedex_number": 952,
+        "pokedex_order": 1242,
         "genus": "Spicy Pepper Pokémon",
         "flavor_text": "The green head has turned vicious due to the spicy chemicals stimulating its brain. Once it goes on a rampage, there is no stopping it.",
         "sprites": {
@@ -2188,6 +2291,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": null,
+        "evolution_stage": 3,
         "wild_min_level": null,
         "wild_max_level": null,
         "gender_rate": 4,
@@ -2202,6 +2306,7 @@
             "bug"
         ],
         "pokedex_number": 953,
+        "pokedex_order": 1243,
         "genus": "Rolling Pokémon",
         "flavor_text": "It rolls its mud ball around while the energy it needs for evolution matures. Eventually the time comes for it to evolve.",
         "sprites": {
@@ -2226,6 +2331,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2248,6 +2354,7 @@
             "psychic"
         ],
         "pokedex_number": 954,
+        "pokedex_order": 1244,
         "genus": "Rolling Pokémon",
         "flavor_text": "An infant sleeps inside the ball. Rabsca rolls the ball soothingly with its legs to ensure the infant sleeps comfortably.",
         "sprites": {
@@ -2272,6 +2379,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 30,
         "wild_max_level": 34,
         "gender_rate": 4,
@@ -2286,6 +2394,7 @@
             "psychic"
         ],
         "pokedex_number": 955,
+        "pokedex_order": 1245,
         "genus": "Frill Pokémon",
         "flavor_text": "It spends its time running around wastelands. If anyone steals its beloved berries, it will chase them down and exact its revenge.",
         "sprites": {
@@ -2310,6 +2419,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 120,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2331,6 +2441,7 @@
             "psychic"
         ],
         "pokedex_number": 956,
+        "pokedex_order": 1246,
         "genus": "Ostrich Pokémon",
         "flavor_text": "It emits psychic power from the gaps between its multicolored frills and sprints at speeds greater than 120 mph.",
         "sprites": {
@@ -2355,6 +2466,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 60,
+        "evolution_stage": 2,
         "wild_min_level": 35,
         "wild_max_level": 39,
         "gender_rate": 4,
@@ -2370,6 +2482,7 @@
             "steel"
         ],
         "pokedex_number": 957,
+        "pokedex_order": 1247,
         "genus": "Metalsmith Pokémon",
         "flavor_text": "This Pokémon pounds iron scraps together to make a hammer. It will remake the hammer again and again until it’s satisfied with the result.",
         "sprites": {
@@ -2394,6 +2507,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 8,
@@ -2416,6 +2530,7 @@
             "steel"
         ],
         "pokedex_number": 958,
+        "pokedex_order": 1248,
         "genus": "Hammer Pokémon",
         "flavor_text": "These Pokémon make their homes in piles of scrap metal. They test the strength of each other’s hammers by smashing them together.",
         "sprites": {
@@ -2440,6 +2555,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 90,
+        "evolution_stage": 2,
         "wild_min_level": 24,
         "wild_max_level": 28,
         "gender_rate": 8,
@@ -2462,6 +2578,7 @@
             "steel"
         ],
         "pokedex_number": 959,
+        "pokedex_order": 1249,
         "genus": "Hammer Pokémon",
         "flavor_text": "The hammer tops 220 pounds, yet it gets swung around easily by Tinkaton as it steals whatever it pleases and carries its plunder back home.",
         "sprites": {
@@ -2486,6 +2603,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 38,
         "wild_max_level": 42,
         "gender_rate": 8,
@@ -2500,6 +2618,7 @@
             "water"
         ],
         "pokedex_number": 960,
+        "pokedex_order": 1250,
         "genus": "Garden Eel Pokémon",
         "flavor_text": "Though it looks like Diglett, Wiglett is an entirely different species. The resemblance seems to be a coincidental result of environmental adaptation.",
         "sprites": {
@@ -2524,6 +2643,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2545,6 +2665,7 @@
             "water"
         ],
         "pokedex_number": 961,
+        "pokedex_order": 1251,
         "genus": "Garden Eel Pokémon",
         "flavor_text": "A variety of fish Pokémon, Wugtrio was once considered to be a regional form of Dugtrio.",
         "sprites": {
@@ -2569,6 +2690,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 50,
+        "evolution_stage": 2,
         "wild_min_level": 26,
         "wild_max_level": 30,
         "gender_rate": 4,
@@ -2584,6 +2706,7 @@
             "dark"
         ],
         "pokedex_number": 962,
+        "pokedex_order": 1252,
         "genus": "Item Drop Pokémon",
         "flavor_text": "Bombirdier uses the apron on its chest to bundle up food, which it carries back to its nest. It enjoys dropping things that make loud noises.",
         "sprites": {
@@ -2608,6 +2731,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2622,6 +2746,7 @@
             "water"
         ],
         "pokedex_number": 963,
+        "pokedex_order": 1253,
         "genus": "Dolphin Pokémon",
         "flavor_text": "Its water ring is made from seawater mixed with a sticky fluid that Finizen secretes from its blowhole.",
         "sprites": {
@@ -2646,6 +2771,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 200,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2673,6 +2799,7 @@
             "water"
         ],
         "pokedex_number": 964,
+        "pokedex_order": 1254,
         "genus": "Dolphin Pokémon",
         "flavor_text": "Its physical capabilities are no different than a Finizen’s, but when its allies are in danger, it transforms and powers itself up.",
         "sprites": {
@@ -2697,6 +2824,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 38,
         "wild_max_level": 42,
         "gender_rate": 4,
@@ -2711,6 +2839,7 @@
             "water"
         ],
         "pokedex_number": 964,
+        "pokedex_order": 1255,
         "genus": "Dolphin Pokémon",
         "flavor_text": "Its physical capabilities are no different than a Finizen’s, but when its allies are in danger, it transforms and powers itself up.",
         "sprites": {
@@ -2735,6 +2864,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 38,
         "wild_max_level": 42,
         "gender_rate": 4,
@@ -2750,6 +2880,7 @@
             "poison"
         ],
         "pokedex_number": 965,
+        "pokedex_order": 1256,
         "genus": "Single-Cyl Pokémon",
         "flavor_text": "The steel section is Varoom’s actual body. This Pokémon clings to rocks and converts the minerals within into energy to fuel its activities.",
         "sprites": {
@@ -2774,6 +2905,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2796,6 +2928,7 @@
             "poison"
         ],
         "pokedex_number": 966,
+        "pokedex_order": 1257,
         "genus": "Multi-Cyl Pokémon",
         "flavor_text": "Revavroom viciously threatens others with the sound of its exhaust. It sticks its tongue out from its cylindrical mouth and sprays toxic fluids.",
         "sprites": {
@@ -2820,6 +2953,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 75,
+        "evolution_stage": 2,
         "wild_min_level": 40,
         "wild_max_level": 44,
         "gender_rate": 4,
@@ -2835,6 +2969,7 @@
             "normal"
         ],
         "pokedex_number": 967,
+        "pokedex_order": 1258,
         "genus": "Mount Pokémon",
         "flavor_text": "It can sprint at over 70 mph while carrying a human. The rider’s body heat warms Cyclizar’s back and lifts the Pokémon’s spirit.",
         "sprites": {
@@ -2859,6 +2994,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 190,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2873,6 +3009,7 @@
             "steel"
         ],
         "pokedex_number": 968,
+        "pokedex_order": 1259,
         "genus": "Earthworm Pokémon",
         "flavor_text": "This Pokémon lives in arid deserts. It maintains its metal body by consuming iron from the soil.",
         "sprites": {
@@ -2897,6 +3034,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2912,6 +3050,7 @@
             "poison"
         ],
         "pokedex_number": 969,
+        "pokedex_order": 1260,
         "genus": "Ore Pokémon",
         "flavor_text": "Glimmet’s toxic mineral crystals look just like flower petals. This Pokémon scatters poisonous powder like pollen to protect itself.",
         "sprites": {
@@ -2936,6 +3075,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 70,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -2958,6 +3098,7 @@
             "poison"
         ],
         "pokedex_number": 970,
+        "pokedex_order": 1261,
         "genus": "Ore Pokémon",
         "flavor_text": "Glimmora’s petals are made of crystallized poison energy. It has recently become evident that these petals resemble Tera Jewels.",
         "sprites": {
@@ -2982,6 +3123,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 2,
         "wild_min_level": 35,
         "wild_max_level": 39,
         "gender_rate": 4,
@@ -3004,6 +3146,7 @@
             "poison"
         ],
         "pokedex_number": 970,
+        "pokedex_order": 1262,
         "genus": "Ore Pokémon",
         "flavor_text": "Glimmora’s petals are made of crystallized poison energy. It has recently become evident that these petals resemble Tera Jewels.",
         "sprites": {
@@ -3028,6 +3171,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": null,
+        "evolution_stage": 3,
         "wild_min_level": null,
         "wild_max_level": null,
         "gender_rate": 4,
@@ -3042,6 +3186,7 @@
             "ghost"
         ],
         "pokedex_number": 971,
+        "pokedex_order": 1263,
         "genus": "Ghost Dog Pokémon",
         "flavor_text": "This friendly Pokémon doesn’t like being alone. Pay it even the slightest bit of attention, and it will follow you forever.",
         "sprites": {
@@ -3066,6 +3211,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 120,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3087,6 +3233,7 @@
             "ghost"
         ],
         "pokedex_number": 972,
+        "pokedex_order": 1264,
         "genus": "Ghost Dog Pokémon",
         "flavor_text": "A lovingly mourned Pokémon was reborn as Houndstone. It doesn’t like anyone touching the protuberance atop its head.",
         "sprites": {
@@ -3111,6 +3258,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 60,
+        "evolution_stage": 2,
         "wild_min_level": 30,
         "wild_max_level": 34,
         "gender_rate": 4,
@@ -3126,6 +3274,7 @@
             "fighting"
         ],
         "pokedex_number": 973,
+        "pokedex_order": 1265,
         "genus": "Synchronize Pokémon",
         "flavor_text": "Thanks to a behavior of theirs known as “synchronizing,” an entire flock of these Pokémon can attack simultaneously in perfect harmony.",
         "sprites": {
@@ -3150,6 +3299,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 100,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3164,6 +3314,7 @@
             "ice"
         ],
         "pokedex_number": 974,
+        "pokedex_order": 1266,
         "genus": "Terra Whale Pokémon",
         "flavor_text": "It lives in frigid regions in pods of five or so individuals. It loves the minerals found in snow and ice.",
         "sprites": {
@@ -3188,6 +3339,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 150,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3209,6 +3361,7 @@
             "ice"
         ],
         "pokedex_number": 975,
+        "pokedex_order": 1267,
         "genus": "Terra Whale Pokémon",
         "flavor_text": "Ice energy builds up in the horn on its upper jaw, causing the horn to reach cryogenic temperatures that freeze its surroundings.",
         "sprites": {
@@ -3233,6 +3386,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 50,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -3248,6 +3402,7 @@
             "psychic"
         ],
         "pokedex_number": 976,
+        "pokedex_order": 1268,
         "genus": "Jettison Pokémon",
         "flavor_text": "Veluza has excellent regenerative capabilities. It sheds spare flesh from its body to boost its agility, then charges at its prey.",
         "sprites": {
@@ -3272,6 +3427,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 100,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3286,6 +3442,7 @@
             "water"
         ],
         "pokedex_number": 977,
+        "pokedex_order": 1269,
         "genus": "Big Catfish Pokémon",
         "flavor_text": "It treats Tatsugiri like its boss and follows it loyally. Though powerful, Dondozo is apparently not very smart.",
         "sprites": {
@@ -3310,6 +3467,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3325,6 +3483,7 @@
             "water"
         ],
         "pokedex_number": 978,
+        "pokedex_order": 1270,
         "genus": "Mimicry Pokémon",
         "flavor_text": "Tatsugiri is an extremely cunning Pokémon. It feigns weakness to lure in prey, then orders its partner to attack.",
         "sprites": {
@@ -3349,6 +3508,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 100,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3383,6 +3543,7 @@
             "water"
         ],
         "pokedex_number": 978,
+        "pokedex_order": 1271,
         "genus": "Mimicry Pokémon",
         "flavor_text": "Tatsugiri is an extremely cunning Pokémon. It feigns weakness to lure in prey, then orders its partner to attack.",
         "sprites": {
@@ -3407,6 +3568,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 100,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3441,6 +3603,7 @@
             "water"
         ],
         "pokedex_number": 978,
+        "pokedex_order": 1272,
         "genus": "Mimicry Pokémon",
         "flavor_text": "Tatsugiri is an extremely cunning Pokémon. It feigns weakness to lure in prey, then orders its partner to attack.",
         "sprites": {
@@ -3465,6 +3628,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 100,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -3499,6 +3663,7 @@
             "water"
         ],
         "pokedex_number": 978,
+        "pokedex_order": 1273,
         "genus": "Mimicry Pokémon",
         "flavor_text": "Tatsugiri is an extremely cunning Pokémon. It feigns weakness to lure in prey, then orders its partner to attack.",
         "sprites": {
@@ -3523,6 +3688,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": null,
+        "evolution_stage": 2,
         "wild_min_level": null,
         "wild_max_level": null,
         "gender_rate": 4,
@@ -3538,6 +3704,7 @@
             "water"
         ],
         "pokedex_number": 978,
+        "pokedex_order": 1274,
         "genus": "Mimicry Pokémon",
         "flavor_text": "Tatsugiri is an extremely cunning Pokémon. It feigns weakness to lure in prey, then orders its partner to attack.",
         "sprites": {
@@ -3562,6 +3729,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": null,
+        "evolution_stage": 2,
         "wild_min_level": null,
         "wild_max_level": null,
         "gender_rate": 4,
@@ -3577,6 +3745,7 @@
             "water"
         ],
         "pokedex_number": 978,
+        "pokedex_order": 1275,
         "genus": "Mimicry Pokémon",
         "flavor_text": "Tatsugiri is an extremely cunning Pokémon. It feigns weakness to lure in prey, then orders its partner to attack.",
         "sprites": {
@@ -3601,6 +3770,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": null,
+        "evolution_stage": 2,
         "wild_min_level": null,
         "wild_max_level": null,
         "gender_rate": 4,
@@ -3616,6 +3786,7 @@
             "ghost"
         ],
         "pokedex_number": 979,
+        "pokedex_order": 1276,
         "genus": "Rage Monkey Pokémon",
         "flavor_text": "It imbues its fists with the power of the rage that it kept hidden in its heart. Opponents struck by these imbued fists will be shattered to their core.",
         "sprites": {
@@ -3640,6 +3811,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 3,
         "wild_min_level": 35,
         "wild_max_level": 39,
         "gender_rate": 4,
@@ -3655,6 +3827,7 @@
             "ground"
         ],
         "pokedex_number": 980,
+        "pokedex_order": 1277,
         "genus": "Spiny Fish Pokémon",
         "flavor_text": "It lives at the bottom of ponds and swamps. It will carry Wooper on its back and ferry them across water from one shore to the other.",
         "sprites": {
@@ -3679,6 +3852,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 90,
+        "evolution_stage": 2,
         "wild_min_level": 20,
         "wild_max_level": 24,
         "gender_rate": 4,
@@ -3694,6 +3868,7 @@
             "psychic"
         ],
         "pokedex_number": 981,
+        "pokedex_order": 1278,
         "genus": "Long Neck Pokémon",
         "flavor_text": "The hardened head from the tail protects the head of the main body as Farigiraf whips its long neck around to headbutt enemies.",
         "sprites": {
@@ -3718,6 +3893,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 32,
         "wild_max_level": 36,
         "gender_rate": 4,
@@ -3732,6 +3908,7 @@
             "normal"
         ],
         "pokedex_number": 982,
+        "pokedex_order": 1279,
         "genus": "Land Snake Pokémon",
         "flavor_text": "It drives enemies out of its nest by sucking in enough air to fill its long, narrow lungs, then releasing the air in an intense blast.",
         "sprites": {
@@ -3756,6 +3933,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 32,
         "wild_max_level": 36,
         "gender_rate": 4,
@@ -3770,6 +3948,7 @@
             "normal"
         ],
         "pokedex_number": 982,
+        "pokedex_order": 1280,
         "genus": "Land Snake Pokémon",
         "flavor_text": "It drives enemies out of its nest by sucking in enough air to fill its long, narrow lungs, then releasing the air in an intense blast.",
         "sprites": {
@@ -3794,6 +3973,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 32,
         "wild_max_level": 36,
         "gender_rate": 4,
@@ -3809,6 +3989,7 @@
             "steel"
         ],
         "pokedex_number": 983,
+        "pokedex_order": 1281,
         "genus": "Big Blade Pokémon",
         "flavor_text": "Though it commands a massive army in battle, it’s not skilled at devising complex strategies. It just uses brute strength to keep pushing.",
         "sprites": {
@@ -3833,6 +4014,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 3,
         "wild_min_level": 65,
         "wild_max_level": 69,
         "gender_rate": 4,
@@ -3848,6 +4030,7 @@
             "fighting"
         ],
         "pokedex_number": 984,
+        "pokedex_order": 1282,
         "genus": "Paradox Pokémon",
         "flavor_text": "This creature resembles a mysterious Pokémon that, according to a paranormal magazine, has lived since ancient times.",
         "sprites": {
@@ -3872,6 +4055,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -3887,6 +4071,7 @@
             "psychic"
         ],
         "pokedex_number": 985,
+        "pokedex_order": 1283,
         "genus": "Paradox Pokémon",
         "flavor_text": "It resembles a mysterious Pokémon described in a paranormal magazine as a Jigglypuff from one billion years ago.",
         "sprites": {
@@ -3911,6 +4096,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 50,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -3926,6 +4112,7 @@
             "dark"
         ],
         "pokedex_number": 986,
+        "pokedex_order": 1284,
         "genus": "Paradox Pokémon",
         "flavor_text": "It bears a slight resemblance to a Pokémon described in a dubious magazine as a cross between a dinosaur and a mushroom.",
         "sprites": {
@@ -3950,6 +4137,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 50,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -3965,6 +4153,7 @@
             "fairy"
         ],
         "pokedex_number": 987,
+        "pokedex_order": 1285,
         "genus": "Paradox Pokémon",
         "flavor_text": "It has similar features to a ghostly pterosaur that was covered in a paranormal magazine, but the two have little else in common.",
         "sprites": {
@@ -3989,6 +4178,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4004,6 +4194,7 @@
             "fighting"
         ],
         "pokedex_number": 988,
+        "pokedex_order": 1286,
         "genus": "Paradox Pokémon",
         "flavor_text": "This Pokémon somewhat resembles an ancient form of Volcarona that was introduced in a dubious magazine.",
         "sprites": {
@@ -4028,6 +4219,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4043,6 +4235,7 @@
             "ground"
         ],
         "pokedex_number": 989,
+        "pokedex_order": 1287,
         "genus": "Paradox Pokémon",
         "flavor_text": "It slightly resembles a Magneton that lived for 10,000 years and was featured in an article in a paranormal magazine.",
         "sprites": {
@@ -4067,6 +4260,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4082,6 +4276,7 @@
             "steel"
         ],
         "pokedex_number": 990,
+        "pokedex_order": 1288,
         "genus": "Paradox Pokémon",
         "flavor_text": "Sightings of this Pokémon have occurred in recent years. It resembles a mysterious object described in an old expedition journal.",
         "sprites": {
@@ -4106,6 +4301,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4121,6 +4317,7 @@
             "water"
         ],
         "pokedex_number": 991,
+        "pokedex_order": 1289,
         "genus": "Paradox Pokémon",
         "flavor_text": "It resembles a mysterious object mentioned in an old book. There are only two reported sightings of this Pokémon.",
         "sprites": {
@@ -4145,6 +4342,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 50,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4160,6 +4358,7 @@
             "electric"
         ],
         "pokedex_number": 992,
+        "pokedex_order": 1290,
         "genus": "Paradox Pokémon",
         "flavor_text": "This Pokémon shares many similarities with Iron Hands, an object mentioned in a certain expedition journal.",
         "sprites": {
@@ -4184,6 +4383,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 50,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4199,6 +4399,7 @@
             "flying"
         ],
         "pokedex_number": 993,
+        "pokedex_order": 1291,
         "genus": "Paradox Pokémon",
         "flavor_text": "It’s possible that Iron Jugulis, an object described in an old book, may actually be this Pokémon.",
         "sprites": {
@@ -4223,6 +4424,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4238,6 +4440,7 @@
             "poison"
         ],
         "pokedex_number": 994,
+        "pokedex_order": 1292,
         "genus": "Paradox Pokémon",
         "flavor_text": "No records exist of this species being caught. Data is lacking, but the Pokémon’s traits match up with an object described in an old book.",
         "sprites": {
@@ -4262,6 +4465,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4277,6 +4481,7 @@
             "electric"
         ],
         "pokedex_number": 995,
+        "pokedex_order": 1293,
         "genus": "Paradox Pokémon",
         "flavor_text": "Some of its notable features match those of an object named within a certain expedition journal as Iron Thorns.",
         "sprites": {
@@ -4301,6 +4506,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 30,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4316,6 +4522,7 @@
             "ice"
         ],
         "pokedex_number": 996,
+        "pokedex_order": 1294,
         "genus": "Ice Fin Pokémon",
         "flavor_text": "This Pokémon lives in forests and craggy areas. Using the power of its dorsal fin, it cools the inside of its nest like a refrigerator.",
         "sprites": {
@@ -4340,6 +4547,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,
@@ -4362,6 +4570,7 @@
             "ice"
         ],
         "pokedex_number": 997,
+        "pokedex_order": 1295,
         "genus": "Ice Fin Pokémon",
         "flavor_text": "It attacks with the blade of its frozen dorsal fin by doing a front flip in the air. Arctibax’s strong back and legs allow it to pull off this technique.",
         "sprites": {
@@ -4386,6 +4595,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 25,
+        "evolution_stage": 2,
         "wild_min_level": 35,
         "wild_max_level": 39,
         "gender_rate": 4,
@@ -4408,6 +4618,7 @@
             "ice"
         ],
         "pokedex_number": 998,
+        "pokedex_order": 1296,
         "genus": "Ice Dragon Pokémon",
         "flavor_text": "It launches itself into battle by flipping upside down and spewing frigid air from its mouth. It finishes opponents off with its dorsal blade.",
         "sprites": {
@@ -4432,6 +4643,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 3,
         "wild_min_level": 54,
         "wild_max_level": 58,
         "gender_rate": 4,
@@ -4454,6 +4666,7 @@
             "ice"
         ],
         "pokedex_number": 998,
+        "pokedex_order": 1297,
         "genus": "Ice Dragon Pokémon",
         "flavor_text": "It launches itself into battle by flipping upside down and spewing frigid air from its mouth. It finishes opponents off with its dorsal blade.",
         "sprites": {
@@ -4478,6 +4691,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": null,
+        "evolution_stage": 4,
         "wild_min_level": null,
         "wild_max_level": null,
         "gender_rate": 4,
@@ -4492,6 +4706,7 @@
             "ghost"
         ],
         "pokedex_number": 999,
+        "pokedex_order": 1298,
         "genus": "Coin Chest Pokémon",
         "flavor_text": "It lives inside an old treasure chest. Sometimes it gets left in shop corners since no one realizes it’s actually a Pokémon.",
         "sprites": {
@@ -4516,6 +4731,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4537,6 +4753,7 @@
             "ghost"
         ],
         "pokedex_number": 999,
+        "pokedex_order": 1299,
         "genus": "Coin Chest Pokémon",
         "flavor_text": "It lives inside an old treasure chest. Sometimes it gets left in shop corners since no one realizes it’s actually a Pokémon.",
         "sprites": {
@@ -4561,6 +4778,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4583,6 +4801,7 @@
             "ghost"
         ],
         "pokedex_number": 1000,
+        "pokedex_order": 1300,
         "genus": "Coin Entity Pokémon",
         "flavor_text": "It has a sturdy body made up of stacked coins. Gholdengo overwhelms its enemies by firing coin after coin at them in quick succession.",
         "sprites": {
@@ -4607,6 +4826,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 25,
         "wild_max_level": 29,
         "gender_rate": -1,
@@ -4622,6 +4842,7 @@
             "grass"
         ],
         "pokedex_number": 1001,
+        "pokedex_order": 1301,
         "genus": "Ruinous Pokémon",
         "flavor_text": "It drains the life-force from vegetation, causing nearby forests to instantly wither and fields to turn barren.",
         "sprites": {
@@ -4646,6 +4867,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 6,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": -1,
@@ -4661,6 +4883,7 @@
             "ice"
         ],
         "pokedex_number": 1002,
+        "pokedex_order": 1302,
         "genus": "Ruinous Pokémon",
         "flavor_text": "The hatred of those who perished by the sword long ago has clad itself in snow and become a Pokémon.",
         "sprites": {
@@ -4685,6 +4908,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 6,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": -1,
@@ -4700,6 +4924,7 @@
             "ground"
         ],
         "pokedex_number": 1003,
+        "pokedex_order": 1303,
         "genus": "Ruinous Pokémon",
         "flavor_text": "It slowly brings its exceedingly heavy head down upon the ground, splitting the earth open with huge fissures that run over 160 feet deep.",
         "sprites": {
@@ -4724,6 +4949,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 6,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": -1,
@@ -4739,6 +4965,7 @@
             "fire"
         ],
         "pokedex_number": 1004,
+        "pokedex_order": 1304,
         "genus": "Ruinous Pokémon",
         "flavor_text": "The envy accumulated within curved beads that sparked multiple conflicts has clad itself in fire and become a Pokémon.",
         "sprites": {
@@ -4763,6 +4990,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 6,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": -1,
@@ -4778,6 +5006,7 @@
             "dark"
         ],
         "pokedex_number": 1005,
+        "pokedex_order": 1305,
         "genus": "Paradox Pokémon",
         "flavor_text": "According to an article in a dubious magazine, this Pokémon has some connection to a phenomenon that occurs in a certain region.",
         "sprites": {
@@ -4802,6 +5031,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4817,6 +5047,7 @@
             "fighting"
         ],
         "pokedex_number": 1006,
+        "pokedex_order": 1306,
         "genus": "Paradox Pokémon",
         "flavor_text": "It’s possible that this is the object listed as Iron Valiant in a certain expedition journal.",
         "sprites": {
@@ -4841,6 +5072,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4856,6 +5088,7 @@
             "dragon"
         ],
         "pokedex_number": 1007,
+        "pokedex_order": 1307,
         "genus": "Paradox Pokémon",
         "flavor_text": "This Pokémon resembles Cyclizar, but it is far burlier and more ferocious. Nothing is known about its ecology or other features.",
         "sprites": {
@@ -4880,6 +5113,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 3,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": -1,
@@ -4895,6 +5129,7 @@
             "dragon"
         ],
         "pokedex_number": 1008,
+        "pokedex_order": 1308,
         "genus": "Paradox Pokémon",
         "flavor_text": "This seems to be the Iron Serpent mentioned in an old book. The Iron Serpent is said to have turned the land to ash with its lightning.",
         "sprites": {
@@ -4919,6 +5154,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 3,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": -1,
@@ -4934,6 +5170,7 @@
             "dragon"
         ],
         "pokedex_number": 1009,
+        "pokedex_order": 1309,
         "genus": "Paradox Pokémon",
         "flavor_text": "It resembles an illustration published in a paranormal magazine, said to be a depiction of a super-ancient Suicune.",
         "sprites": {
@@ -4958,6 +5195,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 5,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -4973,6 +5211,7 @@
             "psychic"
         ],
         "pokedex_number": 1010,
+        "pokedex_order": 1310,
         "genus": "Paradox Pokémon",
         "flavor_text": "According to the few eyewitness accounts that exist, it used its shining blades to julienne large trees and boulders.",
         "sprites": {
@@ -4997,6 +5236,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 5,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -5012,6 +5252,7 @@
             "dragon"
         ],
         "pokedex_number": 1011,
+        "pokedex_order": 1311,
         "genus": "Candy Apple Pokémon",
         "flavor_text": "The head sticking out belongs to the fore-wyrm, while the tail belongs to the core-wyrm. The two share one apple and help each other out.",
         "sprites": {
@@ -5036,6 +5277,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -5058,6 +5300,7 @@
             "ghost"
         ],
         "pokedex_number": 1012,
+        "pokedex_order": 1312,
         "genus": "Matcha Pokémon",
         "flavor_text": "Poltchageist looks like a regional form of Sinistea, but it was recently discovered that the two Pokémon are entirely unrelated.",
         "sprites": {
@@ -5082,6 +5325,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 120,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -5104,6 +5348,7 @@
             "ghost"
         ],
         "pokedex_number": 1013,
+        "pokedex_order": 1313,
         "genus": "Matcha Pokémon",
         "flavor_text": "It prefers cool, dark places, such as the back of a shelf or the space beneath a home's floorboards. It wanders in search of prey after sunset.",
         "sprites": {
@@ -5128,6 +5373,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 60,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": -1,
@@ -5143,6 +5389,7 @@
             "fighting"
         ],
         "pokedex_number": 1014,
+        "pokedex_order": 1314,
         "genus": "Retainer Pokémon",
         "flavor_text": "Okidogi is a ruffian with a short temper. It can pulverize anything by swinging around the chain on its neck.",
         "sprites": {
@@ -5167,6 +5414,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 3,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 0,
@@ -5182,6 +5430,7 @@
             "psychic"
         ],
         "pokedex_number": 1015,
+        "pokedex_order": 1315,
         "genus": "Retainer Pokémon",
         "flavor_text": "Munkidori keeps itself somewhere safe while it toys with its foes, using psychokinesis to induce intense dizziness.",
         "sprites": {
@@ -5206,6 +5455,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 3,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 0,
@@ -5221,6 +5471,7 @@
             "fairy"
         ],
         "pokedex_number": 1016,
+        "pokedex_order": 1316,
         "genus": "Retainer Pokémon",
         "flavor_text": "Fezandipiti beats its glossy wings to scatter pheromones that captivate people and Pokémon.",
         "sprites": {
@@ -5245,6 +5496,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 3,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 0,
@@ -5259,6 +5511,7 @@
             "grass"
         ],
         "pokedex_number": 1017,
+        "pokedex_order": 1317,
         "genus": "Mask Pokémon",
         "flavor_text": "This mischief-loving Pokémon is full of curiosity. It battles by drawing out the type-based energy contained within its masks.",
         "sprites": {
@@ -5283,6 +5536,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 5,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 8,
@@ -5298,6 +5552,7 @@
             "water"
         ],
         "pokedex_number": 1017,
+        "pokedex_order": 1318,
         "genus": "Mask Pokémon",
         "flavor_text": "This mischief-loving Pokémon is full of curiosity. It battles by drawing out the type-based energy contained within its masks.",
         "sprites": {
@@ -5322,6 +5577,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 5,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 8,
@@ -5337,6 +5593,7 @@
             "fire"
         ],
         "pokedex_number": 1017,
+        "pokedex_order": 1319,
         "genus": "Mask Pokémon",
         "flavor_text": "This mischief-loving Pokémon is full of curiosity. It battles by drawing out the type-based energy contained within its masks.",
         "sprites": {
@@ -5361,6 +5618,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 5,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 8,
@@ -5376,6 +5634,7 @@
             "rock"
         ],
         "pokedex_number": 1017,
+        "pokedex_order": 1320,
         "genus": "Mask Pokémon",
         "flavor_text": "This mischief-loving Pokémon is full of curiosity. It battles by drawing out the type-based energy contained within its masks.",
         "sprites": {
@@ -5400,6 +5659,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 5,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 8,
@@ -5415,6 +5675,7 @@
             "dragon"
         ],
         "pokedex_number": 1018,
+        "pokedex_order": 1321,
         "genus": "Alloy Pokémon",
         "flavor_text": "It digs holes on mountains, searching for food. It’s so durable that being caught in a cave-in won’t faze it.",
         "sprites": {
@@ -5439,6 +5700,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 2,
         "wild_min_level": 18,
         "wild_max_level": 22,
         "gender_rate": 4,
@@ -5454,6 +5716,7 @@
             "dragon"
         ],
         "pokedex_number": 1019,
+        "pokedex_order": 1322,
         "genus": "Apple Hydra Pokémon",
         "flavor_text": "These capricious syrpents have banded together. On the rare occasion that their moods align, their true power is unleashed.",
         "sprites": {
@@ -5478,6 +5741,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 3,
         "wild_min_level": 35,
         "wild_max_level": 39,
         "gender_rate": 4,
@@ -5493,6 +5757,7 @@
             "dragon"
         ],
         "pokedex_number": 1020,
+        "pokedex_order": 1323,
         "genus": "Paradox Pokémon",
         "flavor_text": "It resembles an eerie Pokémon once shown in a paranormal magazine. That Pokémon was said to be an Entei regenerated from a fossil.",
         "sprites": {
@@ -5517,6 +5782,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -5532,6 +5798,7 @@
             "dragon"
         ],
         "pokedex_number": 1021,
+        "pokedex_order": 1324,
         "genus": "Paradox Pokémon",
         "flavor_text": "It bears resemblance to a Pokémon that became a hot topic for a short while after a paranormal magazine touted it as Raikou's ancestor.",
         "sprites": {
@@ -5556,6 +5823,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -5571,6 +5839,7 @@
             "psychic"
         ],
         "pokedex_number": 1022,
+        "pokedex_order": 1325,
         "genus": "Paradox Pokémon",
         "flavor_text": "It was named after a mysterious object recorded in an old book. Its body seems to be metallic.",
         "sprites": {
@@ -5595,6 +5864,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -5610,6 +5880,7 @@
             "psychic"
         ],
         "pokedex_number": 1023,
+        "pokedex_order": 1326,
         "genus": "Paradox Pokémon",
         "flavor_text": "There was supposedly an incident in which it launched shining blades to cut everything around it to pieces. Little else is known about it.",
         "sprites": {
@@ -5634,6 +5905,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 10,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": -1,
@@ -5648,6 +5920,7 @@
             "normal"
         ],
         "pokedex_number": 1024,
+        "pokedex_order": 1327,
         "genus": "Tera Pokémon",
         "flavor_text": "It’s thought that this Pokémon lived in ancient Paldea until it got caught in seismic shifts and went extinct.",
         "sprites": {
@@ -5672,6 +5945,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 4,
@@ -5686,6 +5960,7 @@
             "normal"
         ],
         "pokedex_number": 1024,
+        "pokedex_order": 1328,
         "genus": "Tera Pokémon",
         "flavor_text": "It’s thought that this Pokémon lived in ancient Paldea until it got caught in seismic shifts and went extinct.",
         "sprites": {
@@ -5710,6 +5985,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 4,
@@ -5724,6 +6000,7 @@
             "normal"
         ],
         "pokedex_number": 1024,
+        "pokedex_order": 1329,
         "genus": "Tera Pokémon",
         "flavor_text": "It’s thought that this Pokémon lived in ancient Paldea until it got caught in seismic shifts and went extinct.",
         "sprites": {
@@ -5748,6 +6025,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": 4,
@@ -5763,6 +6041,7 @@
             "ghost"
         ],
         "pokedex_number": 1025,
+        "pokedex_order": 1330,
         "genus": "Subjugation Pokémon",
         "flavor_text": "Its peach-shaped shell serves as storage for a potent poison. It makes poisonous mochi and serves them to people and Pokémon.",
         "sprites": {
@@ -5787,6 +6066,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 3,
+        "evolution_stage": 1,
         "wild_min_level": 50,
         "wild_max_level": 70,
         "gender_rate": -1,
@@ -5801,6 +6081,7 @@
             "fighting"
         ],
         "pokedex_number": 128,
+        "pokedex_order": 184,
         "genus": "Wild Bull Pokémon",
         "flavor_text": "The Tauros of the Galar region are volatile in nature, and they won’t allow people to ride on their backs.",
         "sprites": {
@@ -5825,6 +6106,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 0,
@@ -5840,6 +6122,7 @@
             "fire"
         ],
         "pokedex_number": 128,
+        "pokedex_order": 185,
         "genus": "Wild Bull Pokémon",
         "flavor_text": "The Tauros of the Galar region are volatile in nature, and they won’t allow people to ride on their backs.",
         "sprites": {
@@ -5864,6 +6147,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 0,
@@ -5879,6 +6163,7 @@
             "water"
         ],
         "pokedex_number": 128,
+        "pokedex_order": 186,
         "genus": "Wild Bull Pokémon",
         "flavor_text": "The Tauros of the Galar region are volatile in nature, and they won’t allow people to ride on their backs.",
         "sprites": {
@@ -5903,6 +6188,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 45,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 0,
@@ -5918,6 +6204,7 @@
             "ground"
         ],
         "pokedex_number": 194,
+        "pokedex_order": 268,
         "genus": "Water Fish Pokémon",
         "flavor_text": "When walking on land, it covers its body with a poisonous film that keeps its skin from dehydrating.",
         "sprites": {
@@ -5942,6 +6229,7 @@
         "is_ultra_beast": false,
         "generation": 9,
         "catch_rate": 255,
+        "evolution_stage": 1,
         "wild_min_level": 2,
         "wild_max_level": 12,
         "gender_rate": 4,

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Database\Seeders\EvolutionItemSeeder;
-use Database\Seeders\SpeciesEvolutionStageSeeder;
 use Database\Seeders\SpeciesSeeder;
 use Shared\Models\Species;
 
@@ -55,8 +54,8 @@ it('saves each species wild levels from the data files', function () {
     ]);
 });
 
-it('saves each species evolution stage', function () {
-    seed([EvolutionItemSeeder::class, SpeciesSeeder::class, SpeciesEvolutionStageSeeder::class]);
+it('saves each species evolution stage from the data files', function () {
+    seed([EvolutionItemSeeder::class, SpeciesSeeder::class]);
 
     $species = Species::query()
         ->whereIn('slug', ['charmander', 'charizard', 'pikachu', 'raichu', 'mega-charizard-x'])

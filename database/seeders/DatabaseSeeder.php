@@ -20,7 +20,6 @@ final class DatabaseSeeder extends Seeder
             AchievementSeeder::class,
             MoveSeeder::class,
             SpeciesSeeder::class,
-            SpeciesEvolutionStageSeeder::class,
             SpeciesBaseMovesSeeder::class,
             TrainerSeeder::class,
             UserSeeder::class,
